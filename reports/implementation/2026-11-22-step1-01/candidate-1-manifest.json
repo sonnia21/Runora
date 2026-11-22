@@ -1,0 +1,186 @@
+{
+  "base": "9bbabb929d9c68e6e3b0b39be160419379d92420",
+  "candidate": "step1-v1",
+  "files": [
+    {
+      "path": ".agents/agents/implementer.md",
+      "sha256": "e2f455c41e4c292badec93537669406f21d085c20f9f5fa8c4900e95b079122e",
+      "bytes": 2752
+    },
+    {
+      "path": ".agents/agents/verifier.md",
+      "sha256": "452ce12ae43aedb5ad7593fb0772342c2dd4d47d6600ce7fbaeb965e2b962fbc",
+      "bytes": 3254
+    },
+    {
+      "path": ".agents/skills/implement/SKILL.md",
+      "sha256": "593452ca0eefa2daa46df14ee17af7d599fdadb32aa71e162968ce9775f3da69",
+      "bytes": 7728
+    },
+    {
+      "path": ".codex/agents/implementer.toml",
+      "sha256": "25003c448607e0324e53f92602f62adc0bd671dd9d01ef080de7f8d761432457",
+      "bytes": 428
+    },
+    {
+      "path": ".codex/agents/verifier.toml",
+      "sha256": "6b2cc69c0a0e40b4de9b410a4729931ef1cec0829b4ab1c8b9400bad269756e4",
+      "bytes": 501
+    },
+    {
+      "path": ".codex/config.toml",
+      "sha256": "4f8ed146abf01c56710f9c45eec2d9f54c89e14055295331ec7b56c6511e0df0",
+      "bytes": 335
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "ae58971fd773ee1c787aabb95003ac562a6e70406754341dc00e8bc0469cb661",
+      "bytes": 46
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "67aeba2f7ac8cc2603ae68c78540952c5dfb97da81b481823db016c56e021e7f",
+      "bytes": 402
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "eac03f48d36aa8e8ab97f329b9f9646092c40e10b5d7a2fdc295ce6b8f6482dc",
+      "bytes": 1995
+    },
+    {
+      "path": "DESIGN.md",
+      "sha256": "c81bf1f33ddf22c42f95e65565910b34842be33f2f56bde3c39c5d3c5a07c790",
+      "bytes": 69655
+    },
+    {
+      "path": "EPICS.md",
+      "sha256": "78d98c8efbfcaf7c06a99482a74642627d8dbce8b0b5e91c98cc53b009b33d8a",
+      "bytes": 4872
+    },
+    {
+      "path": "INITIATIVE.md",
+      "sha256": "fda98fc8ef5b2dadb96d8cc2f7f30ae8e8d790c5646657b327c51e8ba39f7ab1",
+      "bytes": 5287
+    },
+    {
+      "path": "SPEC.md",
+      "sha256": "ed5112aa297a0adeaaba29b576b3a766b9e27e4b0cf0f5cf6e6c3eeb99618ef1",
+      "bytes": 12348
+    },
+    {
+      "path": "USER_STORIES.md",
+      "sha256": "8280ab142c4091d45abccf1a0b9112ad593837c9d8658b8c5089d940969013e1",
+      "bytes": 13100
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "sha256": "b40bd41712ec1dda148e3b5bc7ca949b310c9caa40f46c186b34c7b27805421f",
+      "bytes": 2471
+    },
+    {
+      "path": "app/schemas/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/StartupSmokeTest.kt",
+      "sha256": "44cf1f7cbd8d05f08a4227f892845c83b3c275302798f37723729a472aae5f04",
+      "bytes": 1057
+    },
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "sha256": "d95356a437ca6840976addacbd3e60d944d4c57ab799c6226aa39292997ae18e",
+      "bytes": 759
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/MainActivity.kt",
+      "sha256": "0fe9a4c449f3a5b9cc2042f4d8e02057a675f74c65126b63f85a3f44a78746a3",
+      "bytes": 496
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/RunoraApplication.kt",
+      "sha256": "03aabb88be4102f6934e08073f9500667921882662d4300715a4ad43575df1f7",
+      "bytes": 201
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/di/AppContainer.kt",
+      "sha256": "3020ea9fa739b6328f2b455595f25f54c397b23588d8561a0e3838fb9da1f3d4",
+      "bytes": 165
+    },
+    {
+      "path": "app/src/main/res/values-night/themes.xml",
+      "sha256": "2f39af74806033edc9e4435d6766d86f7371bc2a016bc59d8a8015f0e9016c31",
+      "bytes": 148
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "sha256": "2b92636a6a91c1121af545eee3289b6ddd5ea7190951fc879fc7495455977aff",
+      "bytes": 108
+    },
+    {
+      "path": "app/src/main/res/values/themes.xml",
+      "sha256": "c0f4dea06f575b21f5f7f8a9baaf1d80f505ccbb74eef3d3b92b42ee70d3dab7",
+      "bytes": 154
+    },
+    {
+      "path": "app/src/main/res/xml/backup_rules.xml",
+      "sha256": "865cae97840e81b9950d70457a05c5c1125a68364b0a83f44cd3daa030bc7e96",
+      "bytes": 487
+    },
+    {
+      "path": "app/src/main/res/xml/data_extraction_rules.xml",
+      "sha256": "cb029b35db0e976c087100424e16e14a6256b46962398887520e51508c3b5842",
+      "bytes": 1050
+    },
+    {
+      "path": "build.gradle.kts",
+      "sha256": "e7ba304fe6a41e905bf20e70510185be84fd6a249059e27bb33810966cb03b6c",
+      "bytes": 251
+    },
+    {
+      "path": "docs/CODEX_SETUP.md",
+      "sha256": "1f3128b92a174b22d3f89b6edfff54975f9dc90b7763faa5394a2c74bf06323b",
+      "bytes": 6515
+    },
+    {
+      "path": "gradle.properties",
+      "sha256": "4d4c82226865844bdc85391d907a383da4a35d3a3f5348985d5ec3997ab932fe",
+      "bytes": 76
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "sha256": "abd5ac84001786d46839a3a4e2343282df649e38776dd0623e2a4b20fa642484",
+      "bytes": 3312
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f",
+      "bytes": 43705
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "c040b6ef2fb893ff5beea5a281614f2848f1c3996a7886f650b713f8240656a2",
+      "bytes": 338
+    },
+    {
+      "path": "gradlew",
+      "sha256": "c76f16038b4e70b84ed0b3b9e08e82a8ecaf66ec0efdfdecdece92520fa3cecb",
+      "bytes": 8774
+    },
+    {
+      "path": "gradlew.bat",
+      "sha256": "0f3ed8f03b50934cb8c48b15a470d5c20a30a5385825e48b55bcc8ea3d8f8e18",
+      "bytes": 2894
+    },
+    {
+      "path": "project.md",
+      "sha256": "d1fa24c586188a0b0ffc151f6f531fc20323ddab6bacfc9b6c48911ade29dcd4",
+      "bytes": 8414
+    },
+    {
+      "path": "settings.gradle.kts",
+      "sha256": "9cd0c7d592db83a1590e83ef7c98f5717c7a912f2f5791d99e413f2870822586",
+      "bytes": 326
+    }
+  ]
+}
