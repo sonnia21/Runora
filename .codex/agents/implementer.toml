@@ -1,0 +1,9 @@
+name = "implementer"
+description = "Implement one approved Runora design step through the implement skill."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+developer_instructions = """
+Read .agents/agents/implementer.md and follow its role instructions.
+Work only on the design step in the assignment. Return an Implementation Report.
+Do not start a verifier or delegate further; the parent orchestrates the pipeline.
+"""
