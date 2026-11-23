@@ -1,0 +1,17 @@
+Performing Streamed Install
+Success
+Stopping: com.runora.app
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.runora.app/.MainActivity }
+Status: ok
+Activity: com.runora.app/.MainActivity
+ThisTime: 681
+TotalTime: 681
+WaitTime: 703
+Complete
+
+    mResumedActivity: ActivityRecord{7645f35 u0 com.runora.app/.MainActivity t3}
+  ResumedActivity: ActivityRecord{7645f35 u0 com.runora.app/.MainActivity t3}
+Runora PID 2823
+I/ActivityManager( 1662): Start proc 2823:com.runora.app/u0a66 for activity com.runora.app/.MainActivity
+I/ActivityManager( 1662): Displayed com.runora.app/.MainActivity: +681ms
+

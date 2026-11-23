@@ -1,0 +1,58 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 455c6bd..f8be2fa 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -59,6 +59,8 @@ dependencies {
+     implementation(libs.compose.ui.tooling.preview)
+     debugImplementation(libs.compose.ui.tooling)
+     debugImplementation(libs.compose.ui.test.manifest)
++    // Instrumentation shares the debug app's serialization core with Room's schema reader.
++    debugImplementation(platform(libs.kotlinx.serialization.bom))
+ 
+     implementation(libs.room.runtime)
+     implementation(libs.room.ktx)
+diff --git a/app/src/main/java/com/runora/app/di/AppContainer.kt b/app/src/main/java/com/runora/app/di/AppContainer.kt
+index 45ab000..5064157 100644
+--- a/app/src/main/java/com/runora/app/di/AppContainer.kt
++++ b/app/src/main/java/com/runora/app/di/AppContainer.kt
+@@ -1,7 +1,20 @@
+ package com.runora.app.di
+ 
+ import android.content.Context
++import androidx.room.Room
++import com.runora.app.data.local.RunoraDatabase
++import com.runora.app.data.repository.PlannerRepository
++import com.runora.app.data.repository.RoomPlannerRepository
++import com.runora.app.domain.AppClock
++import com.runora.app.domain.SystemAppClock
+ 
+ class AppContainer(context: Context) {
+     val applicationContext: Context = context.applicationContext
++    val clock: AppClock = SystemAppClock()
++
++    private val database by lazy {
++        Room.databaseBuilder(applicationContext, RunoraDatabase::class.java, RunoraDatabase.NAME)
++            .build()
++    }
++    val repository: PlannerRepository by lazy { RoomPlannerRepository(database, clock) }
+ }
+diff --git a/gradle/libs.versions.toml b/gradle/libs.versions.toml
+index c59253d..67cc3cd 100644
+--- a/gradle/libs.versions.toml
++++ b/gradle/libs.versions.toml
+@@ -9,6 +9,7 @@ lifecycle = "2.9.4"
+ navigation = "2.9.5"
+ room = "2.8.2"
+ coroutines = "1.10.2"
++serialization = "1.8.1"
+ glance = "1.1.1"
+ work = "2.10.3"
+ junit = "4.13.2"
+@@ -37,6 +38,7 @@ room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+ room-testing = { module = "androidx.room:room-testing", version.ref = "room" }
+ coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+ coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
++kotlinx-serialization-bom = { module = "org.jetbrains.kotlinx:kotlinx-serialization-bom", version.ref = "serialization" }
+ glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = "glance" }
+ glance-material3 = { module = "androidx.glance:glance-material3", version.ref = "glance" }
+ work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }

@@ -1,0 +1,36 @@
+ro.build.version.sdk = 26
+ro.build.version.release = 8.0.0
+ro.build.fingerprint = Android/sdk_phone_x86_64/generic_x86_64:8.0.0/OSR1.180418.004/4931640:userdebug/test-keys
+ro.product.cpu.abi = x86_64
+priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+com.android.launcher3/.Launcher
+Physical size: 720x1600
+Physical density: 320
+0-3
+
+MemTotal:        3075828 kB
+hw.lcd.backlight=yes
+hw.lcd.circular=false
+hw.lcd.depth=32
+hw.lcd.transparent=false
+hw.lcd.vsync=60
+image.sysdir.1=system-images\android-26\default\x86_64\
+hw.cpu.ncore=4
+hw.gpu.mode=swiftshader
+hw.lcd.density=320
+hw.lcd.height=1600
+hw.lcd.width=720
+hw.ramSize=3072
+Pkg.Desc=Android SDK System Image
+Pkg.UserSrc=false
+Pkg.Revision=1
+AndroidVersion.ApiLevel=26
+SystemImage.Abi=x86_64
+SystemImage.GpuSupport=true
+SystemImage.TagId=default
+SystemImage.TagDisplay=Default Android System Image
+airplane_mode_on = 1
+wifi_on = 3
+Active default network: none
+Clean installation verified: zero matching package names
+

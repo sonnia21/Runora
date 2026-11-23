@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.runora.app.ActivityRepositoryTest" tests="23" failures="1" errors="0" skipped="0" time="5.353" timestamp="2026-11-23T18:57:45" hostname="localhost">
+  <properties>
+    <property name="device" value="Runora_API_26(AVD) - 8.0.0" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="crudMoveAndSort" classname="com.runora.app.ActivityRepositoryTest" time="0.022" />
+  <testcase name="zoneChangeDoesNotRewriteRows" classname="com.runora.app.DateRepositoryTest" time="0.054" />
+  <testcase name="reorderDeleteAndReopen" classname="com.runora.app.ExerciseRepositoryTest" time="0.161" />
+  <testcase name="duplicateTypesAndNullableUpdate" classname="com.runora.app.MealRepositoryTest" time="0.105" />
+  <testcase name="fileDatabaseSurvivesReopen" classname="com.runora.app.PersistenceTest" time="0.16">
+    <failure>java.lang.AbstractMethodError: abstract method "kotlinx.serialization.KSerializer[] kotlinx.serialization.internal.GeneratedSerializer.typeParametersSerializers()"
+at kotlinx.serialization.internal.PluginGeneratedSerialDescriptor.typeParameterDescriptors_delegate$lambda$2(PluginGeneratedSerialDescriptor.kt:40)
+at kotlinx.serialization.internal.PluginGeneratedSerialDescriptor.$r8$lambda$lHVbRHJZFJeOCNqxR0MeP9mvMTI(Unknown Source:0)
+at kotlinx.serialization.internal.PluginGeneratedSerialDescriptor$$ExternalSyntheticLambda2.invoke(D8$$SyntheticClass:0)
+at kotlin.SafePublicationLazyImpl.getValue(LazyJVM.kt:125)
+at kotlinx.serialization.internal.PluginGeneratedSerialDescriptor.getTypeParameterDescriptors$kotlinx_serialization_core(PluginGeneratedSerialDescriptor.kt:39)
+at kotlinx.serialization.internal.PluginGeneratedSerialDescriptor._hashCode_delegate$lambda$3(PluginGeneratedSerialDescriptor.kt:44)
+at kotlinx.serialization.internal.PluginGeneratedSerialDescriptor.$r8$lambda$cDPWE4SK_6AyKNo6PzcexLAZOkg(Unknown Source:0)
+at kotlinx.serialization.internal.PluginGeneratedSerialDescriptor$$ExternalSyntheticLambda3.invoke(D8$$SyntheticClass:0)
+at kotlin.SafePublicationLazyImpl.getValue(LazyJVM.kt:125)
+at kotlinx.serialization.internal.PluginGeneratedSerialDescriptor.get_hashCode(PluginGeneratedSerialDescriptor.kt:44)
+at kotlinx.serialization.internal.PluginGeneratedSerialDescriptor.hashCode(PluginGeneratedSerialDescriptor.kt:97)
+at java.util.concurrent.ConcurrentHashMap.get(ConcurrentHashMap.java:944)
+at kotlinx.serialization.json.internal.DescriptorSchemaCache.get(SchemaCache.kt:37)
+at kotlinx.serialization.json.internal.DescriptorSchemaCache.getOrPut(SchemaCache.kt:29)
+at kotlinx.serialization.json.internal.JsonNamesMapKt.deserializationNamesMap(JsonNamesMap.kt:54)
+at kotlinx.serialization.json.internal.JsonTreeDecoder.elementName(TreeJsonDecoder.kt:249)
+at kotlinx.serialization.internal.NamedValueDecoder.getTag(Tagged.kt:329)
+at kotlinx.serialization.json.internal.JsonTreeDecoder.decodeElementIndex(TreeJsonDecoder.kt:203)
+at androidx.room.migration.bundle.FieldBundle$$serializer.deserialize(FieldBundle.kt:24)
+at androidx.room.migration.bundle.FieldBundle$$serializer.deserialize(FieldBundle.kt:24)
+at kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.decodeSerializableValue(TreeJsonDecoder.kt:351)
+at kotlinx.serialization.internal.TaggedDecoder.decodeSerializableValue(Tagged.kt:207)
+at kotlinx.serialization.internal.TaggedDecoder.decodeSerializableElement$lambda$1(Tagged.kt:279)
+at kotlinx.serialization.internal.TaggedDecoder.$r8$lambda$DBYIndnlKB76_oyt-Ap4f_T35nM(Unknown Source:0)
+at kotlinx.serialization.internal.TaggedDecoder$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+at kotlinx.serialization.internal.TaggedDecoder.tagBlock(Tagged.kt:294)
+at kotlinx.serialization.internal.TaggedDecoder.decodeSerializableElement(Tagged.kt:279)
+at kotlinx.serialization.encoding.CompositeDecoder$DefaultImpls.decodeSerializableElement$default(Decoding.kt:538)
+at kotlinx.serialization.internal.CollectionLikeSerializer.readElement(CollectionSerializers.kt:80)
+at kotlinx.serialization.internal.AbstractCollectionSerializer.readElement$default(CollectionSerializers.kt:51)
+at kotlinx.serialization.internal.AbstractCollectionSerializer.merge(CollectionSerializers.kt:36)
+at kotlinx.serialization.internal.AbstractCollectionSerializer.deserialize(CollectionSerializers.kt:43)
+at kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.decodeSerializableValue(TreeJsonDecoder.kt:351)
+at kotlinx.serialization.internal.TaggedDecoder.decodeSerializableValue(Tagged.kt:207)
+at kotlinx.serialization.internal.TaggedDecoder.decodeSerializableElement$lambda$1(Tagged.kt:279)
+at kotlinx.serialization.internal.TaggedDecoder.$r8$lambda$DBYIndnlKB76_oyt-Ap4f_T35nM(Unknown Source:0)
+at kotlinx.serialization.internal.TaggedDecoder$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+at kotlinx.serialization.internal.TaggedDecoder.tagBlock(Tagged.kt:294)
+at kotlinx.serialization.internal.TaggedDecoder.decodeSerializableElement(Tagged.kt:279)
+at androidx.room.migration.bundle.EntityBundle$$serializer.deserialize(EntityBundle.kt:25)
+at androidx.room.migration.bundle.EntityBundle$$serializer.deserialize(EntityBundle.kt:25)
+at kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.decodeSerializableValue(TreeJsonDecoder.kt:351)
+at kotlinx.serialization.json.internal.TreeJsonDecoderKt.readJson(TreeJsonDecoder.kt:25)
+at kotlinx.serialization.json.Json.decodeFromJsonElement(Json.kt:170)
+at kotlinx.serialization.json.JsonContentPolymorphicSerializer.deserialize(JsonContentPolymorphicSerializer.kt:94)
+at kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.decodeSerializableValue(TreeJsonDecoder.kt:351)
+at kotlinx.serialization.json.internal.TreeJsonDecoderKt.readPolymorphicJson(TreeJsonDecoder.kt:33)
+at kotlinx.serialization.json.internal.StreamingJsonDecoder.decodeSerializableValue(StreamingJsonDecoder.kt:415)
+at kotlinx.serialization.encoding.AbstractDecoder.decodeSerializableValue(AbstractDecoder.kt:43)
+at kotlinx.serialization.encoding.AbstractDecoder.decodeSerializableElement(AbstractDecoder.kt:70)
+at kotlinx.serialization.json.internal.StreamingJsonDecoder.decodeSerializableElement(StreamingJsonDecoder.kt:168)
+at kotlinx.serialization.encoding.CompositeDecoder$DefaultImpls.decodeSerializableElement$default(Decoding.kt:538)
+at kotlinx.serialization.internal.CollectionLikeSerializer.readElement(CollectionSerializers.kt:80)
+at kotlinx.serialization.internal.AbstractCollectionSerializer.readElement$default(CollectionSerializers.kt:51)
+at kotlinx.serialization.internal.AbstractCollectionSerializer.merge(CollectionSerializers.kt:36)
+at kotlinx.serialization.internal.AbstractCollectionSerializer.deserialize(CollectionSerializers.kt:43)
+at kotlinx.serialization.json.internal.StreamingJsonDecoder.decodeSerializableValue(StreamingJsonDecoder.kt:69)
+at kotlinx.serialization.encoding.AbstractDecoder.decodeSerializableValue(AbstractDecoder.kt:43)
+at kotlinx.serialization.encoding.AbstractDecoder.decodeSerializableElement(AbstractDecoder.kt:70)
+at kotlinx.serialization.json.internal.StreamingJsonDecoder.decodeSerializableElement(StreamingJsonDecoder.kt:168)
+at androidx.room.migration.bundle.DatabaseBundle$$serializer.deserialize(DatabaseBundle.kt:26)
+at androidx.room.migration.bundle.DatabaseBundle$$serializer.deserialize(DatabaseBundle.kt:26)
+at kotlinx.serialization.json.internal.StreamingJsonDecoder.decodeSerializableValue(StreamingJsonDecoder.kt:69)
+at kotlinx.serialization.encoding.AbstractDecoder.decodeSerializableValue(AbstractDecoder.kt:43)
+at kotlinx.serialization.encoding.AbstractDecoder.decodeSerializableElement(AbstractDecoder.kt:70)
+at kotlinx.serialization.json.internal.StreamingJsonDecoder.decodeSerializableElement(StreamingJsonDecoder.kt:168)
+at androidx.room.migration.bundle.SchemaBundle$$serializer.deserialize(SchemaBundle.jvm.kt:28)
+at androidx.room.migration.bundle.SchemaBundle$$serializer.deserialize(SchemaBundle.jvm.kt:28)
+at kotlinx.serialization.json.internal.StreamingJsonDecoder.decodeSerializableValue(StreamingJsonDecoder.kt:69)
+at kotlinx.serialization.json.Json.decodeFromString(Json.kt:149)
+at androidx.room.migration.bundle.SchemaBundle$Companion.deserialize(SchemaBundle.jvm.kt:56)
+at androidx.room.testing.AndroidMigrationTestHelper.loadSchema(MigrationTestHelper.android.kt:408)
+at androidx.room.testing.AndroidMigrationTestHelper.loadSchema(MigrationTestHelper.android.kt:388)
+at androidx.room.testing.SupportSQLiteMigrationTestHelper.createDatabase(MigrationTestHelper.android.kt:482)
+at androidx.room.testing.MigrationTestHelper.createDatabase(MigrationTestHelper.android.kt:250)
+at com.runora.app.PersistenceTest$fileDatabaseSurvivesReopen$1.invokeSuspend(PersistenceTest.kt:36)
+at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:94)
+at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:70)
+at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:48)
+at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+at com.runora.app.PersistenceTest.fileDatabaseSurvivesReopen(PersistenceTest.kt:27)
+</failure>
+  </testcase>
+  <testcase name="validationAndFailurePrecedence" classname="com.runora.app.RepositoryContractTest" time="0.068" />
+  <testcase name="readFailureIsNotAnEmptySnapshot" classname="com.runora.app.RepositoryContractTest" time="1.597" />
+  <testcase name="launchesRunoraWithApplicationContainer" classname="com.runora.app.StartupSmokeTest" time="0.641" />
+  <testcase name="includesZeroDaysAndClipsSupportedRange" classname="com.runora.app.SummaryRepositoryTest" time="0.076" />
+  <testcase name="countsDoNotMultiply" classname="com.runora.app.SummaryRepositoryTest" time="0.102" />
+  <testcase name="daySnapshotObservesExerciseOrderAndCascade" classname="com.runora.app.SummaryRepositoryTest" time="0.108" />
+  <testcase name="staleEditorCannotUndoWidgetOrResurrect" classname="com.runora.app.TaskRepositoryTest" time="0.074" />
+  <testcase name="lifecycleKeepsIdentity" classname="com.runora.app.TaskRepositoryTest" time="0.104" />
+  <testcase name="cancellationPropagatesAndRollsBack" classname="com.runora.app.TransactionTest" time="0.04" />
+  <testcase name="foreignKeyRejectsOrphans" classname="com.runora.app.TransactionTest" time="0.005" />
+  <testcase name="failureRollsBackCascadeAndReorder" classname="com.runora.app.TransactionTest" time="0.124" />
+  <testcase name="rejectsPreviousDayAndMovedTask" classname="com.runora.app.WidgetActionTest" time="0.04" />
+  <testcase name="rechecksLocalDateImmediatelyBeforeWrite" classname="com.runora.app.WidgetActionTest" time="0.043" />
+  <testcase name="rejectsMovedTaskOnRenderedDay" classname="com.runora.app.WidgetActionTest" time="0.008" />
+  <testcase name="rejectsDeletedTarget" classname="com.runora.app.WidgetActionTest" time="0.044" />
+  <testcase name="completionIsIdempotentWithoutActivity" classname="com.runora.app.WidgetActionTest" time="0.042" />
+  <testcase name="concurrentCreateAllowsOne" classname="com.runora.app.WorkoutRepositoryTest" time="0.041" />
+  <testcase name="completeReopenAndCascade" classname="com.runora.app.WorkoutRepositoryTest" time="0.104" />
+</testsuite>

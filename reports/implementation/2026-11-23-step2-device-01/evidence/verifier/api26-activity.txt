@@ -1,0 +1,140 @@
+ACTIVITY MANAGER ACTIVITIES (dumpsys activity activities)
+Display #0 (activities from top to bottom):
+  Stack #1:
+  mFullscreen=true
+  mBounds=null
+    Task id #3
+    mFullscreen=true
+    mBounds=null
+    mMinWidth=-1
+    mMinHeight=-1
+    mLastNonFullscreenBounds=null
+    * TaskRecord{80baff6 #3 A=com.runora.app U=0 StackId=1 sz=1}
+      userId=0 effectiveUid=u0a66 mCallingUid=2000 mUserSetupComplete=true mCallingPackage=null
+      affinity=com.runora.app
+      intent={act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.runora.app/.MainActivity}
+      realActivity=com.runora.app/.MainActivity
+      autoRemoveRecents=false isPersistable=true numFullscreen=1 taskType=0 mTaskToReturnTo=1
+      rootWasReset=false mNeverRelinquishIdentity=true mReuseTask=false mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+      Activities=[ActivityRecord{7645f35 u0 com.runora.app/.MainActivity t3}]
+      askedCompatMode=false inRecents=true isAvailable=true
+      lastThumbnail=null lastThumbnailFile=/data/system_ce/0/recent_images/3_task_thumbnail.png
+      stackId=1
+      hasBeenVisible=true mResizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION mSupportsPictureInPicture=false isResizeable=true firstActiveTime=1795461493022 lastActiveTime=1795461493022 (inactive for 0s)
+      * Hist #0: ActivityRecord{7645f35 u0 com.runora.app/.MainActivity t3}
+          packageName=com.runora.app processName=com.runora.app
+          launchedFromUid=2000 launchedFromPackage=null userId=0
+          app=ProcessRecord{adb0ff7 2823:com.runora.app/u0a66}
+          Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.runora.app/.MainActivity }
+          frontOfTask=true task=TaskRecord{80baff6 #3 A=com.runora.app U=0 StackId=1 sz=1}
+          taskAffinity=com.runora.app
+          realActivity=com.runora.app/.MainActivity
+          baseDir=/data/app/com.runora.app-Qc7axtNYl5g8HihFd5H3yw==/base.apk
+          dataDir=/data/user/0/com.runora.app
+          stateNotNeeded=false componentSpecified=true mActivityType=0
+          compat={320dpi} labelRes=0x7f0c0001 icon=0x0 theme=0x7f0d0029
+          mLastReportedConfigurations:
+           mGlobalConfig={1.0 ?mcc?mnc [en_US] ldltr sw360dp w360dp h728dp 320dpi nrml long port finger qwerty/v/v -nav/h appBounds=Rect(0, 0 - 720, 1504) s.5}
+           mOverrideConfig={1.0 ?mcc?mnc [en_US] ldltr sw360dp w360dp h728dp 320dpi nrml long port finger qwerty/v/v -nav/h appBounds=Rect(0, 0 - 720, 1504) s.5}
+          CurrentConfiguration={1.0 ?mcc?mnc [en_US] ldltr sw360dp w360dp h728dp 320dpi nrml long port finger qwerty/v/v -nav/h appBounds=Rect(0, 0 - 720, 1504) s.5}
+          taskDescription: iconFilename=null label="null" primaryColor=fff5f5f5
+           backgroundColor=fffafafa
+           statusBarColor=ff757575
+           navigationBarColor=ff000000
+          launchFailed=false launchCount=1 lastLaunchTime=-693ms
+          haveState=false icicle=null
+          state=RESUMED stopped=false delayedResume=false finishing=false
+          keysPaused=false inHistory=true visible=true sleeping=false idle=true mStartingWindowState=STARTING_WINDOW_SHOWN
+          fullscreen=true noDisplay=false immersive=false launchMode=0
+          frozenBeforeDestroy=false forceNewConfig=false
+          mActivityType=APPLICATION_ACTIVITY_TYPE
+          resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+          mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+
+    Running activities (most recent first):
+      TaskRecord{80baff6 #3 A=com.runora.app U=0 StackId=1 sz=1}
+        Run #0: ActivityRecord{7645f35 u0 com.runora.app/.MainActivity t3}
+
+    mResumedActivity: ActivityRecord{7645f35 u0 com.runora.app/.MainActivity t3}
+
+  Stack #0:
+  mFullscreen=true
+  mBounds=null
+    Task id #2
+    mFullscreen=true
+    mBounds=null
+    mMinWidth=-1
+    mMinHeight=-1
+    mLastNonFullscreenBounds=null
+    * TaskRecord{e2d3e64 #2 I=com.android.launcher3/.Launcher U=0 StackId=0 sz=1}
+      userId=0 effectiveUid=u0a14 mCallingUid=0 mUserSetupComplete=true mCallingPackage=null
+      intent={act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.Launcher}
+      realActivity=com.android.launcher3/.Launcher
+      autoRemoveRecents=false isPersistable=true numFullscreen=1 taskType=1 mTaskToReturnTo=1
+      rootWasReset=false mNeverRelinquishIdentity=true mReuseTask=false mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+      Activities=[ActivityRecord{8522d4c u0 com.android.launcher3/.Launcher t2}]
+      askedCompatMode=false inRecents=true isAvailable=true
+      lastThumbnail=null lastThumbnailFile=/data/system_ce/0/recent_images/2_task_thumbnail.png
+      stackId=0
+      hasBeenVisible=true mResizeMode=RESIZE_MODE_RESIZEABLE mSupportsPictureInPicture=false isResizeable=true firstActiveTime=1795461492919 lastActiveTime=1795461492919 (inactive for 0s)
+      * Hist #0: ActivityRecord{8522d4c u0 com.android.launcher3/.Launcher t2}
+          packageName=com.android.launcher3 processName=com.android.launcher3
+          launchedFromUid=0 launchedFromPackage=null userId=0
+          app=ProcessRecord{79e38cd 2129:com.android.launcher3/u0a14}
+          Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.Launcher }
+          frontOfTask=true task=TaskRecord{e2d3e64 #2 I=com.android.launcher3/.Launcher U=0 StackId=0 sz=1}
+          taskAffinity=null
+          realActivity=com.android.launcher3/.Launcher
+          baseDir=/system/priv-app/Launcher3/Launcher3.apk
+          dataDir=/data/user/0/com.android.launcher3
+          stateNotNeeded=true componentSpecified=false mActivityType=1
+          compat={320dpi} labelRes=0x7f0e0006 icon=0x7f020014 theme=0x7f110001
+          mLastReportedConfigurations:
+           mGlobalConfig={1.0 ?mcc?mnc [en_US] ldltr sw360dp w360dp h728dp 320dpi nrml long port finger qwerty/v/v -nav/h appBounds=Rect(0, 0 - 720, 1504) s.5}
+           mOverrideConfig={1.0 ?mcc?mnc [en_US] ldltr sw360dp w360dp h728dp 320dpi nrml long port finger qwerty/v/v -nav/h appBounds=Rect(0, 0 - 720, 1504) s.5}
+          CurrentConfiguration={1.0 ?mcc?mnc [en_US] ldltr sw360dp w360dp h728dp 320dpi nrml long port finger qwerty/v/v -nav/h appBounds=Rect(0, 0 - 720, 1504) s.5}
+          taskDescription: iconFilename=null label="null" primaryColor=fff5f5f5
+           backgroundColor=fffafafa
+           statusBarColor=0
+           navigationBarColor=0
+          launchFailed=false launchCount=1 lastLaunchTime=-3m37s172ms
+          haveState=false icicle=null
+          state=PAUSED stopped=false delayedResume=false finishing=false
+          keysPaused=false inHistory=true visible=false sleeping=false idle=true mStartingWindowState=STARTING_WINDOW_NOT_SHOWN
+          fullscreen=true noDisplay=false immersive=false launchMode=2
+          frozenBeforeDestroy=false forceNewConfig=false
+          mActivityType=HOME_ACTIVITY_TYPE
+          waitingVisible=true nowVisible=false lastVisibleTime=-3m35s526ms
+          resizeMode=RESIZE_MODE_RESIZEABLE
+          mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+
+    Running activities (most recent first):
+      TaskRecord{e2d3e64 #2 I=com.android.launcher3/.Launcher U=0 StackId=0 sz=1}
+        Run #0: ActivityRecord{8522d4c u0 com.android.launcher3/.Launcher t2}
+
+    mLastPausedActivity: ActivityRecord{8522d4c u0 com.android.launcher3/.Launcher t2}
+
+  Activities waiting to stop:
+    TaskRecord{e2d3e64 #2 I=com.android.launcher3/.Launcher U=0 StackId=0 sz=1}
+      Stop #0: ActivityRecord{8522d4c u0 com.android.launcher3/.Launcher t2}
+
+  Activities waiting for another to become visible:
+    TaskRecord{e2d3e64 #2 I=com.android.launcher3/.Launcher U=0 StackId=0 sz=1}
+      Wait #0: ActivityRecord{8522d4c u0 com.android.launcher3/.Launcher t2}
+
+  ResumedActivity: ActivityRecord{7645f35 u0 com.runora.app/.MainActivity t3}
+  mFocusedStack=ActivityStack{f3ad582 stackId=1, 1 tasks} mLastFocusedStack=ActivityStack{f3ad582 stackId=1, 1 tasks}
+  mSleepTimeout=false
+  mCurTaskIdForUser={0=3}
+  mUserStackInFront={}
+  mActivityContainers={0=ActivtyContainer{0}A, 1=ActivtyContainer{1}A}
+  mLockTaskModeState=NONE  mLockTaskPackages (userId:packages)=
+    0:[]
+ mLockTaskModeTasks[]
+  KeyguardController:
+    mKeyguardShowing=false
+    mKeyguardGoingAway=false
+    mOccluded=false
+    mDismissingKeyguardActivity=null
+    mDismissalRequested=false
+    mVisibilityTransactionDepth=0

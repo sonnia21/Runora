@@ -1,0 +1,17 @@
+Performing Streamed Install
+Success
+Stopping: com.runora.app
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.runora.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.runora.app/.MainActivity
+TotalTime: 5980
+WaitTime: 5988
+Complete
+
+    topResumedActivity=ActivityRecord{171736677 u0 com.runora.app/.MainActivity t7}
+  ResumedActivity: ActivityRecord{171736677 u0 com.runora.app/.MainActivity t7}
+Runora PID 1900
+I/ActivityManager(  688): Start proc 1900:com.runora.app/u0a150 for next-top-activity {com.runora.app/com.runora.app.MainActivity}
+I/ActivityTaskManager(  688): Displayed com.runora.app/.MainActivity for user 0: +5s980ms
+

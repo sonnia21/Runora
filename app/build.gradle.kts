@@ -59,6 +59,8 @@ dependencies {
     implementation(libs.compose.ui.tooling.preview)
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
+    // Instrumentation shares the debug app's serialization core with Room's schema reader.
+    debugImplementation(platform(libs.kotlinx.serialization.bom))
 
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)

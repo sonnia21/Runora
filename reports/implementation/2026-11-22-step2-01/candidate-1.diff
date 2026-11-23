@@ -1,0 +1,25 @@
+diff --git a/app/src/main/java/com/runora/app/di/AppContainer.kt b/app/src/main/java/com/runora/app/di/AppContainer.kt
+index 45ab000..5064157 100644
+--- a/app/src/main/java/com/runora/app/di/AppContainer.kt
++++ b/app/src/main/java/com/runora/app/di/AppContainer.kt
+@@ -1,7 +1,20 @@
+ package com.runora.app.di
+ 
+ import android.content.Context
++import androidx.room.Room
++import com.runora.app.data.local.RunoraDatabase
++import com.runora.app.data.repository.PlannerRepository
++import com.runora.app.data.repository.RoomPlannerRepository
++import com.runora.app.domain.AppClock
++import com.runora.app.domain.SystemAppClock
+ 
+ class AppContainer(context: Context) {
+     val applicationContext: Context = context.applicationContext
++    val clock: AppClock = SystemAppClock()
++
++    private val database by lazy {
++        Room.databaseBuilder(applicationContext, RunoraDatabase::class.java, RunoraDatabase.NAME)
++            .build()
++    }
++    val repository: PlannerRepository by lazy { RoomPlannerRepository(database, clock) }
+ }
