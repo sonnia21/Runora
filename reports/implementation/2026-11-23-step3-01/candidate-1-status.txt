@@ -1,0 +1,39 @@
+ M app/src/main/AndroidManifest.xml
+ M app/src/main/java/com/runora/app/MainActivity.kt
+ M app/src/main/java/com/runora/app/di/AppContainer.kt
+ M app/src/main/res/values-night/themes.xml
+ M app/src/main/res/values/strings.xml
+ M app/src/main/res/values/themes.xml
+?? app/src/androidTest/java/com/runora/app/CommonComponentsUiTest.kt
+?? app/src/androidTest/java/com/runora/app/DayNavigationUiTest.kt
+?? app/src/androidTest/java/com/runora/app/DayScreenUiTest.kt
+?? app/src/androidTest/java/com/runora/app/StartupUiTest.kt
+?? app/src/androidTest/java/com/runora/app/ThemeUiTest.kt
+?? app/src/androidTest/java/com/runora/app/UiEvidence.kt
+?? app/src/main/java/com/runora/app/ui/components/BrandHeader.kt
+?? app/src/main/java/com/runora/app/ui/components/DateHeader.kt
+?? app/src/main/java/com/runora/app/ui/components/FormControls.kt
+?? app/src/main/java/com/runora/app/ui/components/SectionCard.kt
+?? app/src/main/java/com/runora/app/ui/components/StateMessages.kt
+?? app/src/main/java/com/runora/app/ui/day/DayScreen.kt
+?? app/src/main/java/com/runora/app/ui/day/DayViewModel.kt
+?? app/src/main/java/com/runora/app/ui/navigation/Routes.kt
+?? app/src/main/java/com/runora/app/ui/navigation/RunoraNavHost.kt
+?? app/src/main/java/com/runora/app/ui/theme/Color.kt
+?? app/src/main/java/com/runora/app/ui/theme/RunoraTheme.kt
+?? app/src/main/java/com/runora/app/ui/theme/Shape.kt
+?? app/src/main/java/com/runora/app/ui/theme/Type.kt
+?? app/src/main/res/drawable/ic_activity.xml
+?? app/src/main/res/drawable/ic_day.xml
+?? app/src/main/res/drawable/ic_meals.xml
+?? app/src/main/res/drawable/ic_month.xml
+?? app/src/main/res/drawable/ic_next.xml
+?? app/src/main/res/drawable/ic_previous.xml
+?? app/src/main/res/drawable/ic_tasks.xml
+?? app/src/main/res/drawable/ic_week.xml
+?? app/src/main/res/drawable/ic_workout.xml
+?? app/src/main/res/drawable/runora_book.xml
+?? app/src/main/res/drawable/runora_ornament.xml
+?? app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+?? app/src/test/java/com/runora/app/ui/day/DayViewModelTest.kt
+?? app/src/test/java/com/runora/app/ui/theme/ColorContrastTest.kt

@@ -1,0 +1,190 @@
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index e226e1f..b5b30ad 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -5,11 +5,13 @@
+         android:allowBackup="false"
+         android:dataExtractionRules="@xml/data_extraction_rules"
+         android:fullBackupContent="@xml/backup_rules"
++        android:icon="@mipmap/ic_launcher"
+         android:label="@string/app_name"
+         android:theme="@style/Theme.Runora">
+         <activity
+             android:name=".MainActivity"
+-            android:exported="true">
++            android:exported="true"
++            android:windowSoftInputMode="adjustResize">
+             <intent-filter>
+                 <action android:name="android.intent.action.MAIN" />
+                 <category android:name="android.intent.category.LAUNCHER" />
+diff --git a/app/src/main/java/com/runora/app/MainActivity.kt b/app/src/main/java/com/runora/app/MainActivity.kt
+index ddf5609..6c43b47 100644
+--- a/app/src/main/java/com/runora/app/MainActivity.kt
++++ b/app/src/main/java/com/runora/app/MainActivity.kt
+@@ -1,18 +1,62 @@
+ package com.runora.app
+ 
++import android.content.BroadcastReceiver
++import android.content.Context
++import android.content.Intent
++import android.content.IntentFilter
++import android.graphics.Color
+ import android.os.Bundle
+ import androidx.activity.ComponentActivity
++import androidx.activity.SystemBarStyle
+ import androidx.activity.compose.setContent
+-import androidx.compose.foundation.layout.Box
+-import androidx.compose.foundation.layout.fillMaxSize
+-import androidx.compose.ui.Modifier
++import androidx.activity.enableEdgeToEdge
++import androidx.activity.viewModels
++import androidx.core.content.ContextCompat
++import com.runora.app.ui.day.DayViewModel
++import com.runora.app.ui.navigation.RunoraNavHost
++import com.runora.app.ui.theme.RunoraTheme
+ 
+ class MainActivity : ComponentActivity() {
++    private val dayViewModel: DayViewModel by viewModels {
++        (application as RunoraApplication).container.dayViewModelFactory
++    }
++    private val dateChanges = object : BroadcastReceiver() {
++        override fun onReceive(context: Context, intent: Intent) {
++            dayViewModel.refreshToday()
++        }
++    }
++
+     override fun onCreate(savedInstanceState: Bundle?) {
+         super.onCreate(savedInstanceState)
++        enableEdgeToEdge(
++            navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
++        )
+ 
+         setContent {
+-            Box(Modifier.fillMaxSize())
++            RunoraTheme {
++                RunoraNavHost(dayViewModel)
++            }
+         }
+     }
++
++    override fun onStart() {
++        super.onStart()
++        ContextCompat.registerReceiver(
++            this,
++            dateChanges,
++            IntentFilter().apply {
++                addAction(Intent.ACTION_DATE_CHANGED)
++                addAction(Intent.ACTION_TIME_CHANGED)
++                addAction(Intent.ACTION_TIMEZONE_CHANGED)
++                addAction(Intent.ACTION_TIME_TICK)
++            },
++            ContextCompat.RECEIVER_NOT_EXPORTED,
++        )
++        dayViewModel.refreshToday()
++    }
++
++    override fun onStop() {
++        unregisterReceiver(dateChanges)
++        super.onStop()
++    }
+ }
+diff --git a/app/src/main/java/com/runora/app/di/AppContainer.kt b/app/src/main/java/com/runora/app/di/AppContainer.kt
+index 5064157..ef15853 100644
+--- a/app/src/main/java/com/runora/app/di/AppContainer.kt
++++ b/app/src/main/java/com/runora/app/di/AppContainer.kt
+@@ -1,12 +1,16 @@
+ package com.runora.app.di
+ 
+ import android.content.Context
++import androidx.lifecycle.createSavedStateHandle
++import androidx.lifecycle.viewmodel.initializer
++import androidx.lifecycle.viewmodel.viewModelFactory
+ import androidx.room.Room
+ import com.runora.app.data.local.RunoraDatabase
+ import com.runora.app.data.repository.PlannerRepository
+ import com.runora.app.data.repository.RoomPlannerRepository
+ import com.runora.app.domain.AppClock
+ import com.runora.app.domain.SystemAppClock
++import com.runora.app.ui.day.DayViewModel
+ 
+ class AppContainer(context: Context) {
+     val applicationContext: Context = context.applicationContext
+@@ -17,4 +21,8 @@ class AppContainer(context: Context) {
+             .build()
+     }
+     val repository: PlannerRepository by lazy { RoomPlannerRepository(database, clock) }
++
++    internal val dayViewModelFactory = viewModelFactory {
++        initializer { DayViewModel(createSavedStateHandle(), clock, repository::observeDay) }
++    }
+ }
+diff --git a/app/src/main/res/values-night/themes.xml b/app/src/main/res/values-night/themes.xml
+index d0352a2..a95e416 100644
+--- a/app/src/main/res/values-night/themes.xml
++++ b/app/src/main/res/values-night/themes.xml
+@@ -1,4 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <style name="Theme.Runora" parent="android:style/Theme.Material.NoActionBar" />
++    <style name="Theme.Runora" parent="android:style/Theme.Material.NoActionBar">
++        <item name="android:windowBackground">#111C1A</item>
++    </style>
+ </resources>
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index 5dca48e..886cb35 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -1,4 +1,40 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+     <string name="app_name">Runora</string>
++    <string name="nav_day">Deň</string>
++    <string name="nav_week">Týždeň</string>
++    <string name="nav_month">Mesiac</string>
++    <string name="week_unavailable">Týždenný prehľad zatiaľ nie je dostupný.</string>
++    <string name="month_unavailable">Mesačný prehľad zatiaľ nie je dostupný.</string>
++    <string name="week_dates">%1$s – %2$s</string>
++    <string name="previous_day">Predchádzajúci deň</string>
++    <string name="next_day">Nasledujúci deň</string>
++    <string name="choose_date">%1$s, vybrať dátum</string>
++    <string name="today">Dnes</string>
++    <string name="date_unsupported">Dátum v telefóne je mimo rozsahu 1. 1. 2026 až 31. 12. 2100. Tlačidlo Dnes otvorí najbližší podporovaný deň.</string>
++    <string name="loading">Načítavanie plánu…</string>
++    <string name="empty_day">Tento deň ešte nemá plán.</string>
++    <string name="read_error">Údaje sa nepodarilo načítať.</string>
++    <string name="retry">Skúsiť znova</string>
++    <string name="activities">Aktivity</string>
++    <string name="tasks">Úlohy</string>
++    <string name="workout">Tréning</string>
++    <string name="meals">Jedlá</string>
++    <string name="empty_activities">Zatiaľ žiadne aktivity.</string>
++    <string name="empty_tasks">Zatiaľ žiadne úlohy.</string>
++    <string name="empty_workout">Na tento deň nemáš tréning.</string>
++    <string name="empty_meals">Zatiaľ žiadne jedlá.</string>
++    <string name="task_count">%1$d z %2$d</string>
++    <string name="task_count_description">Splnené úlohy: %1$d z %2$d</string>
++    <string name="task_completed">Splnená</string>
++    <string name="task_pending">Nesplnená</string>
++    <string name="workout_completed">Dokončený</string>
++    <string name="workout_pending">Nedokončený</string>
++    <string name="meal_breakfast">Raňajky</string>
++    <string name="meal_lunch">Obed</string>
++    <string name="meal_dinner">Večera</string>
++    <string name="meal_snack">Snack</string>
++    <string name="meal_type_and_time">%1$s · %2$s</string>
++    <string name="confirm_date">Potvrdiť</string>
++    <string name="cancel">Zrušiť</string>
+ </resources>
+diff --git a/app/src/main/res/values/themes.xml b/app/src/main/res/values/themes.xml
+index bfcf20c..8ebc4b8 100644
+--- a/app/src/main/res/values/themes.xml
++++ b/app/src/main/res/values/themes.xml
+@@ -1,4 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <style name="Theme.Runora" parent="android:style/Theme.Material.Light.NoActionBar" />
++    <color name="runora_launcher_background">#245C46</color>
++    <style name="Theme.Runora" parent="android:style/Theme.Material.Light.NoActionBar">
++        <item name="android:windowBackground">#F5EFDF</item>
++    </style>
+ </resources>

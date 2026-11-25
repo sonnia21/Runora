@@ -1,0 +1,557 @@
+{
+  "base": "15d3f5dfeb2bbe6804b85d0516a243cdeaf8ad62",
+  "candidate": "step3-v1",
+  "excluded": "all pipeline reports for context isolation",
+  "files": [
+    {
+      "path": ".agents/agents/implementer.md",
+      "sha256": "e2f455c41e4c292badec93537669406f21d085c20f9f5fa8c4900e95b079122e",
+      "bytes": 2752
+    },
+    {
+      "path": ".agents/agents/verifier.md",
+      "sha256": "452ce12ae43aedb5ad7593fb0772342c2dd4d47d6600ce7fbaeb965e2b962fbc",
+      "bytes": 3254
+    },
+    {
+      "path": ".agents/skills/implement/SKILL.md",
+      "sha256": "593452ca0eefa2daa46df14ee17af7d599fdadb32aa71e162968ce9775f3da69",
+      "bytes": 7728
+    },
+    {
+      "path": ".codex/agents/implementer.toml",
+      "sha256": "25003c448607e0324e53f92602f62adc0bd671dd9d01ef080de7f8d761432457",
+      "bytes": 428
+    },
+    {
+      "path": ".codex/agents/verifier.toml",
+      "sha256": "6b2cc69c0a0e40b4de9b410a4729931ef1cec0829b4ab1c8b9400bad269756e4",
+      "bytes": 501
+    },
+    {
+      "path": ".codex/config.toml",
+      "sha256": "4f8ed146abf01c56710f9c45eec2d9f54c89e14055295331ec7b56c6511e0df0",
+      "bytes": 335
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "ae58971fd773ee1c787aabb95003ac562a6e70406754341dc00e8bc0469cb661",
+      "bytes": 46
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "67aeba2f7ac8cc2603ae68c78540952c5dfb97da81b481823db016c56e021e7f",
+      "bytes": 402
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "eac03f48d36aa8e8ab97f329b9f9646092c40e10b5d7a2fdc295ce6b8f6482dc",
+      "bytes": 1995
+    },
+    {
+      "path": "DESIGN.md",
+      "sha256": "c81bf1f33ddf22c42f95e65565910b34842be33f2f56bde3c39c5d3c5a07c790",
+      "bytes": 69655
+    },
+    {
+      "path": "EPICS.md",
+      "sha256": "78d98c8efbfcaf7c06a99482a74642627d8dbce8b0b5e91c98cc53b009b33d8a",
+      "bytes": 4872
+    },
+    {
+      "path": "INITIATIVE.md",
+      "sha256": "fda98fc8ef5b2dadb96d8cc2f7f30ae8e8d790c5646657b327c51e8ba39f7ab1",
+      "bytes": 5287
+    },
+    {
+      "path": "README.md",
+      "sha256": "3acbcf428414c6db9645944a3f17b67ec3d3f8ab1632505b5795ef7025d2248f",
+      "bytes": 435
+    },
+    {
+      "path": "SPEC.md",
+      "sha256": "ed5112aa297a0adeaaba29b576b3a766b9e27e4b0cf0f5cf6e6c3eeb99618ef1",
+      "bytes": 12348
+    },
+    {
+      "path": "USER_STORIES.md",
+      "sha256": "8280ab142c4091d45abccf1a0b9112ad593837c9d8658b8c5089d940969013e1",
+      "bytes": 13100
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "sha256": "553e5fe893734cd4f16bfed9f828e8dee2b8146c427e1ce083a29eea35835c4b",
+      "bytes": 2629
+    },
+    {
+      "path": "app/schemas/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "app/schemas/com.runora.app.data.local.RunoraDatabase/1.json",
+      "sha256": "9ef6b1bdd99aed70e09e918e1d0254d4118590d5217b37ec0bd5fcdcee8bb65b",
+      "bytes": 9896
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/ActivityRepositoryTest.kt",
+      "sha256": "b76655cd96a71d7c42f8f9593633c65c5a9ae6e716c69bec7023cc91ccfafea5",
+      "bytes": 2356
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/CommonComponentsUiTest.kt",
+      "sha256": "e1a3678c2c8668e3296ab26724eb2d4e627881d79ce27f9bb159a6c510488480",
+      "bytes": 5602
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/DateRepositoryTest.kt",
+      "sha256": "63251712f5f865bb5521a9cc74f841085e1320df9875c5c4fbb95561ab481683",
+      "bytes": 1993
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/DayNavigationUiTest.kt",
+      "sha256": "55f08bb1bdf4bca0a79438c19e80eed214a5729a030c67166d2842bd9f80425b",
+      "bytes": 6696
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/DayScreenUiTest.kt",
+      "sha256": "9a096781e7628f3ab3557628fec517f8d9255c4b668d50718e9ca8e0c7ff6292",
+      "bytes": 5705
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/ExerciseRepositoryTest.kt",
+      "sha256": "ce159a6f98830b5caf4ac6abe311b23237c2879b51e00ffa0b2fcd1c93229544",
+      "bytes": 3913
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/MealRepositoryTest.kt",
+      "sha256": "3727f32339d6d801d2001ed8fe97f79ed9022ef62a2e834a125a00b73ae42821",
+      "bytes": 2047
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/PersistenceTest.kt",
+      "sha256": "168d7827ad4fbdc30f1352f1d36a93c747717234df8dfcae84c3e1a62d1fc6af",
+      "bytes": 2614
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/RepositoryContractTest.kt",
+      "sha256": "e2953399f1c6ce22e340896cc6902abb3b8800bf46bff947e069045edcea8e84",
+      "bytes": 7095
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/RepositoryTest.kt",
+      "sha256": "b09b5ad067d365a9176cdcb7a8ef539f723aa9fe5a1ecaa98cc53cdbc3a13442",
+      "bytes": 889
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/StartupSmokeTest.kt",
+      "sha256": "44cf1f7cbd8d05f08a4227f892845c83b3c275302798f37723729a472aae5f04",
+      "bytes": 1057
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/StartupUiTest.kt",
+      "sha256": "8ad2f9c83b9d7335c650072fecb09172bf820c8150cf7885443e75ac6f7434bf",
+      "bytes": 689
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/SummaryRepositoryTest.kt",
+      "sha256": "01662afb2972d79c96dc1f8cbf36d934d846fb65cb9ef0d9e84bbf8f1bee2751",
+      "bytes": 4113
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/TaskRepositoryTest.kt",
+      "sha256": "29a1bd29f20ea957362c80bcee9a2363ce28c0ba65b5d8341edc163d7590c27f",
+      "bytes": 2984
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/TestFixtures.kt",
+      "sha256": "7fc4f7319fd723ddb4973c487d698c1e7ec62451f8ed0bf7acd183d984f7e25e",
+      "bytes": 5921
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/ThemeUiTest.kt",
+      "sha256": "1a0185472c9a65f0fbdfb0fbf4aa8b34db3ac5ebc361b3f65a815fccc323b43b",
+      "bytes": 3080
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/TransactionTest.kt",
+      "sha256": "339d680c62a3d249d06a63fdb4d230565a7775edb9815e3af99e56c125ffe98c",
+      "bytes": 2909
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/UiEvidence.kt",
+      "sha256": "19ac8934fa4023101dc2db7482181b98650b59a9b7069ab24cedcd5bd15f01c7",
+      "bytes": 818
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/WidgetActionTest.kt",
+      "sha256": "b757310d685ab20e64a67a36ca46cfca249bcf93c0027970826e9ef79e986604",
+      "bytes": 3536
+    },
+    {
+      "path": "app/src/androidTest/java/com/runora/app/WorkoutRepositoryTest.kt",
+      "sha256": "16a97e6010d267762b63c29f52413429317274bb832b809e0b7b292fcfc02d8b",
+      "bytes": 3267
+    },
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "sha256": "fd0d0656262763f1c641c3c34a5657cf8ea204f0910e4820fa01e9b0afb8356b",
+      "bytes": 857
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/MainActivity.kt",
+      "sha256": "c080a524e055ae65ad4ff4695b8ee70836a49acc55de3a091750cf5a789429e8",
+      "bytes": 1922
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/RunoraApplication.kt",
+      "sha256": "03aabb88be4102f6934e08073f9500667921882662d4300715a4ad43575df1f7",
+      "bytes": 201
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/data/local/RunoraDatabase.kt",
+      "sha256": "e008ac1b33b9cba92c79afc5e602f6cfbe3d9c8b087533756d6d0440458166ef",
+      "bytes": 1159
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/data/local/dao/ActivityDao.kt",
+      "sha256": "2b489ab4b51ed199440c5cf94455cd8521b16ad7ccd22dac00c1eda595d2bae3",
+      "bytes": 1167
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/data/local/dao/DayCounts.kt",
+      "sha256": "4a15941d336804535cc8c9385e4ef445bd8bbd32790bf8b202fb485d5bb403b7",
+      "bytes": 220
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/data/local/dao/ExerciseDao.kt",
+      "sha256": "69296571b823801ced62dd0fd2b4954d2654a3ec9736ea6b2c69c8c3fd1314ba",
+      "bytes": 1137
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/data/local/dao/MealDao.kt",
+      "sha256": "c4725c6a70c4898792efaf26131fd1831d8ba667eee4b246f225a4338293f94a",
+      "bytes": 1207
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/data/local/dao/TaskDao.kt",
+      "sha256": "4277dcfcc9c26d52f4ab705bbcb4b6369cd27f153242675580c8b741f7c3bdab",
+      "bytes": 1403
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/data/local/dao/WorkoutDao.kt",
+      "sha256": "f0d7703301c352fb21bb9ef8c6590715f321b732fd417267f32fd311e4824614",
+      "bytes": 1150
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/data/local/entity/ActivityEntity.kt",
+      "sha256": "ea8093c4152e106d19e2470a449043b7a8c8e116ad2b245a8a5b16bcefee90d3",
+      "bytes": 394
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/data/local/entity/ExerciseEntity.kt",
+      "sha256": "d4893d2c42f17575ae93e777045561ef2796755fa48852e18a75f20d9e77a641",
+      "bytes": 700
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/data/local/entity/MealEntity.kt",
+      "sha256": "6c2b620bb97f8b6e62d1d75379ef5074399186ecf8de40123844b83367e9c36a",
+      "bytes": 403
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/data/local/entity/TaskEntity.kt",
+      "sha256": "276090b28c21f019c9ade6575ba8a8a599129e649111401e3ab8a555f4101862",
+      "bytes": 389
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/data/local/entity/WorkoutEntity.kt",
+      "sha256": "6189175a202624be8f9159a5e4dc964f8792b67d10730dd4ace915bb59bfbbba",
+      "bytes": 420
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/data/local/mappers/PlannerMappers.kt",
+      "sha256": "7b78b32e17cd3fc1f52f0c2adfb99d3563b906dfa721b4aecc3bbf83414ac5da",
+      "bytes": 1544
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/data/repository/PlannerRepository.kt",
+      "sha256": "271126c0cc57d7ae2a1d920f121014858dfa8840ddfe0985f3724d86873ea706",
+      "bytes": 2872
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/data/repository/RoomPlannerRepository.kt",
+      "sha256": "2428bf065269350c130fc726cfe0865dbe3e5051a68b1b57bb243ab3b32a3454",
+      "bytes": 17602
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/di/AppContainer.kt",
+      "sha256": "4998a6fd0562e4def610c3be5ba1dcb148441594884377f99eb1965c804d1eca",
+      "bytes": 1081
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/domain/AppClock.kt",
+      "sha256": "60158f825280d210a3c564c531f45b44809ca26b39b7101ee1a433996e6ee2da",
+      "bytes": 473
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/domain/DateRules.kt",
+      "sha256": "ce63b32c3fafe4a82b30ec767e4285755d4b0938a090ba0d66fb4a60978df8b4",
+      "bytes": 1751
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/domain/InputValidator.kt",
+      "sha256": "8d36fca01f8b920aa01ee29b1d4d9fe925e9ecbb89322975ccc727e860e4af7a",
+      "bytes": 4964
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/domain/WeightParser.kt",
+      "sha256": "813d8ed88d1e7b2298163e7d1b9c3ddc7ba2d42ded14e7b689988d6d1042bce6",
+      "bytes": 837
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/model/PlannerInputs.kt",
+      "sha256": "ab00038d1d8e66478d8729f7bebc924b7ca7b7c8251431fb85781246f38cbe84",
+      "bytes": 952
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/model/PlannerModels.kt",
+      "sha256": "582fc25ba74164a1483653eb582fc4b0cd788210654436962e71b91ab52c247b",
+      "bytes": 1711
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/model/RepoResult.kt",
+      "sha256": "3455cdf86e445e063a080ed651cca1243a8ed3ebb5bf408ea4a5ba955c2daf06",
+      "bytes": 536
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/ui/components/BrandHeader.kt",
+      "sha256": "47526ed402cb1de0078665a944def393618035a1faaa02e36e09e82dc35e6614",
+      "bytes": 1569
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/ui/components/DateHeader.kt",
+      "sha256": "f24882855bdfb20c543cd497524c1da9d00193677d82b5317d4ef71cd19d4dc3",
+      "bytes": 8540
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/ui/components/FormControls.kt",
+      "sha256": "963590805532aa33151910591df7e7505b0821ef61afb2f04322b5dd34814466",
+      "bytes": 2988
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/ui/components/SectionCard.kt",
+      "sha256": "3252614504d1af6f3b0178ee83b289c5c84e6526e081f23cb392bead09573ccc",
+      "bytes": 2761
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/ui/components/StateMessages.kt",
+      "sha256": "cec0e0d123f724b4452675da75233a67cd2ba5f8d18aa0f0c92206cca9e82c45",
+      "bytes": 3246
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/ui/day/DayScreen.kt",
+      "sha256": "69f11ba8a21430ac5539cbb96c3e083ef0146c15964b78b0a1f6b10be0799486",
+      "bytes": 6248
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/ui/day/DayViewModel.kt",
+      "sha256": "40988cfbb4685ba489f2c32c1cf0b283751e63328305c53c47a9912368f649a0",
+      "bytes": 3519
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/ui/navigation/Routes.kt",
+      "sha256": "2966d24fe8de827f32e8758890f51f0a45fcdb3413c05ce7e0f6a5f3658d5051",
+      "bytes": 1224
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/ui/navigation/RunoraNavHost.kt",
+      "sha256": "dc24760afb209279911d362a16b5dd117707f2c2d0bf264793767995136647cb",
+      "bytes": 11470
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/ui/theme/Color.kt",
+      "sha256": "3b74bf95607c1962881930b5d2c668911314c3aea012c7bd921dfe59424fb8bc",
+      "bytes": 3070
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/ui/theme/RunoraTheme.kt",
+      "sha256": "53ae61a735c7cfa2bcaa41ef1aff7963f87e9847213c5f18865e9a78354a12a9",
+      "bytes": 466
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/ui/theme/Shape.kt",
+      "sha256": "9d7831ded52400f24d03bdac89cf4d0c3c3d1ad0f6688d6f250f54165806912d",
+      "bytes": 685
+    },
+    {
+      "path": "app/src/main/java/com/runora/app/ui/theme/Type.kt",
+      "sha256": "f06dee450517781833b80ef62369ba0993cb3291013c93f3957272178e12fd1e",
+      "bytes": 1256
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_activity.xml",
+      "sha256": "1acccf3479b2f6f8ab4e1a5a9b039a9b0ebcd15fb55cf55c7c31fa645264e894",
+      "bytes": 492
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_day.xml",
+      "sha256": "a6da49d598c3ab5c0fe695880ba886b7334dfcfc0391eee7c8df33dcdb53eeef",
+      "bytes": 573
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_meals.xml",
+      "sha256": "da737f90785500af368313c70a0e4e05523118a866e8479bd5dacc2237947689",
+      "bytes": 491
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_month.xml",
+      "sha256": "72317ef91204027d4c311a3121aa962fe0a385c04190f361b3220ffc15e6f6d8",
+      "bytes": 591
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_next.xml",
+      "sha256": "7637dc56836a85eeb4c6217c7d93d9b2587f0a136b33deaf3b99a0ed628e8d62",
+      "bytes": 450
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_previous.xml",
+      "sha256": "7034e419e07ae61c58e35e9e09b9c3e1c6e543e35077ca610dc454b7fd0db987",
+      "bytes": 451
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_tasks.xml",
+      "sha256": "2243fbcea377c2358abb34159c978e3af257485fa5c795c785b19eaf3f09de14",
+      "bytes": 486
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_week.xml",
+      "sha256": "0e25ff28a20fd5e46de349e501e752d60df1ed33ddb6d9d112e6351b3f187f66",
+      "bytes": 549
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_workout.xml",
+      "sha256": "2e3e4ef4d2308cb5cfbedf21ba4e2b8f1b51c35031163f94e351d7e56047076e",
+      "bytes": 472
+    },
+    {
+      "path": "app/src/main/res/drawable/runora_book.xml",
+      "sha256": "c15886a807d896057ef5aa686b1b3b0e45080fb2b91883d9ade4b71eaef68f23",
+      "bytes": 713
+    },
+    {
+      "path": "app/src/main/res/drawable/runora_ornament.xml",
+      "sha256": "d9848f7c4067cc581cbb2b099916ec19704ff47c7840da77eacc7c0e28ff70b0",
+      "bytes": 473
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "sha256": "fbcb233dc0f6a0f51b68ef26f082d28e1d95c2793b6c85cf68180c717f8387e0",
+      "bytes": 284
+    },
+    {
+      "path": "app/src/main/res/values-night/themes.xml",
+      "sha256": "bde66aa1d3e6070dc00bca523cb9b20ad83214080f3e4fee337a54e2fb83a8c1",
+      "bytes": 220
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "sha256": "e2cb592d5d7c5a8bc2414b3c49ee2d6684cc03a26c1d59a3790d875e20f9e99f",
+      "bytes": 2251
+    },
+    {
+      "path": "app/src/main/res/values/themes.xml",
+      "sha256": "dbe81c6405632fa862ae4735b2947dae3ad459fc4f50bc36243a6e2265b7269d",
+      "bytes": 287
+    },
+    {
+      "path": "app/src/main/res/xml/backup_rules.xml",
+      "sha256": "865cae97840e81b9950d70457a05c5c1125a68364b0a83f44cd3daa030bc7e96",
+      "bytes": 487
+    },
+    {
+      "path": "app/src/main/res/xml/data_extraction_rules.xml",
+      "sha256": "cb029b35db0e976c087100424e16e14a6256b46962398887520e51508c3b5842",
+      "bytes": 1050
+    },
+    {
+      "path": "app/src/test/java/com/runora/app/domain/AppClockTest.kt",
+      "sha256": "b2795f39d89340f52c2dd3a082ee18b4928eba3b391faf05c12ba692330c76e6",
+      "bytes": 1051
+    },
+    {
+      "path": "app/src/test/java/com/runora/app/domain/DateRulesTest.kt",
+      "sha256": "453a42fd7bde2c768b716ce05a5f4499fa6e02e92851d21bd7db8bf58b0eee37",
+      "bytes": 2210
+    },
+    {
+      "path": "app/src/test/java/com/runora/app/domain/InputValidatorTest.kt",
+      "sha256": "6d7a36dda22babb3404953b074e0e9ca944d77cca4a2feaf70048a72bffcd2ca",
+      "bytes": 3943
+    },
+    {
+      "path": "app/src/test/java/com/runora/app/domain/WeightParserTest.kt",
+      "sha256": "affcac074d364fda123728573a9a7365974b86a16fb3e2a290a4b6bdbd7d8c04",
+      "bytes": 1019
+    },
+    {
+      "path": "app/src/test/java/com/runora/app/ui/day/DayViewModelTest.kt",
+      "sha256": "b487b56a654cb90dfa46e5580aa9f356f55ec4d8e13ebbbeb66553dd6dd87945",
+      "bytes": 4972
+    },
+    {
+      "path": "app/src/test/java/com/runora/app/ui/theme/ColorContrastTest.kt",
+      "sha256": "c879f04c466deef1952791467becdba5b35e46591da3ce616b30208c1ced2a9f",
+      "bytes": 3010
+    },
+    {
+      "path": "build.gradle.kts",
+      "sha256": "e7ba304fe6a41e905bf20e70510185be84fd6a249059e27bb33810966cb03b6c",
+      "bytes": 251
+    },
+    {
+      "path": "docs/CODEX_SETUP.md",
+      "sha256": "1f3128b92a174b22d3f89b6edfff54975f9dc90b7763faa5394a2c74bf06323b",
+      "bytes": 6515
+    },
+    {
+      "path": "gradle.properties",
+      "sha256": "4d4c82226865844bdc85391d907a383da4a35d3a3f5348985d5ec3997ab932fe",
+      "bytes": 76
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "sha256": "b69849ae92335699e5be0b1e4cec9d51e9a6ca7dbd8d26588c7c288bda3008a5",
+      "bytes": 3458
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f",
+      "bytes": 43705
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "c040b6ef2fb893ff5beea5a281614f2848f1c3996a7886f650b713f8240656a2",
+      "bytes": 338
+    },
+    {
+      "path": "gradlew",
+      "sha256": "c76f16038b4e70b84ed0b3b9e08e82a8ecaf66ec0efdfdecdece92520fa3cecb",
+      "bytes": 8774
+    },
+    {
+      "path": "gradlew.bat",
+      "sha256": "0f3ed8f03b50934cb8c48b15a470d5c20a30a5385825e48b55bcc8ea3d8f8e18",
+      "bytes": 2894
+    },
+    {
+      "path": "project.md",
+      "sha256": "d1fa24c586188a0b0ffc151f6f531fc20323ddab6bacfc9b6c48911ade29dcd4",
+      "bytes": 8414
+    },
+    {
+      "path": "settings.gradle.kts",
+      "sha256": "9cd0c7d592db83a1590e83ef7c98f5717c7a912f2f5791d99e413f2870822586",
+      "bytes": 326
+    }
+  ]
+}

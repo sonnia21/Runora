@@ -1,0 +1,37 @@
+API 36 final tests=32 failures=0 errors=0 skipped=0 passed=32 file=C:\Users\sonap\OneDrive\Documents\ChatGPT\appka\.gradle\runora-step3-verifier-02\api36-final-android-results\TEST-Runora_API_36(AVD) - 16-_app-.xml
+BASE Android test methods=23 missing=0 
+com.runora.app.ActivityRepositoryTest.crudMoveAndSort
+com.runora.app.CommonComponentsUiTest.formAndConfirmationReflowAt200PercentAndKeepTheirActions
+com.runora.app.DatePickerRotationUiTest.sixRowMonthRemainsSelectableAfterRotation
+com.runora.app.DateRepositoryTest.zoneChangeDoesNotRewriteRows
+com.runora.app.DayNavigationUiTest.clampedTodayAndBothBoundaryArrows
+com.runora.app.DayNavigationUiTest.emptyStartAndFutureDay
+com.runora.app.DayNavigationUiTest.datePickerCancelKeepsDayAndLeapDateRequiresConfirmation
+com.runora.app.DayScreenUiTest.failedReadShowsErrorAndRetryResubscribes
+com.runora.app.DayScreenUiTest.observedRoomDayRendersAllCategoriesAndNextDayRemainsEmpty
+com.runora.app.ExerciseRepositoryTest.reorderDeleteAndReopen
+com.runora.app.MealRepositoryTest.duplicateTypesAndNullableUpdate
+com.runora.app.PersistenceTest.fileDatabaseSurvivesReopen
+com.runora.app.RepositoryContractTest.validationAndFailurePrecedence
+com.runora.app.RepositoryContractTest.readFailureIsNotAnEmptySnapshot
+com.runora.app.StartupSmokeTest.launchesRunoraWithApplicationContainer
+com.runora.app.StartupUiTest.launchesSlovakWithoutAccount
+com.runora.app.SummaryRepositoryTest.includesZeroDaysAndClipsSupportedRange
+com.runora.app.SummaryRepositoryTest.countsDoNotMultiply
+com.runora.app.SummaryRepositoryTest.daySnapshotObservesExerciseOrderAndCascade
+com.runora.app.TaskRepositoryTest.staleEditorCannotUndoWidgetOrResurrect
+com.runora.app.TaskRepositoryTest.lifecycleKeepsIdentity
+com.runora.app.ThemeUiTest.systemLightDarkUsesRunora
+com.runora.app.TransactionTest.cancellationPropagatesAndRollsBack
+com.runora.app.TransactionTest.foreignKeyRejectsOrphans
+com.runora.app.TransactionTest.failureRollsBackCascadeAndReorder
+com.runora.app.WidgetActionTest.rejectsPreviousDayAndMovedTask
+com.runora.app.WidgetActionTest.rechecksLocalDateImmediatelyBeforeWrite
+com.runora.app.WidgetActionTest.rejectsMovedTaskOnRenderedDay
+com.runora.app.WidgetActionTest.rejectsDeletedTarget
+com.runora.app.WidgetActionTest.completionIsIdempotentWithoutActivity
+com.runora.app.WorkoutRepositoryTest.concurrentCreateAllowsOne
+com.runora.app.WorkoutRepositoryTest.completeReopenAndCascade
+API 36 font200 tests=2 failures=0 errors=0 skipped=0 passed=2 file=C:\Users\sonap\OneDrive\Documents\ChatGPT\appka\.gradle\runora-step3-verifier-02\api36-font200-android-results\TEST-Runora_API_36(AVD) - 16-_app-.xml
+com.runora.app.CommonComponentsUiTest.formAndConfirmationReflowAt200PercentAndKeepTheirActions
+com.runora.app.DatePickerRotationUiTest.sixRowMonthRemainsSelectableAfterRotation

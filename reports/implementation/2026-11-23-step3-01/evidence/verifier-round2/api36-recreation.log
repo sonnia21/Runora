@@ -1,0 +1,20 @@
+Stopping: com.runora.app
+Starting: Intent { cmp=com.runora.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.runora.app/.MainActivity
+TotalTime: 2157
+WaitTime: 2158
+Complete
+/data/local/tmp/runora-step3-recreation.xml: 1 file pulled, 0 skipped. 11.8 MB/s (18983 bytes in 0.002s)
+/data/local/tmp/runora-step3-recreation.xml: 1 file pulled, 0 skipped. 12.8 MB/s (18987 bytes in 0.001s)
+Selected day: Štvrtok 26. 11. 2026, vybrať dátum
+/data/local/tmp/runora-step3-recreation.xml: 1 file pulled, 0 skipped. 5.6 MB/s (8856 bytes in 0.002s)
+/data/local/tmp/runora-step3-recreation.xml: 1 file pulled, 0 skipped. 6.5 MB/s (8856 bytes in 0.001s)
+Month tab survived Activity recreation
+/data/local/tmp/runora-step3-recreation.xml: 1 file pulled, 0 skipped. 12.9 MB/s (18987 bytes in 0.001s)
+Back returned to previously selected date
+
+package:com.android.systemui.accessibility.accessibilitymenu
+null
+

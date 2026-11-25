@@ -1,0 +1,81 @@
+List of devices attached
+emulator-5554          device product:sdk_phone64_x86_64 model:Android_SDK_built_for_x86_64 device:emu64x transport_id:8
+
+36
+16
+Android/sdk_phone64_x86_64/emu64x:16/BE2A.250530.026.D1/13818094:userdebug/test-keys
+x86_64
+Physical size: 720x1600
+Physical density: 320
+0-3
+priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+com.android.launcher3/.uioverrides.QuickstepLauncher
+1
+0
+
+Active default network: none
+  WiFi active networks: {}
+  Cellular active networks: {}
+Performing Streamed Install
+Success
+6687ec2d39f630157abf8753c0d6ac4063cabdc0edf82b90d4cbac97d8da3a04  /data/app/~~flwiLOlzrJfQTWY57aO4CQ==/com.runora.app-FFm35k9gRN4MPIhwYmmCBQ==/base.apk
+Success
+Night mode: no
+ mStartDreamImmediatelyOnDock=true  mNightMode=1 (no)  mOverrideOn/Off=false/false  mAttentionModeThemeOverlay=1000 mNightModeLocked=true
+ mWaitForDeviceInactive=false mComputedNightMode=false customStart=22:00 customEnd06:00 mCarModeEnableFlags=0 mEnableCarDockLaunch=false
+  mCurUiMode=0x11 mUiModeLocked=false mSetUiMode=0x11
+1.0
+Stopping: com.runora.app
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.runora.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.runora.app/.MainActivity
+TotalTime: 2342
+WaitTime: 2346
+Complete
+/data/local/tmp/runora-step3-qa.xml: 1 file pulled, 0 skipped. 13.6 MB/s (18983 bytes in 0.001s)
+/data/local/tmp/runora-step3.png: 1 file pulled, 0 skipped. 34.7 MB/s (97699 bytes in 0.003s)
+/data/local/tmp/runora-step3-tap.xml: 1 file pulled, 0 skipped. 14.4 MB/s (18983 bytes in 0.001s)
+/data/local/tmp/runora-step3-qa.xml: 1 file pulled, 0 skipped. 6.1 MB/s (8856 bytes in 0.001s)
+/data/local/tmp/runora-step3.png: 1 file pulled, 0 skipped. 22.6 MB/s (48900 bytes in 0.002s)
+/data/local/tmp/runora-step3-tap.xml: 1 file pulled, 0 skipped. 5.5 MB/s (18983 bytes in 0.003s)
+/data/local/tmp/runora-step3-qa.xml: 1 file pulled, 0 skipped. 29.4 MB/s (44416 bytes in 0.001s)
+/data/local/tmp/runora-step3.png: 1 file pulled, 0 skipped. 40.9 MB/s (71381 bytes in 0.002s)
+Night mode: yes
+ mStartDreamImmediatelyOnDock=true  mNightMode=2 (yes)  mOverrideOn/Off=false/false  mAttentionModeThemeOverlay=1000 mNightModeLocked=true
+ mWaitForDeviceInactive=false mComputedNightMode=true customStart=22:00 customEnd06:00 mCarModeEnableFlags=0 mEnableCarDockLaunch=false
+  mCurUiMode=0x21 mUiModeLocked=false mSetUiMode=0x21
+Stopping: com.runora.app
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.runora.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.runora.app/.MainActivity
+TotalTime: 2143
+WaitTime: 2147
+Complete
+/data/local/tmp/runora-step3-qa.xml: 1 file pulled, 0 skipped. 5.4 MB/s (18983 bytes in 0.003s)
+/data/local/tmp/runora-step3.png: 1 file pulled, 0 skipped. 32.5 MB/s (98885 bytes in 0.003s)
+/data/local/tmp/runora-step3-tap.xml: 1 file pulled, 0 skipped. 10.8 MB/s (18983 bytes in 0.002s)
+/data/local/tmp/runora-step3-qa.xml: 1 file pulled, 0 skipped. 6.9 MB/s (8856 bytes in 0.001s)
+/data/local/tmp/runora-step3.png: 1 file pulled, 0 skipped. 35.0 MB/s (49756 bytes in 0.001s)
+/data/local/tmp/runora-step3-tap.xml: 1 file pulled, 0 skipped. 5.7 MB/s (18983 bytes in 0.003s)
+/data/local/tmp/runora-step3-qa.xml: 1 file pulled, 0 skipped. 25.0 MB/s (44416 bytes in 0.002s)
+/data/local/tmp/runora-step3.png: 1 file pulled, 0 skipped. 31.4 MB/s (71496 bytes in 0.002s)
+2.0
+Stopping: com.runora.app
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.runora.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.runora.app/.MainActivity
+TotalTime: 2593
+WaitTime: 2595
+Complete
+/data/local/tmp/runora-step3-qa.xml: 1 file pulled, 0 skipped. 11.5 MB/s (17208 bytes in 0.001s)
+/data/local/tmp/runora-step3.png: 1 file pulled, 0 skipped. 53.8 MB/s (115797 bytes in 0.002s)
+/data/local/tmp/runora-step3-tap.xml: 1 file pulled, 0 skipped. 7.2 MB/s (17208 bytes in 0.002s)
+/data/local/tmp/runora-step3-qa.xml: 1 file pulled, 0 skipped. 26.0 MB/s (44419 bytes in 0.002s)
+/data/local/tmp/runora-step3.png: 1 file pulled, 0 skipped. 42.1 MB/s (107634 bytes in 0.002s)
+/data/local/tmp/runora-step3-qa.xml: 1 file pulled, 0 skipped. 7.0 MB/s (14428 bytes in 0.002s)
+/data/local/tmp/runora-step3.png: 1 file pulled, 0 skipped. 44.4 MB/s (120779 bytes in 0.003s)
+Night mode: no
+

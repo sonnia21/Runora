@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Runora" parent="android:style/Theme.Material.Light.NoActionBar" />
+    <color name="runora_launcher_background">#245C46</color>
+    <style name="Theme.Runora" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F5EFDF</item>
+    </style>
 </resources>

@@ -1,4 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Runora</string>
+    <string name="nav_day">Deň</string>
+    <string name="nav_week">Týždeň</string>
+    <string name="nav_month">Mesiac</string>
+    <string name="week_unavailable">Týždenný prehľad zatiaľ nie je dostupný.</string>
+    <string name="month_unavailable">Mesačný prehľad zatiaľ nie je dostupný.</string>
+    <string name="week_dates">%1$s – %2$s</string>
+    <string name="previous_day">Predchádzajúci deň</string>
+    <string name="next_day">Nasledujúci deň</string>
+    <string name="choose_date">%1$s, vybrať dátum</string>
+    <string name="today">Dnes</string>
+    <string name="date_unsupported">Dátum v telefóne je mimo rozsahu 1. 1. 2026 až 31. 12. 2100. Tlačidlo Dnes otvorí najbližší podporovaný deň.</string>
+    <string name="loading">Načítavanie plánu…</string>
+    <string name="empty_day">Tento deň ešte nemá plán.</string>
+    <string name="read_error">Údaje sa nepodarilo načítať.</string>
+    <string name="retry">Skúsiť znova</string>
+    <string name="activities">Aktivity</string>
+    <string name="tasks">Úlohy</string>
+    <string name="workout">Tréning</string>
+    <string name="meals">Jedlá</string>
+    <string name="empty_activities">Zatiaľ žiadne aktivity.</string>
+    <string name="empty_tasks">Zatiaľ žiadne úlohy.</string>
+    <string name="empty_workout">Na tento deň nemáš tréning.</string>
+    <string name="empty_meals">Zatiaľ žiadne jedlá.</string>
+    <string name="task_count">%1$d z %2$d</string>
+    <string name="task_count_description">Splnené úlohy: %1$d z %2$d</string>
+    <string name="task_completed">Splnená</string>
+    <string name="task_pending">Nesplnená</string>
+    <string name="workout_completed">Dokončený</string>
+    <string name="workout_pending">Nedokončený</string>
+    <string name="meal_breakfast">Raňajky</string>
+    <string name="meal_lunch">Obed</string>
+    <string name="meal_dinner">Večera</string>
+    <string name="meal_snack">Snack</string>
+    <string name="meal_type_and_time">%1$s · %2$s</string>
+    <string name="confirm_date">Potvrdiť</string>
+    <string name="cancel">Zrušiť</string>
 </resources>

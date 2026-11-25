@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.runora.app.CommonComponentsUiTest" tests="2" failures="0" errors="0" skipped="0" time="8.668" timestamp="2026-11-25T10:31:05" hostname="localhost">
+  <properties>
+    <property name="device" value="Runora_API_36(AVD) - 16" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="formAndConfirmationReflowAt200PercentAndKeepTheirActions" classname="com.runora.app.CommonComponentsUiTest" time="3.931" />
+  <testcase name="sixRowMonthRemainsSelectableAfterRotation" classname="com.runora.app.DatePickerRotationUiTest" time="3.719" />
+</testsuite>
