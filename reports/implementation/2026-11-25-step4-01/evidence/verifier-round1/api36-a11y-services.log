@@ -1,0 +1,8 @@
+API=36
+Installed accessibility-service handlers:
+1 services found:
+  Service #0:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.android.systemui.accessibility.accessibilitymenu/.AccessibilityMenuService
+Installed packages matching TalkBack, accessibility or screenreader:
+package:com.android.systemui.accessibility.accessibilitymenu

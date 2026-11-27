@@ -1,0 +1,8 @@
+boot=-1
+emu kill=1
+boot=0
+connectedDebugAndroidTest=1
+emu kill=0
+connectedDebugAndroidTest=0
+manual-flows.ps1=0
+emu kill=0

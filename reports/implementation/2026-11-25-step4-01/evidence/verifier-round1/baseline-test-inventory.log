@@ -1,0 +1,3 @@
+.gradle/runora-step4-verifier-01/fresh/app/test-results/testDebugUnitTest baseline=8 executed=11 missingBaseline=0
+.gradle/runora-step4-verifier-01/api26-results baseline=32 executed=40 missingBaseline=0
+.gradle/runora-step4-verifier-01/api36-results baseline=32 executed=40 missingBaseline=0

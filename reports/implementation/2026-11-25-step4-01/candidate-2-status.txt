@@ -1,0 +1,371 @@
+ M app/src/androidTest/java/com/runora/app/DayNavigationUiTest.kt
+ M app/src/androidTest/java/com/runora/app/DayScreenUiTest.kt
+ M app/src/main/java/com/runora/app/MainActivity.kt
+ M app/src/main/java/com/runora/app/data/repository/RoomPlannerRepository.kt
+ M app/src/main/java/com/runora/app/di/AppContainer.kt
+ M app/src/main/java/com/runora/app/domain/DateRules.kt
+ M app/src/main/java/com/runora/app/ui/components/FormControls.kt
+ M app/src/main/java/com/runora/app/ui/day/DayScreen.kt
+ M app/src/main/java/com/runora/app/ui/day/DayViewModel.kt
+ M app/src/main/java/com/runora/app/ui/navigation/Routes.kt
+ M app/src/main/java/com/runora/app/ui/navigation/RunoraNavHost.kt
+ M app/src/main/res/values/strings.xml
+ M app/src/test/java/com/runora/app/ui/day/DayViewModelTest.kt
+?? app/src/androidTest/java/com/runora/app/ActivityUiTest.kt
+?? app/src/androidTest/java/com/runora/app/DeleteUiTest.kt
+?? app/src/androidTest/java/com/runora/app/EditorUiTest.kt
+?? app/src/androidTest/java/com/runora/app/PlanUiFixture.kt
+?? app/src/androidTest/java/com/runora/app/TaskUiTest.kt
+?? app/src/main/java/com/runora/app/coordination/TaskMutationCoordinator.kt
+?? app/src/main/java/com/runora/app/ui/editor/PlanEditorScreen.kt
+?? app/src/main/java/com/runora/app/ui/editor/PlanEditorViewModel.kt
+?? app/src/main/java/com/runora/app/ui/editor/RunoraTimePicker.kt
+?? app/src/test/java/com/runora/app/coordination/TaskMutationCoordinatorTest.kt
+?? app/src/test/java/com/runora/app/ui/editor/PlanEditorViewModelTest.kt
+?? reports/implementation/2026-11-25-step4-01/candidate-1-manifest.json
+?? reports/implementation/2026-11-25-step4-01/candidate-1-new-files.json
+?? reports/implementation/2026-11-25-step4-01/candidate-1-status.txt
+?? reports/implementation/2026-11-25-step4-01/candidate-1.diff
+?? reports/implementation/2026-11-25-step4-01/candidate-2-manifest.json
+?? reports/implementation/2026-11-25-step4-01/candidate-2.diff
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/aapt.exe.1.ok.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/aapt.exe.2.ok.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/cpuinfo"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/device-info.pb"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.ActivityRepositoryTest-crudMoveAndSort.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.ActivityUiTest-validatesTimeCreatesSortsEditsAndMovesWithoutCopy.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.CommonComponentsUiTest-formAndConfirmationReflowAt200PercentAndKeepTheirActions.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.DatePickerRotationUiTest-sixRowMonthRemainsSelectableAfterRotation.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.DateRepositoryTest-zoneChangeDoesNotRewriteRows.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.DayNavigationUiTest-clampedTodayAndBothBoundaryArrows.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.DayNavigationUiTest-datePickerCancelKeepsDayAndLeapDateRequiresConfirmation.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.DayNavigationUiTest-emptyStartAndFutureDay.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.DayScreenUiTest-failedReadShowsErrorAndRetryResubscribes.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.DayScreenUiTest-observedRoomDayRendersAllCategoriesAndNextDayRemainsEmpty.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.DeleteUiTest-cancelAndConfirmEachEntity.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.EditorUiTest-backRequiresDiscard.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.EditorUiTest-failedSaveKeepsDraft.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.EditorUiTest-recreateKeepsDraftAndNoDoubleSave.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.EditorUiTest-staleDraftKeepsNewCompletionAndDeletedRecordStaysMissing.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.ExerciseRepositoryTest-reorderDeleteAndReopen.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.MealRepositoryTest-duplicateTypesAndNullableUpdate.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.PersistenceTest-fileDatabaseSurvivesReopen.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.RepositoryContractTest-readFailureIsNotAnEmptySnapshot.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.RepositoryContractTest-validationAndFailurePrecedence.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.StartupSmokeTest-launchesRunoraWithApplicationContainer.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.StartupUiTest-launchesSlovakWithoutAccount.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.SummaryRepositoryTest-countsDoNotMultiply.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.SummaryRepositoryTest-daySnapshotObservesExerciseOrderAndCascade.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.SummaryRepositoryTest-includesZeroDaysAndClipsSupportedRange.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.TaskRepositoryTest-lifecycleKeepsIdentity.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.TaskRepositoryTest-staleEditorCannotUndoWidgetOrResurrect.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.TaskUiTest-createCompleteReopenMoveDelete.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.TaskUiTest-eachCheckboxTracksOnlyItsOwnWriteAndOtherRowsStayOpenable.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.ThemeUiTest-systemLightDarkUsesRunora.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.TransactionTest-cancellationPropagatesAndRollsBack.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.TransactionTest-failureRollsBackCascadeAndReorder.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.TransactionTest-foreignKeyRejectsOrphans.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.WidgetActionTest-completionIsIdempotentWithoutActivity.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.WidgetActionTest-rechecksLocalDateImmediatelyBeforeWrite.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.WidgetActionTest-rejectsDeletedTarget.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.WidgetActionTest-rejectsMovedTaskOnRenderedDay.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.WidgetActionTest-rejectsPreviousDayAndMovedTask.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.WorkoutRepositoryTest-completeReopenAndCascade.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.WorkoutRepositoryTest-concurrentCreateAllowsOne.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/meminfo"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/profiling/emulator-5554_profile.pb"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/test-result.pb"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/test-result.textproto"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/testlog/test-results.log"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/utp.0.log"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/Runora_API_26(AVD) - 8.0.0/utp.0.log.lck"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/TEST-Runora_API_26(AVD) - 8.0.0-_app-.xml"
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-android-results/test-result.pb
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-connected-first.log
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-connected.log
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-device.log
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-manual-activity-editor-light.png
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-manual-activity-editor-light.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-manual-activity-moved.png
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-manual-activity-moved.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-manual-day-dark-font200.png
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-manual-day-dark-font200.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-manual-driver.log
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-manual-offline-empty.png
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-manual-offline-empty.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-manual-retry.log
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-manual-task-completed.png
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-manual-task-completed.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-manual-task-delete.png
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-manual-task-delete.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-manual-task-discard.png
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-manual-task-discard.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-manual-task-rotated-dark-font200.png
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-manual-task-rotated-dark-font200.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api26-shutdown.log
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/aapt.exe.1.ok.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/aapt.exe.2.ok.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/cpuinfo"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/device-info.pb"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.ActivityRepositoryTest-crudMoveAndSort.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.ActivityUiTest-validatesTimeCreatesSortsEditsAndMovesWithoutCopy.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.CommonComponentsUiTest-formAndConfirmationReflowAt200PercentAndKeepTheirActions.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.DatePickerRotationUiTest-sixRowMonthRemainsSelectableAfterRotation.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.DateRepositoryTest-zoneChangeDoesNotRewriteRows.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.DayNavigationUiTest-clampedTodayAndBothBoundaryArrows.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.DayNavigationUiTest-datePickerCancelKeepsDayAndLeapDateRequiresConfirmation.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.DayNavigationUiTest-emptyStartAndFutureDay.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.DayScreenUiTest-failedReadShowsErrorAndRetryResubscribes.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.DayScreenUiTest-observedRoomDayRendersAllCategoriesAndNextDayRemainsEmpty.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.DeleteUiTest-cancelAndConfirmEachEntity.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.EditorUiTest-backRequiresDiscard.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.EditorUiTest-failedSaveKeepsDraft.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.EditorUiTest-recreateKeepsDraftAndNoDoubleSave.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.EditorUiTest-staleDraftKeepsNewCompletionAndDeletedRecordStaysMissing.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.ExerciseRepositoryTest-reorderDeleteAndReopen.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.MealRepositoryTest-duplicateTypesAndNullableUpdate.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.PersistenceTest-fileDatabaseSurvivesReopen.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.RepositoryContractTest-readFailureIsNotAnEmptySnapshot.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.RepositoryContractTest-validationAndFailurePrecedence.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.StartupSmokeTest-launchesRunoraWithApplicationContainer.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.StartupUiTest-launchesSlovakWithoutAccount.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.SummaryRepositoryTest-countsDoNotMultiply.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.SummaryRepositoryTest-daySnapshotObservesExerciseOrderAndCascade.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.SummaryRepositoryTest-includesZeroDaysAndClipsSupportedRange.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.TaskRepositoryTest-lifecycleKeepsIdentity.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.TaskRepositoryTest-staleEditorCannotUndoWidgetOrResurrect.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.TaskUiTest-createCompleteReopenMoveDelete.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.TaskUiTest-eachCheckboxTracksOnlyItsOwnWriteAndOtherRowsStayOpenable.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.ThemeUiTest-systemLightDarkUsesRunora.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.TransactionTest-cancellationPropagatesAndRollsBack.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.TransactionTest-failureRollsBackCascadeAndReorder.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.TransactionTest-foreignKeyRejectsOrphans.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.WidgetActionTest-completionIsIdempotentWithoutActivity.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.WidgetActionTest-rechecksLocalDateImmediatelyBeforeWrite.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.WidgetActionTest-rejectsDeletedTarget.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.WidgetActionTest-rejectsMovedTaskOnRenderedDay.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.WidgetActionTest-rejectsPreviousDayAndMovedTask.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.WorkoutRepositoryTest-completeReopenAndCascade.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.WorkoutRepositoryTest-concurrentCreateAllowsOne.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/meminfo"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/profiling/emulator-5554_profile.pb"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/test-result.pb"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/test-result.textproto"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/testlog/test-results.log"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/utp.0.log"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/Runora_API_36(AVD) - 16/utp.0.log.lck"
+?? "reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/TEST-Runora_API_36(AVD) - 16-_app-.xml"
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-android-results/test-result.pb
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-connected.log
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-device.log
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-manual-activity-editor-light.png
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-manual-activity-editor-light.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-manual-activity-moved.png
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-manual-activity-moved.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-manual-day-dark-font200.png
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-manual-day-dark-font200.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-manual-driver.log
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-manual-offline-empty.png
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-manual-offline-empty.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-manual-task-completed.png
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-manual-task-completed.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-manual-task-delete.png
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-manual-task-delete.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-manual-task-discard.png
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-manual-task-discard.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-manual-task-rotated-dark-font200.png
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-manual-task-rotated-dark-font200.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-shutdown.log
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/api36-wrapper-recovery.log
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/apk-sha256.txt
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/assemble-first.log
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/assemble-loopback.log
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/final-build.log
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/jvm-xml/TEST-com.runora.app.coordination.TaskMutationCoordinatorTest.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/jvm-xml/TEST-com.runora.app.domain.AppClockTest.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/jvm-xml/TEST-com.runora.app.domain.DateRulesTest.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/jvm-xml/TEST-com.runora.app.domain.InputValidatorTest.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/jvm-xml/TEST-com.runora.app.domain.WeightParserTest.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/jvm-xml/TEST-com.runora.app.ui.day.DayViewModelTest.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/jvm-xml/TEST-com.runora.app.ui.editor.PlanEditorViewModelTest.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/jvm-xml/TEST-com.runora.app.ui.theme.ColorContrastTest.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/lint-results-debug.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/implementer/test-build.log
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/CoordinatorProbe.java
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/EditorTimeoutProbe.java
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-a11y.log
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-connected.log
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-device.log
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-emulator.stderr.log
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-emulator.stdout.log
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-manual-activity-editor-light.png
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-manual-activity-editor-light.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-manual-activity-moved.png
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-manual-activity-moved.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-manual-day-dark-font200.png
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-manual-day-dark-font200.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-manual-offline-empty.png
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-manual-offline-empty.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-manual-task-completed.png
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-manual-task-completed.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-manual-task-delete.png
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-manual-task-delete.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-manual-task-discard.png
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-manual-task-discard.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-manual-task-rotated-dark-font200.png
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-manual-task-rotated-dark-font200.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-manual.log
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/aapt.exe.1.ok.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/aapt.exe.2.ok.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/cpuinfo"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/device-info.pb"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.ActivityRepositoryTest-crudMoveAndSort.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.ActivityUiTest-validatesTimeCreatesSortsEditsAndMovesWithoutCopy.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.CommonComponentsUiTest-formAndConfirmationReflowAt200PercentAndKeepTheirActions.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.DatePickerRotationUiTest-sixRowMonthRemainsSelectableAfterRotation.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.DateRepositoryTest-zoneChangeDoesNotRewriteRows.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.DayNavigationUiTest-clampedTodayAndBothBoundaryArrows.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.DayNavigationUiTest-datePickerCancelKeepsDayAndLeapDateRequiresConfirmation.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.DayNavigationUiTest-emptyStartAndFutureDay.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.DayScreenUiTest-failedReadShowsErrorAndRetryResubscribes.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.DayScreenUiTest-observedRoomDayRendersAllCategoriesAndNextDayRemainsEmpty.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.DeleteUiTest-cancelAndConfirmEachEntity.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.EditorUiTest-backRequiresDiscard.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.EditorUiTest-failedSaveKeepsDraft.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.EditorUiTest-recreateKeepsDraftAndNoDoubleSave.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.EditorUiTest-staleDraftKeepsNewCompletionAndDeletedRecordStaysMissing.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.ExerciseRepositoryTest-reorderDeleteAndReopen.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.MealRepositoryTest-duplicateTypesAndNullableUpdate.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.PersistenceTest-fileDatabaseSurvivesReopen.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.RepositoryContractTest-readFailureIsNotAnEmptySnapshot.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.RepositoryContractTest-validationAndFailurePrecedence.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.StartupSmokeTest-launchesRunoraWithApplicationContainer.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.StartupUiTest-launchesSlovakWithoutAccount.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.SummaryRepositoryTest-countsDoNotMultiply.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.SummaryRepositoryTest-daySnapshotObservesExerciseOrderAndCascade.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.SummaryRepositoryTest-includesZeroDaysAndClipsSupportedRange.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.TaskRepositoryTest-lifecycleKeepsIdentity.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.TaskRepositoryTest-staleEditorCannotUndoWidgetOrResurrect.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.TaskUiTest-createCompleteReopenMoveDelete.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.TaskUiTest-eachCheckboxTracksOnlyItsOwnWriteAndOtherRowsStayOpenable.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.ThemeUiTest-systemLightDarkUsesRunora.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.TransactionTest-cancellationPropagatesAndRollsBack.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.TransactionTest-failureRollsBackCascadeAndReorder.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.TransactionTest-foreignKeyRejectsOrphans.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.WidgetActionTest-completionIsIdempotentWithoutActivity.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.WidgetActionTest-rechecksLocalDateImmediatelyBeforeWrite.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.WidgetActionTest-rejectsDeletedTarget.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.WidgetActionTest-rejectsMovedTaskOnRenderedDay.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.WidgetActionTest-rejectsPreviousDayAndMovedTask.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.WorkoutRepositoryTest-completeReopenAndCascade.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/logcat-com.runora.app.WorkoutRepositoryTest-concurrentCreateAllowsOne.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/meminfo"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/profiling/emulator-5554_profile.pb"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/test-result.pb"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/test-result.textproto"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/testlog/test-results.log"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/utp.0.log"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/Runora_API_26(AVD) - 8.0.0/utp.0.log.lck"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/TEST-Runora_API_26(AVD) - 8.0.0-_app-.xml"
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-results/test-result.pb
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api26-shutdown.log
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-a11y-services.log
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-connected.log
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-device.log
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-emulator.stderr.log
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-emulator.stdout.log
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-manual-activity-editor-light.png
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-manual-activity-editor-light.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-manual-activity-moved.png
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-manual-activity-moved.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-manual-day-dark-font200.png
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-manual-day-dark-font200.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-manual-offline-empty.png
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-manual-offline-empty.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-manual-task-completed.png
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-manual-task-completed.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-manual-task-delete.png
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-manual-task-delete.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-manual-task-discard.png
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-manual-task-discard.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-manual-task-rotated-dark-font200.png
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-manual-task-rotated-dark-font200.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-manual.log
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/aapt.exe.1.ok.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/aapt.exe.2.ok.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/cpuinfo"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/device-info.pb"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.ActivityRepositoryTest-crudMoveAndSort.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.ActivityUiTest-validatesTimeCreatesSortsEditsAndMovesWithoutCopy.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.CommonComponentsUiTest-formAndConfirmationReflowAt200PercentAndKeepTheirActions.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.DatePickerRotationUiTest-sixRowMonthRemainsSelectableAfterRotation.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.DateRepositoryTest-zoneChangeDoesNotRewriteRows.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.DayNavigationUiTest-clampedTodayAndBothBoundaryArrows.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.DayNavigationUiTest-datePickerCancelKeepsDayAndLeapDateRequiresConfirmation.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.DayNavigationUiTest-emptyStartAndFutureDay.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.DayScreenUiTest-failedReadShowsErrorAndRetryResubscribes.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.DayScreenUiTest-observedRoomDayRendersAllCategoriesAndNextDayRemainsEmpty.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.DeleteUiTest-cancelAndConfirmEachEntity.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.EditorUiTest-backRequiresDiscard.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.EditorUiTest-failedSaveKeepsDraft.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.EditorUiTest-recreateKeepsDraftAndNoDoubleSave.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.EditorUiTest-staleDraftKeepsNewCompletionAndDeletedRecordStaysMissing.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.ExerciseRepositoryTest-reorderDeleteAndReopen.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.MealRepositoryTest-duplicateTypesAndNullableUpdate.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.PersistenceTest-fileDatabaseSurvivesReopen.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.RepositoryContractTest-readFailureIsNotAnEmptySnapshot.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.RepositoryContractTest-validationAndFailurePrecedence.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.StartupSmokeTest-launchesRunoraWithApplicationContainer.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.StartupUiTest-launchesSlovakWithoutAccount.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.SummaryRepositoryTest-countsDoNotMultiply.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.SummaryRepositoryTest-daySnapshotObservesExerciseOrderAndCascade.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.SummaryRepositoryTest-includesZeroDaysAndClipsSupportedRange.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.TaskRepositoryTest-lifecycleKeepsIdentity.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.TaskRepositoryTest-staleEditorCannotUndoWidgetOrResurrect.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.TaskUiTest-createCompleteReopenMoveDelete.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.TaskUiTest-eachCheckboxTracksOnlyItsOwnWriteAndOtherRowsStayOpenable.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.ThemeUiTest-systemLightDarkUsesRunora.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.TransactionTest-cancellationPropagatesAndRollsBack.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.TransactionTest-failureRollsBackCascadeAndReorder.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.TransactionTest-foreignKeyRejectsOrphans.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.WidgetActionTest-completionIsIdempotentWithoutActivity.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.WidgetActionTest-rechecksLocalDateImmediatelyBeforeWrite.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.WidgetActionTest-rejectsDeletedTarget.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.WidgetActionTest-rejectsMovedTaskOnRenderedDay.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.WidgetActionTest-rejectsPreviousDayAndMovedTask.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.WorkoutRepositoryTest-completeReopenAndCascade.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/logcat-com.runora.app.WorkoutRepositoryTest-concurrentCreateAllowsOne.txt"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/meminfo"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/profiling/emulator-5554_profile.pb"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/test-result.pb"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/test-result.textproto"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/testlog/test-results.log"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/utp.0.log"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/Runora_API_36(AVD) - 16/utp.0.log.lck"
+?? "reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/TEST-Runora_API_36(AVD) - 16-_app-.xml"
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-results/test-result.pb
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/api36-shutdown.log
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/baseline-test-inventory.log
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/build-fresh.log
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/build-local.log
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/build.log
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/coordinator-probe.log
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/editor-timeout-probe.log
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/fresh-lint-results.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/jvm-results/TEST-com.runora.app.coordination.TaskMutationCoordinatorTest.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/jvm-results/TEST-com.runora.app.domain.AppClockTest.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/jvm-results/TEST-com.runora.app.domain.DateRulesTest.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/jvm-results/TEST-com.runora.app.domain.InputValidatorTest.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/jvm-results/TEST-com.runora.app.domain.WeightParserTest.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/jvm-results/TEST-com.runora.app.ui.day.DayViewModelTest.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/jvm-results/TEST-com.runora.app.ui.editor.PlanEditorViewModelTest.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/jvm-results/TEST-com.runora.app.ui.theme.ColorContrastTest.xml
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/jvm-results/binary/output.bin
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/jvm-results/binary/output.bin.idx
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/jvm-results/binary/results.bin
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/run-coordinator-probe.ps1
+?? reports/implementation/2026-11-25-step4-01/evidence/verifier-round1/run-editor-probe.ps1
+?? reports/implementation/2026-11-25-step4-01/implementation-1-2.md
+?? reports/implementation/2026-11-25-step4-01/implementation-2-1.md
+?? reports/implementation/2026-11-25-step4-01/rounds.md
+?? reports/implementation/2026-11-25-step4-01/verification-1.md

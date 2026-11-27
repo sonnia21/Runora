@@ -1,0 +1,37 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Could not connect to the Gradle daemon.
+Daemon uid: 8bdd734b-d5aa-4d45-ba9a-988ee289717a with diagnostics:
+Daemon pid: 39780
+  log file: C:\Users\sonap\OneDrive\Documents\ChatGPT\appka\.gradle\runora-step1-tooling\gradle-user-home\daemon\8.13\daemon-39780.out.log
+----- Last 20 lines from daemon log file - daemon-39780.out.log -----
+2026-11-26T20:03:56.201+0100 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-11-26T20:03:56.202+0100 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface WAN Miniport (Network Monitor)--0002
+2026-11-26T20:03:56.207+0100 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-11-26T20:03:56.207+0100 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Microsoft Wi-Fi Direct Virtual Adapter #2--0007
+2026-11-26T20:03:56.214+0100 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-11-26T20:03:56.243+0100 [DEBUG] [org.gradle.internal.nativeintegration.services.NativeServices] Native-platform posix files integration is not available. Continuing with fallback.
+2026-11-26T20:03:56.270+0100 [INFO] [org.gradle.launcher.daemon.server.Daemon] start() called on daemon - DefaultDaemonContext[uid=8bdd734b-d5aa-4d45-ba9a-988ee289717a,javaHome=C:\Users\sonap\OneDrive\Documents\ChatGPT\appka\.gradle\runora-step1-tooling\jdk-17.0.21.1+2,javaVersion=17,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\sonap\OneDrive\Documents\ChatGPT\appka\.gradle\runora-step1-tooling\gradle-user-home\daemon,pid=39780,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-Xmx2048m,-Dfile.encoding=UTF-8,-Duser.country=US,-Duser.language=en,-Duser.variant]
+2026-11-26T20:03:56.411+0100 [DEBUG] [org.gradle.internal.remote.internal.inet.TcpIncomingConnector] Listening on [ab7f2db9-e474-4a7a-b793-520021267e8c port:54137, addresses:[localhost/127.0.0.1]].
+2026-11-26T20:03:56.438+0100 [DEBUG] [org.gradle.launcher.daemon.server.Daemon] Daemon starting at: Thu Nov 26 20:03:56 CET 2026, with address: [ab7f2db9-e474-4a7a-b793-520021267e8c port:54137, addresses:[localhost/127.0.0.1]]
+2026-11-26T20:03:56.438+0100 [INFO] [org.gradle.launcher.daemon.server.DaemonRegistryUpdater] Advertising the daemon address to the clients: [ab7f2db9-e474-4a7a-b793-520021267e8c port:54137, addresses:[localhost/127.0.0.1]]
+2026-11-26T20:03:56.438+0100 [DEBUG] [org.gradle.launcher.daemon.server.DaemonRegistryUpdater] Advertised daemon context: DefaultDaemonContext[uid=8bdd734b-d5aa-4d45-ba9a-988ee289717a,javaHome=C:\Users\sonap\OneDrive\Documents\ChatGPT\appka\.gradle\runora-step1-tooling\jdk-17.0.21.1+2,javaVersion=17,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\sonap\OneDrive\Documents\ChatGPT\appka\.gradle\runora-step1-tooling\gradle-user-home\daemon,pid=39780,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-Xmx2048m,-Dfile.encoding=UTF-8,-Duser.country=US,-Duser.language=en,-Duser.variant]
+2026-11-26T20:03:56.440+0100 [DEBUG] [org.gradle.launcher.daemon.registry.PersistentDaemonRegistry] Storing daemon address: [ab7f2db9-e474-4a7a-b793-520021267e8c port:54137, addresses:[localhost/127.0.0.1]], context: DefaultDaemonContext[uid=8bdd734b-d5aa-4d45-ba9a-988ee289717a,javaHome=C:\Users\sonap\OneDrive\Documents\ChatGPT\appka\.gradle\runora-step1-tooling\jdk-17.0.21.1+2,javaVersion=17,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\sonap\OneDrive\Documents\ChatGPT\appka\.gradle\runora-step1-tooling\gradle-user-home\daemon,pid=39780,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-Xmx2048m,-Dfile.encoding=UTF-8,-Duser.country=US,-Duser.language=en,-Duser.variant]
+2026-11-26T20:03:56.462+0100 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on daemon addresses registry.
+2026-11-26T20:03:56.467+0100 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2026-11-26T20:03:56.476+0100 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2026-11-26T20:03:56.476+0100 [LIFECYCLE] [org.gradle.launcher.daemon.server.Daemon] Daemon server started.
+2026-11-26T20:03:56.478+0100 [DEBUG] [org.gradle.launcher.daemon.bootstrap.DaemonStartupCommunication] Completed writing the daemon greeting. Closing streams...
+2026-11-26T20:03:56.492+0100 [DEBUG] [org.gradle.launcher.daemon.server.Daemon] stopOnExpiration() called on daemon
+2026-11-26T20:03:56.494+0100 [DEBUG] [org.gradle.launcher.daemon.server.Daemon] awaitExpiration() called on daemon
+2026-11-26T20:03:56.495+0100 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] daemon is running. Sleeping until state changes.----- End of the daemon log -----
+
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.

@@ -1,0 +1,13 @@
+SUCCESS commits=1 refreshes=1 retries=0 successfulResults=1 cancellations=0
+REFRESH_FAILURE commits=1 refreshes=1 retries=1 successfulResults=1 cancellations=0
+REFRESH_TIMEOUT exception=TimeoutCancellationException callerActive=true
+REFRESH_TIMEOUT exception=TimeoutCancellationException callerActive=true
+REFRESH_TIMEOUT commits=2 refreshes=2 retries=0 successfulResults=0 cancellations=2
+FAIL REFRESH_TIMEOUT Committed write lost its Success or expected refresh/retry
+SCHEDULE_TIMEOUT exception=TimeoutCancellationException callerActive=true
+SCHEDULE_TIMEOUT exception=TimeoutCancellationException callerActive=true
+SCHEDULE_TIMEOUT commits=2 refreshes=2 retries=2 successfulResults=0 cancellations=2
+FAIL SCHEDULE_TIMEOUT Committed write lost its Success or expected refresh/retry
+CANCEL_WRITE exception=CancellationException callerActive=true
+CANCEL_WRITE commits=0 refreshes=0 retries=0 successfulResults=0 cancellations=1
+Failed contract scenarios=2

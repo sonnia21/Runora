@@ -1,0 +1,7 @@
+SUCCESS tap=1 commits=1 finished=true isSaving=false writeError=false retries=0
+REFRESH_FAILURE tap=1 commits=1 finished=true isSaving=false writeError=false retries=1
+REFRESH_TIMEOUT tap=1 commits=1 finished=false isSaving=false writeError=false retries=0
+REFRESH_TIMEOUT tap=2 commits=2 finished=false isSaving=false writeError=false retries=0
+SCHEDULE_TIMEOUT tap=1 commits=1 finished=false isSaving=false writeError=false retries=1
+SCHEDULE_TIMEOUT tap=2 commits=2 finished=false isSaving=false writeError=false retries=2
+Failed editor cases=2

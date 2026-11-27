@@ -1,0 +1,32 @@
+
+Hash                                                             Path
+----                                                             ----
+D8AB86B991CFE0BE66A5C79F058F406A8AFA95C81F3F13B786A4BC60C5F30B63 C:\Users\sonap\OneDrive\Documents\ChatGPT\appka\.gradl…
+3712870449A2A8CBFA16E978BE61BC8F8BEE9F99F469161F0E7071BAD1251904 C:\Users\sonap\OneDrive\Documents\ChatGPT\appka\.gradl…
+                                                                 InputStream
+                                                                 InputStream
+                                                                 InputStream
+                                                                 InputStream
+                                                                 InputStream
+com.runora.app.coordination.TaskMutationCoordinatorTest.widgetFailureDoesNotUndoCommit
+com.runora.app.coordination.TaskMutationCoordinatorTest.callerTimeoutDuringRefreshPropagatesWithoutRetrying
+com.runora.app.coordination.TaskMutationCoordinatorTest.allFiveMutationsDelegateAndOnlySuccessRefreshes
+com.runora.app.coordination.TaskMutationCoordinatorTest.callerTimeoutBeforeCommitCancelsWriteWithoutRefreshing
+com.runora.app.domain.AppClockTest.zoneChangeKeepsPlanLocal
+com.runora.app.domain.DateRulesTest.rangeLeapYearAndWeekBoundaries
+com.runora.app.domain.InputValidatorTest.textNumbersAndDates
+com.runora.app.domain.WeightParserTest.boundariesAndFormats
+com.runora.app.ui.day.DayViewModelTest.outOfRangeTodayClampsAndSelectionDoesNotFollowClockUnlessShowingToday
+com.runora.app.ui.day.DayViewModelTest.readFailureIsNotEmpty
+com.runora.app.ui.day.DayViewModelTest.dateChangesCancelPreviousReadAndRestoreSelection
+com.runora.app.ui.editor.PlanEditorViewModelTest.validatesBeforeWriteAndOnlyRetriesOneCommit
+com.runora.app.ui.editor.PlanEditorViewModelTest.retrySchedulingTimeoutAfterCommitFinishesEditorAndPreventsDuplicate
+com.runora.app.ui.editor.PlanEditorViewModelTest.refreshTimeoutAfterCommitFinishesEditorAndPreventsDuplicate
+com.runora.app.ui.theme.ColorContrastTest.requiredPairsMeetThreshold
+                                                                 
+                                                                 
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+javac 17.0.21.1
+

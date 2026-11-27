@@ -103,7 +103,8 @@ class DayViewModelTest {
         assertEquals(listOf(DateRules.lastDate), reader.subscriptions)
     }
 
-    private fun viewModel(handle: SavedStateHandle = saved) = DayViewModel(handle, clock, reader::observeDay)
+    private fun viewModel(handle: SavedStateHandle = saved) =
+        DayViewModel(handle, clock, reader::observeDay) { _, _ -> RepoResult.Success(Unit) }
 
     private fun empty(date: LocalDate) = DaySnapshot(date, emptyList(), emptyList(), null, emptyList())
 

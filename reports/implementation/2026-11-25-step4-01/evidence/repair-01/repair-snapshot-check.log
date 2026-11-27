@@ -1,0 +1,10 @@
+Candidate source inventory mismatch count: 0
+Paths changed from candidate-1 by this repair:
+app/src/androidTest/java/com/runora/app/DayNavigationUiTest.kt
+app/src/main/java/com/runora/app/coordination/TaskMutationCoordinator.kt
+app/src/test/java/com/runora/app/coordination/TaskMutationCoordinatorTest.kt
+app/src/test/java/com/runora/app/ui/editor/PlanEditorViewModelTest.kt
+HEAD: b4524bce99af4656a61e7948a5996453a62607d9
+git diff --check exit: 0
+git diff --cached --exit-code: 0
+Product docs/Room schema/repository contract diff exit: 0

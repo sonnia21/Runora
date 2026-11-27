@@ -115,9 +115,15 @@ class RoomPlannerRepository internal constructor(
         RepoResult.Success(activities.find(it)?.toModel())
     }
 
+    internal fun observeActivity(id: String): Flow<RepoResult<ActivityItem?>> =
+        observeById(id, "activities") { activities.find(it)?.toModel() }
+
     override suspend fun loadTask(id: String): RepoResult<TaskItem?> = withValidId(id) {
         RepoResult.Success(tasks.find(it)?.toModel())
     }
+
+    internal fun observeTask(id: String): Flow<RepoResult<TaskItem?>> =
+        observeById(id, "tasks") { tasks.find(it)?.toModel() }
 
     override suspend fun loadWorkout(id: String): RepoResult<WorkoutWithExercises?> = withValidId(id) { key ->
         database.withTransaction {
@@ -360,6 +366,16 @@ class RoomPlannerRepository internal constructor(
                 if (cause is CancellationException || cause !is Exception) throw cause
                 emit(failure(ErrorCode.STORAGE_FAILURE))
             }
+
+    private fun <T> observeById(
+        id: String,
+        table: String,
+        read: suspend (String) -> T,
+    ): Flow<RepoResult<T>> {
+        val fields = InputValidator.validateId(id)
+        if (fields.isNotEmpty()) return flowOf(validationFailure(fields))
+        return observe(table) { read(id.lowercase()) }
+    }
 
     private suspend fun <T> withValidId(
         id: String,

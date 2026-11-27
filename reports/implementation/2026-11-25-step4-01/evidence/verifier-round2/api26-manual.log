@@ -1,0 +1,30 @@
+Performing Streamed Install
+Success
+Success
+
+Active default network: none
+Night mode: no
+Stopping: com.runora.app
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.runora.app/.MainActivity }
+Status: ok
+Activity: com.runora.app/.MainActivity
+ThisTime: 807
+TotalTime: 807
+WaitTime: 814
+Complete
+Captured manual-offline-empty
+Captured manual-activity-editor-light
+Captured manual-activity-moved
+Captured manual-task-completed
+Captured manual-task-discard
+Night mode: yes
+Captured manual-day-dark-font200
+Captured manual-task-rotated-dark-font200
+Captured manual-task-delete
+Captured manual-time-error-dark-font200
+TASK com.runora.app id=39 userId=0
+  ACTIVITY com.runora.app/.MainActivity 15d5a22 pid=3096
+      DecorView@a60a669[MainActivity]
+Manual activity/task flows completed
+Night mode: yes
+

@@ -16,6 +16,10 @@ object DateRules {
 
     fun isSupported(date: LocalDate): Boolean = date in firstDate..lastDate
 
+    fun supportedDate(epochDay: Long): LocalDate? =
+        epochDay.takeIf { it in firstDate.toEpochDay()..lastDate.toEpochDay() }
+            ?.let(LocalDate::ofEpochDay)
+
     fun clamp(date: LocalDate): LocalDate = date.coerceIn(firstDate, lastDate)
 
     fun weekStart(date: LocalDate): LocalDate =

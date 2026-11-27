@@ -4,6 +4,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHasNoClickAction
+import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasText
@@ -17,7 +18,10 @@ import androidx.lifecycle.ViewModelStore
 import androidx.room.Room
 import androidx.test.platform.app.InstrumentationRegistry
 import com.runora.app.data.local.RunoraDatabase
+import com.runora.app.coordination.NoInstalledTaskWidgets
+import com.runora.app.coordination.TaskMutationCoordinator
 import com.runora.app.data.repository.RoomPlannerRepository
+import com.runora.app.di.editorFactory
 import com.runora.app.model.DaySnapshot
 import com.runora.app.model.ErrorCode
 import com.runora.app.model.RepoError
@@ -44,6 +48,8 @@ class DayScreenUiTest {
         InstrumentationRegistry.getInstrumentation().targetContext,
         RunoraDatabase::class.java,
     ).build()
+    private val repository = RoomPlannerRepository(database, clock)
+    private val taskMutations = TaskMutationCoordinator(repository, NoInstalledTaskWidgets)
 
     @After
     fun close() {
@@ -53,7 +59,6 @@ class DayScreenUiTest {
 
     @Test
     fun observedRoomDayRendersAllCategoriesAndNextDayRemainsEmpty() {
-        val repository = RoomPlannerRepository(database, clock)
         launch(repository::observeDay)
         awaitText("Tento deň ešte nemá plán.")
         compose.onNodeWithText("Zatiaľ žiadne aktivity.").assertIsDisplayed()
@@ -61,11 +66,11 @@ class DayScreenUiTest {
         runBlocking { TestFixtures.seedPlannedDay(database, clock) }
         awaitText("Škola")
         compose.onNodeWithText("Tento deň ešte nemá plán.").assertDoesNotExist()
-        compose.onNodeWithText("Škola").assertTextContains("09:00").assertHasNoClickAction()
-        compose.onNodeWithText("Prechádzka").assertTextContains("18:00").assertHasNoClickAction()
+        compose.onNodeWithText("Škola").assertTextContains("09:00").assertHasClickAction()
+        compose.onNodeWithText("Prechádzka").assertTextContains("18:00").assertHasClickAction()
         compose.onNodeWithText("1 z 3").assertIsDisplayed()
-        compose.onNodeWithText("Prezentácia").assertTextContains("Nesplnená").assertHasNoClickAction()
-        compose.onNodeWithText("Nakúpiť").assertTextContains("Splnená").assertHasNoClickAction()
+        compose.onNodeWithText("Prezentácia").assertTextContains("Nesplnená").assertHasClickAction()
+        compose.onNodeWithText("Nakúpiť").assertTextContains("Splnená").assertHasClickAction()
         captureUiEvidence("fixture-day-content")
         compose.onNodeWithText("Horná časť tela").performScrollTo().assertIsDisplayed()
             .assertTextContains("Nedokončený").assertHasNoClickAction()
@@ -111,9 +116,16 @@ class DayScreenUiTest {
 
     private fun launch(observeDay: (LocalDate) -> Flow<RepoResult<DaySnapshot>>) {
         val viewModel = compose.runOnUiThread {
-            DayViewModel(SavedStateHandle(), clock, observeDay).also { store.put("day", it) }
+            DayViewModel(SavedStateHandle(), clock, observeDay, taskMutations::setTaskCompleted)
+                .also { store.put("day", it) }
         }
-        compose.setContent { RunoraTheme { RunoraNavHost(viewModel) } }
+        compose.setContent {
+            RunoraTheme {
+                RunoraNavHost(viewModel) { kind, target ->
+                    editorFactory(kind, target, repository, taskMutations)
+                }
+            }
+        }
     }
 
     private fun awaitText(text: String) {

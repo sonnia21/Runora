@@ -17,8 +17,9 @@ import com.runora.app.ui.navigation.RunoraNavHost
 import com.runora.app.ui.theme.RunoraTheme
 
 class MainActivity : ComponentActivity() {
+    private val container get() = (application as RunoraApplication).container
     private val dayViewModel: DayViewModel by viewModels {
-        (application as RunoraApplication).container.dayViewModelFactory
+        container.dayViewModelFactory
     }
     private val dateChanges = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -34,7 +35,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             RunoraTheme {
-                RunoraNavHost(dayViewModel)
+                RunoraNavHost(dayViewModel, container::editorViewModelFactory)
             }
         }
     }

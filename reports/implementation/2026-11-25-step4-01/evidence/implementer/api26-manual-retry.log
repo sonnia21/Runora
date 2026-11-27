@@ -1,0 +1,8 @@
+Performing Streamed Install
+Success
+Night mode: yes
+Exception: C:\Users\sonap\OneDrive\Documents\ChatGPT\appka\.gradle\runora-step4-implementer-02\manual-flows.ps1:27
+Line |
+  27 |          throw "adb $($args | Select-Object -First 3) exited $LASTEXIT …
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | adb shell svc wifi exited 137

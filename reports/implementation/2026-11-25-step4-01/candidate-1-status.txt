@@ -1,0 +1,28 @@
+ M app/src/androidTest/java/com/runora/app/DayNavigationUiTest.kt
+ M app/src/androidTest/java/com/runora/app/DayScreenUiTest.kt
+ M app/src/main/java/com/runora/app/MainActivity.kt
+ M app/src/main/java/com/runora/app/data/repository/RoomPlannerRepository.kt
+ M app/src/main/java/com/runora/app/di/AppContainer.kt
+ M app/src/main/java/com/runora/app/domain/DateRules.kt
+ M app/src/main/java/com/runora/app/ui/components/FormControls.kt
+ M app/src/main/java/com/runora/app/ui/day/DayScreen.kt
+ M app/src/main/java/com/runora/app/ui/day/DayViewModel.kt
+ M app/src/main/java/com/runora/app/ui/navigation/Routes.kt
+ M app/src/main/java/com/runora/app/ui/navigation/RunoraNavHost.kt
+ M app/src/main/res/values/strings.xml
+ M app/src/test/java/com/runora/app/ui/day/DayViewModelTest.kt
+?? app/src/androidTest/java/com/runora/app/ActivityUiTest.kt
+?? app/src/androidTest/java/com/runora/app/DeleteUiTest.kt
+?? app/src/androidTest/java/com/runora/app/EditorUiTest.kt
+?? app/src/androidTest/java/com/runora/app/PlanUiFixture.kt
+?? app/src/androidTest/java/com/runora/app/TaskUiTest.kt
+?? app/src/main/java/com/runora/app/coordination/TaskMutationCoordinator.kt
+?? app/src/main/java/com/runora/app/ui/editor/PlanEditorScreen.kt
+?? app/src/main/java/com/runora/app/ui/editor/PlanEditorViewModel.kt
+?? app/src/main/java/com/runora/app/ui/editor/RunoraTimePicker.kt
+?? app/src/test/java/com/runora/app/coordination/TaskMutationCoordinatorTest.kt
+?? app/src/test/java/com/runora/app/ui/editor/PlanEditorViewModelTest.kt
+?? reports/implementation/2026-11-25-step4-01/candidate-1-manifest.json
+?? reports/implementation/2026-11-25-step4-01/candidate-1.diff
+?? reports/implementation/2026-11-25-step4-01/implementation-1-2.md
+?? reports/implementation/2026-11-25-step4-01/rounds.md

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.runora.app.ui.editor.PlanEditorViewModelTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-26T19:11:49.232Z" hostname="SONA-LAPTOP" time="0.021">
+  <properties/>
+  <testcase name="validatesBeforeWriteAndOnlyRetriesOneCommit" classname="com.runora.app.ui.editor.PlanEditorViewModelTest" time="0.021"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

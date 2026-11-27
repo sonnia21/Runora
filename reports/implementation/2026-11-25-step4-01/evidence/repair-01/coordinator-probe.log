@@ -1,0 +1,7 @@
+SUCCESS commits=1 refreshes=1 retries=0 successfulResults=1 cancellations=0
+REFRESH_FAILURE commits=1 refreshes=1 retries=1 successfulResults=1 cancellations=0
+REFRESH_TIMEOUT commits=1 refreshes=1 retries=1 successfulResults=1 cancellations=0
+SCHEDULE_TIMEOUT commits=1 refreshes=1 retries=1 successfulResults=1 cancellations=0
+CANCEL_WRITE exception=CancellationException callerActive=true
+CANCEL_WRITE commits=0 refreshes=0 retries=0 successfulResults=0 cancellations=1
+Failed contract scenarios=0

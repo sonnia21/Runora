@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<hierarchy rotation="0">
+  <node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.runora.app" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[73,552][646,1000]">
+    <node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.runora.app" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[73,552][646,1000]">
+      <node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="com.runora.app" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[73,552][646,1000]">
+        <node index="0" text="" resource-id="" class="android.view.ViewGroup" package="com.runora.app" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[73,552][646,1000]">
+          <node index="0" text="" resource-id="" class="android.view.View" package="com.runora.app" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[73,552][646,1000]">
+            <node index="0" text="" resource-id="" class="android.view.View" package="com.runora.app" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[73,552][646,1000]">
+              <node index="0" text="" resource-id="" class="android.view.View" package="com.runora.app" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[73,552][646,1000]">
+                <node index="0" text="" resource-id="" class="android.view.View" package="com.runora.app" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[73,552][646,1000]">
+                  <node index="0" text="Vymazať" resource-id="" class="android.widget.TextView" package="com.runora.app" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[121,600][423,690]" />
+                  <node index="1" text="Vymazať túto úlohu?" resource-id="" class="android.widget.ScrollView" package="com.runora.app" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[121,722][598,797]" />
+                  <node index="2" text="" resource-id="" class="android.view.View" package="com.runora.app" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[146,845][330,952]">
+                    <node index="0" text="Zrušiť" resource-id="" class="android.widget.TextView" package="com.runora.app" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[170,861][306,936]" />
+                    <node index="1" text="" resource-id="" class="android.widget.Button" package="com.runora.app" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[146,845][330,952]" />
+                  </node>
+                  <node index="3" text="" resource-id="" class="android.view.View" package="com.runora.app" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[346,845][598,952]">
+                    <node index="0" text="Vymazať" resource-id="" class="android.widget.TextView" package="com.runora.app" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[370,861][574,936]" />
+                    <node index="1" text="" resource-id="" class="android.widget.Button" package="com.runora.app" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[346,845][598,952]" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</hierarchy>

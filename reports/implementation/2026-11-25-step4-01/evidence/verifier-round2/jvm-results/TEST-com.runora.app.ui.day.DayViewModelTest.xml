@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.runora.app.ui.day.DayViewModelTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-27T09:49:27.105Z" hostname="SONA-LAPTOP" time="0.041">
+  <properties/>
+  <testcase name="outOfRangeTodayClampsAndSelectionDoesNotFollowClockUnlessShowingToday" classname="com.runora.app.ui.day.DayViewModelTest" time="0.033"/>
+  <testcase name="readFailureIsNotEmpty" classname="com.runora.app.ui.day.DayViewModelTest" time="0.002"/>
+  <testcase name="dateChangesCancelPreviousReadAndRestoreSelection" classname="com.runora.app.ui.day.DayViewModelTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

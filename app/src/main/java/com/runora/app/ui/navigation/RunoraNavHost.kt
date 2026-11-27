@@ -36,6 +36,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -48,7 +49,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -57,6 +61,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.runora.app.R
 import com.runora.app.domain.DateRules
+import com.runora.app.domain.InputValidator
 import com.runora.app.ui.components.BrandHeader
 import com.runora.app.ui.components.EmptyMessage
 import com.runora.app.ui.components.ShortDateFormat
@@ -64,6 +69,10 @@ import com.runora.app.ui.components.SlovakLocale
 import com.runora.app.ui.components.initialUppercase
 import com.runora.app.ui.day.DayScreen
 import com.runora.app.ui.day.DayViewModel
+import com.runora.app.ui.editor.EditorKind
+import com.runora.app.ui.editor.EditorTarget
+import com.runora.app.ui.editor.PlanEditorScreen
+import com.runora.app.ui.editor.PlanEditorViewModel
 import com.runora.app.ui.theme.RunoraDimensions
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
@@ -81,7 +90,10 @@ private enum class PlannerTab(
 private val monthFormat = DateTimeFormatter.ofPattern("LLLL uuuu", SlovakLocale)
 
 @Composable
-internal fun RunoraNavHost(dayViewModel: DayViewModel) {
+internal fun RunoraNavHost(
+    dayViewModel: DayViewModel,
+    editorFactory: (EditorKind, EditorTarget) -> ViewModelProvider.Factory,
+) {
     val state by dayViewModel.state.collectAsStateWithLifecycle()
     val navController = rememberNavController()
     val entry by navController.currentBackStackEntryAsState()
@@ -90,6 +102,11 @@ internal fun RunoraNavHost(dayViewModel: DayViewModel) {
     var visibleWeekStart by rememberSaveable { mutableStateOf<Long?>(null) }
     var visibleMonth by rememberSaveable { mutableStateOf<String?>(null) }
     val selectedTab = PlannerTab.entries.firstOrNull { it.route == entry?.destination?.route } ?: savedTab
+    val editing = Routes.isEditor(entry?.destination?.route)
+
+    fun openEditor(route: String) {
+        if (navController.currentDestination?.route == Routes.DAY) navController.navigate(route)
+    }
 
     fun openTab(target: PlannerTab) {
         if (navController.currentDestination?.route == target.route) return
@@ -127,7 +144,7 @@ internal fun RunoraNavHost(dayViewModel: DayViewModel) {
 
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
-        bottomBar = { PlannerNavigation(selectedTab, ::openTab) },
+        bottomBar = { if (!editing) PlannerNavigation(selectedTab, ::openTab) },
     ) { insets ->
         NavHost(
             navController = navController,
@@ -137,8 +154,21 @@ internal fun RunoraNavHost(dayViewModel: DayViewModel) {
             exitTransition = { fadeOut(tween(RunoraDimensions.transitionMillis)) },
         ) {
             composable(Routes.DAY, listOf(navArgument(Routes.EPOCH_DAY) { type = NavType.LongType })) {
-                DayScreen(state, dayViewModel::selectDate, dayViewModel::goToToday, dayViewModel::retry)
+                DayScreen(
+                    state = state,
+                    onDateChange = dayViewModel::selectDate,
+                    onToday = dayViewModel::goToToday,
+                    onRetry = dayViewModel::retry,
+                    onAdd = { kind, date -> openEditor(Routes.newEditor(kind, date)) },
+                    onEdit = { kind, id -> openEditor(Routes.editEditor(kind, id)) },
+                    onTaskCompleted = dayViewModel::changeTaskCompleted,
+                    onTaskRetry = dayViewModel::retryTaskWrite,
+                )
             }
+            editorDestination(Routes.NEW_ACTIVITY, EditorKind.ACTIVITY, false, navController, editorFactory)
+            editorDestination(Routes.EDIT_ACTIVITY, EditorKind.ACTIVITY, true, navController, editorFactory)
+            editorDestination(Routes.NEW_TASK, EditorKind.TASK, false, navController, editorFactory)
+            editorDestination(Routes.EDIT_TASK, EditorKind.TASK, true, navController, editorFactory)
             composable(Routes.WEEK, listOf(navArgument(Routes.WEEK_START) { type = NavType.LongType })) { backStack ->
                 val start = backStack.arguments?.getLong(Routes.WEEK_START)?.let(Routes::weekStart)
                 val period = if (start == null) null else stringResource(
@@ -166,12 +196,38 @@ internal fun RunoraNavHost(dayViewModel: DayViewModel) {
             }
         }
         DisposableEffect(navController) {
-            openTab(savedTab)
+            if (!Routes.isEditor(navController.currentDestination?.route)) openTab(savedTab)
             val listener = NavController.OnDestinationChangedListener { _, destination, _ ->
                 PlannerTab.entries.firstOrNull { it.route == destination.route }?.let { savedTab = it }
             }
             navController.addOnDestinationChangedListener(listener)
             onDispose { navController.removeOnDestinationChangedListener(listener) }
+        }
+    }
+}
+
+private fun NavGraphBuilder.editorDestination(
+    route: String,
+    kind: EditorKind,
+    existing: Boolean,
+    navController: NavController,
+    factory: (EditorKind, EditorTarget) -> ViewModelProvider.Factory,
+) {
+    val argument = if (existing) Routes.ID else Routes.EPOCH_DAY
+    val argumentType = if (existing) NavType.StringType else NavType.LongType
+    composable(route, listOf(navArgument(argument) { type = argumentType })) { entry ->
+        val arguments = entry.arguments
+        val target = remember(entry) {
+            if (existing) {
+                arguments?.getString(Routes.ID)?.takeIf { InputValidator.validateId(it).isEmpty() }
+                    ?.let(EditorTarget::Existing)
+            } else {
+                arguments?.getLong(Routes.EPOCH_DAY)?.let(DateRules::supportedDate)?.let(EditorTarget::New)
+            } ?: EditorTarget.Invalid
+        }
+        val editor: PlanEditorViewModel = viewModel(factory = factory(kind, target))
+        PlanEditorScreen(editor) {
+            if (navController.currentBackStackEntry == entry) navController.popBackStack()
         }
     }
 }
