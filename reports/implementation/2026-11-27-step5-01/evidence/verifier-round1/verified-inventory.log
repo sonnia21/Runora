@@ -1,0 +1,3 @@
+.gradle/runora-step5-verifier-01/jvm-results baseline=15 executed=15 missingBaseline=0 failed=0 skipped=0
+.gradle/runora-step5-verifier-01/api26-results baseline=40 executed=52 missingBaseline=0 failed=0 skipped=0
+.gradle/runora-step5-verifier-01/api36-results baseline=40 executed=52 missingBaseline=0 failed=0 skipped=0

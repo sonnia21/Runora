@@ -1,0 +1,3 @@
+.gradle/runora-step5-repair-01/jvm-results baseline=15 previousCandidateNew=0 executed=15 missingBaseline=0 missingPreviousCandidateNew=0 failed=0 skipped=0
+.gradle/runora-step5-repair-01/api26-results baseline=40 previousCandidateNew=12 executed=54 missingBaseline=0 missingPreviousCandidateNew=0 failed=0 skipped=0
+.gradle/runora-step5-repair-01/api36-results baseline=40 previousCandidateNew=12 executed=54 missingBaseline=0 missingPreviousCandidateNew=0 failed=0 skipped=0

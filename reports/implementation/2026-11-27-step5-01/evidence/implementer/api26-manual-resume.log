@@ -1,0 +1,10 @@
+Night mode: yes
+Captured manual-workout-delete-dark-font200
+Captured manual-meal-dark-font200
+
+TASK com.runora.app id=160 userId=0
+  ACTIVITY com.runora.app/.MainActivity 81f8336 pid=5572
+      DecorView@efedfd0[MainActivity]
+Manual workout, exercise and meal flows completed
+Night mode: yes
+

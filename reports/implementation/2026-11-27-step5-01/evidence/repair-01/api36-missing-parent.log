@@ -1,0 +1,26 @@
+Night mode: no
+Stopping: com.runora.app
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.runora.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.runora.app/.MainActivity
+TotalTime: 5035
+WaitTime: 5037
+Complete
+Selected day: Streda 2. 12. 2026, vybrať dátum
+Healthy exercise Back returned to its workout
+First task 416
+Starting: Intent { flg=0x18000000 cmp=com.runora.app/.MainActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.runora.app/.MainActivity
+TotalTime: 288
+WaitTime: 295
+Complete
+Second task 417
+Setting focus to task 416
+Captured probe-unavailable-child
+Captured probe-discard-confirmation
+Captured probe-direct-selected-day
+Observed missing exercise -> confirmation -> continue editing -> confirmation -> discard directly to the selected day
+Night mode: no

@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.runora.app.ActivityRepositoryTest" tests="54" failures="0" errors="0" skipped="0" time="201.622" timestamp="2026-12-01T12:38:29" hostname="localhost">
+  <properties>
+    <property name="device" value="Runora_API_36(AVD) - 16" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="crudMoveAndSort" classname="com.runora.app.ActivityRepositoryTest" time="0.143" />
+  <testcase name="validatesTimeCreatesSortsEditsAndMovesWithoutCopy" classname="com.runora.app.ActivityUiTest" time="26.643" />
+  <testcase name="formAndConfirmationReflowAt200PercentAndKeepTheirActions" classname="com.runora.app.CommonComponentsUiTest" time="4.543" />
+  <testcase name="sixRowMonthRemainsSelectableAfterRotation" classname="com.runora.app.DatePickerRotationUiTest" time="7.699" />
+  <testcase name="zoneChangeDoesNotRewriteRows" classname="com.runora.app.DateRepositoryTest" time="0.086" />
+  <testcase name="clampedTodayAndBothBoundaryArrows" classname="com.runora.app.DayNavigationUiTest" time="2.92" />
+  <testcase name="emptyStartAndFutureDay" classname="com.runora.app.DayNavigationUiTest" time="9.37" />
+  <testcase name="datePickerCancelKeepsDayAndLeapDateRequiresConfirmation" classname="com.runora.app.DayNavigationUiTest" time="3.715" />
+  <testcase name="failedReadShowsErrorAndRetryResubscribes" classname="com.runora.app.DayScreenUiTest" time="2.098" />
+  <testcase name="observedRoomDayRendersAllCategoriesAndNextDayRemainsEmpty" classname="com.runora.app.DayScreenUiTest" time="2.986" />
+  <testcase name="cancelAndConfirmEachEntity" classname="com.runora.app.DeleteUiTest" time="9.692" />
+  <testcase name="staleDraftKeepsNewCompletionAndDeletedRecordStaysMissing" classname="com.runora.app.EditorUiTest" time="4.642" />
+  <testcase name="failedSaveKeepsDraft" classname="com.runora.app.EditorUiTest" time="4.019" />
+  <testcase name="recreateKeepsDraftAndNoDoubleSave" classname="com.runora.app.EditorUiTest" time="4.998" />
+  <testcase name="backRequiresDiscard" classname="com.runora.app.EditorUiTest" time="4.809" />
+  <testcase name="reorderDeleteAndReopen" classname="com.runora.app.ExerciseRepositoryTest" time="0.21" />
+  <testcase name="invalidInputFocusesFirstFieldAndExactWeightSupportsZeroAndNull" classname="com.runora.app.ExerciseUiTest" time="13.065" />
+  <testcase name="duplicateTypesAndNullableUpdate" classname="com.runora.app.MealRepositoryTest" time="0.194" />
+  <testcase name="requiresExplicitTypeAndSupportsDuplicatesAndClearing" classname="com.runora.app.MealUiTest" time="12.345" />
+  <testcase name="fileDatabaseSurvivesReopen" classname="com.runora.app.PersistenceTest" time="0.478" />
+  <testcase name="validationAndFailurePrecedence" classname="com.runora.app.RepositoryContractTest" time="0.13" />
+  <testcase name="readFailureIsNotAnEmptySnapshot" classname="com.runora.app.RepositoryContractTest" time="1.599" />
+  <testcase name="launchesRunoraWithApplicationContainer" classname="com.runora.app.StartupSmokeTest" time="1.81" />
+  <testcase name="launchesSlovakWithoutAccount" classname="com.runora.app.StartupUiTest" time="2.081" />
+  <testcase name="includesZeroDaysAndClipsSupportedRange" classname="com.runora.app.SummaryRepositoryTest" time="0.131" />
+  <testcase name="countsDoNotMultiply" classname="com.runora.app.SummaryRepositoryTest" time="0.089" />
+  <testcase name="daySnapshotObservesExerciseOrderAndCascade" classname="com.runora.app.SummaryRepositoryTest" time="0.171" />
+  <testcase name="staleEditorCannotUndoWidgetOrResurrect" classname="com.runora.app.TaskRepositoryTest" time="0.041" />
+  <testcase name="lifecycleKeepsIdentity" classname="com.runora.app.TaskRepositoryTest" time="0.109" />
+  <testcase name="createCompleteReopenMoveDelete" classname="com.runora.app.TaskUiTest" time="10.728" />
+  <testcase name="eachCheckboxTracksOnlyItsOwnWriteAndOtherRowsStayOpenable" classname="com.runora.app.TaskUiTest" time="3.318" />
+  <testcase name="systemLightDarkUsesRunora" classname="com.runora.app.ThemeUiTest" time="1.578" />
+  <testcase name="mealDraftAndPendingSaveSurviveRecreation" classname="com.runora.app.TrainingMealEditorUiTest" time="6.056" />
+  <testcase name="workoutReadFailureIsDistinctFromEmptyAndRetryReloads" classname="com.runora.app.TrainingMealEditorUiTest" time="2.467" />
+  <testcase name="externallyDeletedParentAndMealCannotBeResurrected" classname="com.runora.app.TrainingMealEditorUiTest" time="6.342" />
+  <testcase name="backFromExerciseReturnsToWorkoutWhileAvailableAndToDayAfterExternalDelete" classname="com.runora.app.TrainingMealEditorUiTest" time="5.058" />
+  <testcase name="cleanNewExerciseReturnsToDayWhenWorkoutIsDeleted" classname="com.runora.app.TrainingMealEditorUiTest" time="2.91" />
+  <testcase name="exerciseRemovedDuringMoveLeavesWorkoutAvailable" classname="com.runora.app.TrainingMealEditorUiTest" time="3.024" />
+  <testcase name="workoutDraftAndPendingSaveSurviveRecreation" classname="com.runora.app.TrainingMealEditorUiTest" time="5.609" />
+  <testcase name="failedMealSaveKeepsDraftAndCanRetry" classname="com.runora.app.TrainingMealEditorUiTest" time="4.365" />
+  <testcase name="exerciseDraftAndPendingSaveSurviveRecreation" classname="com.runora.app.TrainingMealEditorUiTest" time="5.309" />
+  <testcase name="cancellationPropagatesAndRollsBack" classname="com.runora.app.TransactionTest" time="0.08" />
+  <testcase name="foreignKeyRejectsOrphans" classname="com.runora.app.TransactionTest" time="0.015" />
+  <testcase name="failureRollsBackCascadeAndReorder" classname="com.runora.app.TransactionTest" time="0.144" />
+  <testcase name="rejectsPreviousDayAndMovedTask" classname="com.runora.app.WidgetActionTest" time="0.036" />
+  <testcase name="rechecksLocalDateImmediatelyBeforeWrite" classname="com.runora.app.WidgetActionTest" time="0.036" />
+  <testcase name="rejectsMovedTaskOnRenderedDay" classname="com.runora.app.WidgetActionTest" time="0.045" />
+  <testcase name="rejectsDeletedTarget" classname="com.runora.app.WidgetActionTest" time="0.043" />
+  <testcase name="completionIsIdempotentWithoutActivity" classname="com.runora.app.WidgetActionTest" time="0.008" />
+  <testcase name="concurrentCreateAllowsOne" classname="com.runora.app.WorkoutRepositoryTest" time="0.045" />
+  <testcase name="completeReopenAndCascade" classname="com.runora.app.WorkoutRepositoryTest" time="0.072" />
+  <testcase name="statusAndMoveLeaveDraftAndExerciseOpeningRequiresDecision" classname="com.runora.app.WorkoutUiTest" time="8.478" />
+  <testcase name="saveHeaderBeforeAddingExercisesAndOffersExistingOnConflict" classname="com.runora.app.WorkoutUiTest" time="6.519" />
+  <testcase name="deleteIncludesExercises" classname="com.runora.app.WorkoutUiTest" time="3.381" />
+</testsuite>

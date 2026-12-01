@@ -1,0 +1,61 @@
+Performing Streamed Install
+Success
+Success
+
+Active default network: none
+Night mode: no
+Stopping: com.runora.app
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.runora.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.runora.app/.MainActivity
+TotalTime: 1917
+WaitTime: 1922
+Complete
+Captured manual-day-empty-light
+Captured manual-workout-create-light
+Captured manual-workout-exercises-light
+Night mode: yes
+Captured manual-exercise-dark-font200
+Night mode: no
+Captured manual-workout-draft-gate
+Captured manual-meal-type-validation-light
+Captured manual-meal-edit-light
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.runora.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.runora.app/.MainActivity
+TotalTime: 1845
+WaitTime: 1848
+Complete
+Captured manual-exercise-persisted-light
+Night mode: yes
+Captured manual-day-dark-font200
+Captured manual-workout-dark-font200
+Captured manual-workout-gate-dark-font200
+Captured manual-workout-landscape-dark-font200
+Captured manual-workout-delete-dark-font200
+Captured manual-meal-dark-font200
+    	Package index, name, class, description, bitmap flag: 4/com.android.dialer:com.android.dialer.main.impl.MainActivity, Phone, 0+0
+    	Package index, name, class, description, bitmap flag: 11/com.runora.app:com.runora.app.MainActivity, Runora, 0+0
+11/25/26 9:59 AM SessionCommitReceiver Removing unneeded PromiseIcon for package: com.runora.app.test, install reason: 0, alreadyAddedPromiseIcon: false
+11/25/26 9:59 AM LauncherAppsCallbackImpl onPackageAdded triggered for packageName=com.runora.app.test, user=UserHandle{0}
+11/25/26 9:59 AM BaseIconCache Default icon returned for com.runora.app.test
+11/25/26 10:00 AM LauncherAppsCallbackImpl onPackageRemoved triggered for packageName=com.runora.app, user=UserHandle{0}
+11/25/26 10:00 AM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.runora.app] removedComponents=[]]
+11/25/26 10:00 AM LauncherAppsCallbackImpl onPackageRemoved triggered for packageName=com.runora.app.test, user=UserHandle{0}
+11/25/26 10:00 AM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.runora.app.test] removedComponents=[]]
+11/25/26 10:00 AM SessionCommitReceiver Removing unneeded PromiseIcon for package: com.runora.app, install reason: 0, alreadyAddedPromiseIcon: false
+11/25/26 10:00 AM LauncherAppsCallbackImpl onPackageAdded triggered for packageName=com.runora.app, user=UserHandle{0}
+11/25/26 10:42 AM SessionCommitReceiver Removing unneeded PromiseIcon for package: com.runora.app, install reason: 0, alreadyAddedPromiseIcon: false
+11/25/26 10:42 AM LauncherAppsCallbackImpl onPackageAdded triggered for packageName=com.runora.app, user=UserHandle{0}
+11/25/26 10:42 AM SessionCommitReceiver Removing unneeded PromiseIcon for package: com.runora.app.test, install reason: 0, alreadyAddedPromiseIcon: false
+11/25/26 10:42 AM LauncherAppsCallbackImpl onPackageAdded triggered for packageName=com.runora.app.test, user=UserHandle{0}
+11/25/26 10:42 AM BaseIconCache Default icon returned for com.runora.app.test
+11/25/26 11:27 AM LauncherAppsCallbackImpl onPackageRemoved triggered for packageName=com.runora.app, user=UserHandle{0}
+11/25/26 11:27 AM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.runora.app] removedComponents=[]]
+11/25/26 11:27 AM LauncherAppsCallbackImpl onPackageRemoved triggered for packageName=com.runora.app.test, user=UserHandle{0}
+11/25/26 11:27 AM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.runora.app.test] removedComponents=[]]
+Manual workout, exercise and meal flows completed
+Night mode: no
+

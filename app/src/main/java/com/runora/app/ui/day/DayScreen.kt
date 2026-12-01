@@ -29,7 +29,6 @@ import com.runora.app.R
 import com.runora.app.domain.DateRules
 import com.runora.app.model.DaySnapshot
 import com.runora.app.model.ErrorCode
-import com.runora.app.model.MealType
 import com.runora.app.model.TaskItem
 import com.runora.app.ui.components.BrandHeader
 import com.runora.app.ui.components.DateHeader
@@ -38,6 +37,7 @@ import com.runora.app.ui.components.ErrorMessage
 import com.runora.app.ui.components.LoadingMessage
 import com.runora.app.ui.components.SectionCard
 import com.runora.app.ui.components.displayTime
+import com.runora.app.ui.components.labelResource
 import com.runora.app.ui.editor.EditorKind
 import com.runora.app.ui.theme.RunoraDimensions
 import java.time.LocalDate
@@ -141,28 +141,31 @@ private fun DaySections(
             }
         }
     }
-    SectionCard(stringResource(R.string.workout), R.drawable.ic_workout) {
-        val workout = snapshot?.workout?.workout
+    val workout = snapshot?.workout?.workout
+    SectionCard(
+        stringResource(R.string.workout),
+        R.drawable.ic_workout,
+        detail = if (workout == null) {
+            { AddAction(stringResource(R.string.add_workout)) { onAdd(EditorKind.WORKOUT) } }
+        } else null,
+    ) {
         if (workout == null) {
             EmptyMessage(stringResource(R.string.empty_workout))
         } else {
             val status = if (workout.isCompleted) R.string.workout_completed else R.string.workout_pending
-            PlanRow(workout.title, stringResource(status))
+            PlanRow(workout.title, stringResource(status), Modifier.planClick { onEdit(EditorKind.WORKOUT, workout.id) })
         }
     }
-    SectionCard(stringResource(R.string.meals), R.drawable.ic_meals) {
+    SectionCard(
+        stringResource(R.string.meals),
+        R.drawable.ic_meals,
+        detail = { AddAction(stringResource(R.string.add_meal)) { onAdd(EditorKind.MEAL) } },
+    ) {
         DayRows(snapshot?.meals.orEmpty(), R.string.empty_meals) { meal ->
-            val type = stringResource(
-                when (meal.type) {
-                    MealType.BREAKFAST -> R.string.meal_breakfast
-                    MealType.LUNCH -> R.string.meal_lunch
-                    MealType.DINNER -> R.string.meal_dinner
-                    MealType.SNACK -> R.string.meal_snack
-                },
-            )
+            val type = stringResource(meal.type.labelResource())
             val detail = meal.time?.let { stringResource(R.string.meal_type_and_time, type, it.displayTime()) }
                 ?: type
-            PlanRow(meal.title, detail)
+            PlanRow(meal.title, detail, Modifier.planClick { onEdit(EditorKind.MEAL, meal.id) })
         }
     }
 }

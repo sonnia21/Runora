@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.runora.app.coordination.TaskMutationCoordinatorTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-27T21:07:37.867Z" hostname="SONA-LAPTOP" time="0.227">
+  <properties/>
+  <testcase name="widgetFailureDoesNotUndoCommit" classname="com.runora.app.coordination.TaskMutationCoordinatorTest" time="0.205"/>
+  <testcase name="callerTimeoutDuringRefreshPropagatesWithoutRetrying" classname="com.runora.app.coordination.TaskMutationCoordinatorTest" time="0.006"/>
+  <testcase name="allFiveMutationsDelegateAndOnlySuccessRefreshes" classname="com.runora.app.coordination.TaskMutationCoordinatorTest" time="0.006"/>
+  <testcase name="callerTimeoutBeforeCommitCancelsWriteWithoutRefreshing" classname="com.runora.app.coordination.TaskMutationCoordinatorTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

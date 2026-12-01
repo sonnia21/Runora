@@ -3,7 +3,6 @@ package com.runora.app
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
-import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
@@ -62,6 +61,8 @@ class DayScreenUiTest {
         launch(repository::observeDay)
         awaitText("Tento deň ešte nemá plán.")
         compose.onNodeWithText("Zatiaľ žiadne aktivity.").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Pridať tréning").assertHasClickAction()
+        compose.onNodeWithContentDescription("Pridať jedlo").assertHasClickAction()
 
         runBlocking { TestFixtures.seedPlannedDay(database, clock) }
         awaitText("Škola")
@@ -73,10 +74,12 @@ class DayScreenUiTest {
         compose.onNodeWithText("Nakúpiť").assertTextContains("Splnená").assertHasClickAction()
         captureUiEvidence("fixture-day-content")
         compose.onNodeWithText("Horná časť tela").performScrollTo().assertIsDisplayed()
-            .assertTextContains("Nedokončený").assertHasNoClickAction()
+            .assertTextContains("Nedokončený").assertHasClickAction()
+        compose.onNodeWithContentDescription("Pridať tréning").assertDoesNotExist()
         compose.onNodeWithText("Olovrant").performScrollTo().assertIsDisplayed()
-            .assertTextContains("Snack · 15:00").assertHasNoClickAction()
+            .assertTextContains("Snack · 15:00").assertHasClickAction()
         compose.onNodeWithText("Desiata").performScrollTo().assertIsDisplayed().assertTextContains("Snack")
+            .assertHasClickAction()
 
         compose.onNodeWithContentDescription("Nasledujúci deň").performScrollTo().assertIsDisplayed().performClick()
         compose.onNodeWithContentDescription("Piatok 20. 11. 2026, vybrať dátum").assertExists()

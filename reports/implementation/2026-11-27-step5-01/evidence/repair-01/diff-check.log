@@ -1,0 +1,2 @@
+warning: in the working copy of 'app/src/main/java/com/runora/app/ui/editor/PlanEditorViewModel.kt', CRLF will be replaced by LF the next time Git touches it
+git diff --check=0

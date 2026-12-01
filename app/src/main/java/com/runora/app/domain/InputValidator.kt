@@ -59,15 +59,18 @@ object InputValidator {
         }
     }
 
-    fun validate(input: MealCreateInput): Map<String, FieldError> = buildMap {
-        checkText(input.title, input.note)
-        checkDate(input.date)
-        checkTime(input.time, "time")
-    }
+    fun validate(input: MealCreateInput): Map<String, FieldError> =
+        validateMealFields(input.title, input.note, input.time, input.date)
 
-    fun validate(input: MealDetailsInput): Map<String, FieldError> = buildMap {
-        checkText(input.title, input.note)
-        checkTime(input.time, "time")
+    fun validate(input: MealDetailsInput): Map<String, FieldError> =
+        validateMealFields(input.title, input.note, input.time)
+
+    internal fun validateMealFields(
+        title: String, note: String?, time: LocalTime?, date: LocalDate? = null,
+    ): Map<String, FieldError> = buildMap {
+        checkText(title, note)
+        if (date != null) checkDate(date)
+        checkTime(time, "time")
     }
 
     fun validateDate(date: LocalDate, field: String = "date"): Map<String, FieldError> =

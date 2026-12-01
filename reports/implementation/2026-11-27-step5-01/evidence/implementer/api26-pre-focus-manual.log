@@ -1,0 +1,40 @@
+Performing Streamed Install
+Success
+Success
+
+Active default network: none
+Night mode: no
+Stopping: com.runora.app
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.runora.app/.MainActivity }
+Status: ok
+Activity: com.runora.app/.MainActivity
+ThisTime: 740
+TotalTime: 740
+WaitTime: 747
+Complete
+Captured manual-day-empty-light
+Captured manual-workout-create-light
+Captured manual-workout-exercises-light
+Captured manual-workout-draft-gate
+Captured manual-meal-edit-light
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.runora.app/.MainActivity }
+Status: ok
+Activity: com.runora.app/.MainActivity
+ThisTime: 793
+TotalTime: 793
+WaitTime: 812
+Complete
+Captured manual-exercise-persisted-light
+Night mode: yes
+Captured manual-day-dark-font200
+Captured manual-workout-dark-font200
+Captured manual-workout-gate-dark-font200
+Captured manual-workout-landscape-dark-font200
+Night mode: yes
+Exception: C:\Users\sonap\OneDrive\Documents\ChatGPT\appka\.gradle\runora-step5-implementer-01\manual.ps1:87
+Line |
+  87 |          throw "Expected UI target $value"
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Expected UI target ^Zahodiť zmeny\?$
+
+

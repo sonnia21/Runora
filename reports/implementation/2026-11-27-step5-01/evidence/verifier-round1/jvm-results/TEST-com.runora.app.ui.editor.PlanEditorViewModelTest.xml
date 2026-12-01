@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.runora.app.ui.editor.PlanEditorViewModelTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-27T21:07:38.185Z" hostname="SONA-LAPTOP" time="0.029">
+  <properties/>
+  <testcase name="validatesBeforeWriteAndOnlyRetriesOneCommit" classname="com.runora.app.ui.editor.PlanEditorViewModelTest" time="0.019"/>
+  <testcase name="retrySchedulingTimeoutAfterCommitFinishesEditorAndPreventsDuplicate" classname="com.runora.app.ui.editor.PlanEditorViewModelTest" time="0.007"/>
+  <testcase name="refreshTimeoutAfterCommitFinishesEditorAndPreventsDuplicate" classname="com.runora.app.ui.editor.PlanEditorViewModelTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

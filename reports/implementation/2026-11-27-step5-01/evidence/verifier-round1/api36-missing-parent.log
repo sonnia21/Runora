@@ -1,0 +1,23 @@
+Night mode: no
+Stopping: com.runora.app
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.runora.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.runora.app/.MainActivity
+TotalTime: 4022
+WaitTime: 4026
+Complete
+First task 350
+Starting: Intent { flg=0x18000000 cmp=com.runora.app/.MainActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.runora.app/.MainActivity
+TotalTime: 342
+WaitTime: 346
+Complete
+Setting focus to task 350
+Captured probe-unavailable-child
+Captured probe-back-lands-on-unavailable-parent
+Captured probe-second-back-to-day
+Observed missing exercise -> missing workout -> day
+Night mode: no

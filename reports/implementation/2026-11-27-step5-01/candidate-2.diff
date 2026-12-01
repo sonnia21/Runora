@@ -1,0 +1,1398 @@
+diff --git a/app/src/androidTest/java/com/runora/app/DayScreenUiTest.kt b/app/src/androidTest/java/com/runora/app/DayScreenUiTest.kt
+index 05c92dd..dd3ef30 100644
+--- a/app/src/androidTest/java/com/runora/app/DayScreenUiTest.kt
++++ b/app/src/androidTest/java/com/runora/app/DayScreenUiTest.kt
+@@ -3,7 +3,6 @@ package com.runora.app
+ import androidx.compose.ui.semantics.SemanticsProperties
+ import androidx.compose.ui.test.SemanticsMatcher
+ import androidx.compose.ui.test.assert
+-import androidx.compose.ui.test.assertHasNoClickAction
+ import androidx.compose.ui.test.assertHasClickAction
+ import androidx.compose.ui.test.assertIsDisplayed
+ import androidx.compose.ui.test.assertTextContains
+@@ -62,6 +61,8 @@ class DayScreenUiTest {
+         launch(repository::observeDay)
+         awaitText("Tento deň ešte nemá plán.")
+         compose.onNodeWithText("Zatiaľ žiadne aktivity.").assertIsDisplayed()
++        compose.onNodeWithContentDescription("Pridať tréning").assertHasClickAction()
++        compose.onNodeWithContentDescription("Pridať jedlo").assertHasClickAction()
+ 
+         runBlocking { TestFixtures.seedPlannedDay(database, clock) }
+         awaitText("Škola")
+@@ -73,10 +74,12 @@ class DayScreenUiTest {
+         compose.onNodeWithText("Nakúpiť").assertTextContains("Splnená").assertHasClickAction()
+         captureUiEvidence("fixture-day-content")
+         compose.onNodeWithText("Horná časť tela").performScrollTo().assertIsDisplayed()
+-            .assertTextContains("Nedokončený").assertHasNoClickAction()
++            .assertTextContains("Nedokončený").assertHasClickAction()
++        compose.onNodeWithContentDescription("Pridať tréning").assertDoesNotExist()
+         compose.onNodeWithText("Olovrant").performScrollTo().assertIsDisplayed()
+-            .assertTextContains("Snack · 15:00").assertHasNoClickAction()
++            .assertTextContains("Snack · 15:00").assertHasClickAction()
+         compose.onNodeWithText("Desiata").performScrollTo().assertIsDisplayed().assertTextContains("Snack")
++            .assertHasClickAction()
+ 
+         compose.onNodeWithContentDescription("Nasledujúci deň").performScrollTo().assertIsDisplayed().performClick()
+         compose.onNodeWithContentDescription("Piatok 20. 11. 2026, vybrať dátum").assertExists()
+diff --git a/app/src/androidTest/java/com/runora/app/DeleteUiTest.kt b/app/src/androidTest/java/com/runora/app/DeleteUiTest.kt
+index b95f9f0..3598fa4 100644
+--- a/app/src/androidTest/java/com/runora/app/DeleteUiTest.kt
++++ b/app/src/androidTest/java/com/runora/app/DeleteUiTest.kt
+@@ -9,8 +9,12 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
+ import androidx.compose.ui.test.onNodeWithText
+ import androidx.compose.ui.test.performClick
+ import com.runora.app.model.ActivityInput
++import com.runora.app.model.ExerciseInput
++import com.runora.app.model.MealCreateInput
++import com.runora.app.model.MealType
+ import com.runora.app.model.RepoResult
+ import com.runora.app.model.TaskInput
++import com.runora.app.model.WorkoutCreateInput
+ import java.time.LocalTime
+ import kotlinx.coroutines.runBlocking
+ import org.junit.After
+@@ -55,6 +59,40 @@ class DeleteUiTest {
+         compose.confirmDelete().performClick()
+         compose.awaitText("Tento deň ešte nemá plán.")
+         assertNull(runBlocking { (fixture.repository.loadTask(taskId) as RepoResult.Success).value })
++
++        val repository = fixture.repository
++        val (workout, exercise, meal) = runBlocking {
++            val workout = repository.createWorkout(WorkoutCreateInput("Plán tréningu", day, null)).value()
++            val exercise = repository.createExercise(workout, ExerciseInput("Cvik na zmazanie", 3, 10, null)).value()
++            val meal = repository.createMeal(MealCreateInput("Jedlo na zmazanie", day, MealType.LUNCH, null, null)).value()
++            Triple(workout, exercise, meal)
++        }
++        compose.awaitText("Plán tréningu").revealAndClick()
++        compose.awaitText("Cvik na zmazanie").revealAndClick()
++        compose.awaitText("Upraviť cvik")
++        cancelDelete("Vymazať tento cvik?")
++        assertNotNull(runBlocking { repository.loadExercise(exercise).value() })
++        compose.onNodeWithText("Vymazať").revealAndClick()
++        compose.confirmDelete().performClick()
++        compose.awaitText("Zatiaľ žiadne cviky.")
++        assertNull(runBlocking { repository.loadExercise(exercise).value() })
++        assertNotNull(runBlocking { repository.loadWorkout(workout).value() })
++
++        cancelDelete("Vymazať tréning aj všetky jeho cviky?")
++        assertNotNull(runBlocking { repository.loadWorkout(workout).value() })
++        compose.onNodeWithText("Vymazať").revealAndClick()
++        compose.confirmDelete().performClick()
++        compose.awaitText("Na tento deň nemáš tréning.")
++        assertNull(runBlocking { repository.loadWorkout(workout).value() })
++
++        compose.awaitText("Jedlo na zmazanie").revealAndClick()
++        compose.awaitText("Upraviť jedlo")
++        cancelDelete("Vymazať toto jedlo?")
++        assertNotNull(runBlocking { repository.loadMeal(meal).value() })
++        compose.onNodeWithText("Vymazať").revealAndClick()
++        compose.confirmDelete().performClick()
++        compose.awaitText("Tento deň ešte nemá plán.")
++        assertNull(runBlocking { repository.loadMeal(meal).value() })
+     }
+ 
+     private fun cancelDelete(message: String) {
+diff --git a/app/src/androidTest/java/com/runora/app/PlanUiFixture.kt b/app/src/androidTest/java/com/runora/app/PlanUiFixture.kt
+index ff91d39..2d468a1 100644
+--- a/app/src/androidTest/java/com/runora/app/PlanUiFixture.kt
++++ b/app/src/androidTest/java/com/runora/app/PlanUiFixture.kt
+@@ -27,11 +27,15 @@ import com.runora.app.data.local.RunoraDatabase
+ import com.runora.app.data.repository.PlannerRepository
+ import com.runora.app.data.repository.RoomPlannerRepository
+ import com.runora.app.di.editorFactory
++import com.runora.app.model.RepoResult
+ import com.runora.app.ui.day.DayViewModel
+ import com.runora.app.ui.editor.EditorKind
++import com.runora.app.ui.editor.EditorRecord
+ import com.runora.app.ui.editor.EditorTarget
++import com.runora.app.ui.editor.PlanEditorViewModel
+ import com.runora.app.ui.navigation.RunoraNavHost
+ import com.runora.app.ui.theme.RunoraTheme
++import kotlinx.coroutines.flow.Flow
+ 
+ internal typealias EditorFactory = (EditorKind, EditorTarget) -> ViewModelProvider.Factory
+ internal typealias PlanComposeRule = AndroidComposeTestRule<ActivityScenarioRule<ComponentActivity>, ComponentActivity>
+@@ -48,6 +52,8 @@ internal class PlanUiFixture(private val compose: PlanComposeRule) {
+ 
+     fun launch(
+         taskWrites: PlannerRepository = repository,
++        editorWrites: PlannerRepository = repository,
++        recordObserver: ((EditorKind, EditorTarget) -> ((String) -> Flow<RepoResult<EditorRecord?>>)?)? = null,
+     ) {
+         val taskMutations = TaskMutationCoordinator(taskWrites, NoInstalledTaskWidgets)
+         val dayFactory = viewModelFactory {
+@@ -60,7 +66,17 @@ internal class PlanUiFixture(private val compose: PlanComposeRule) {
+             activity.setContent {
+                 RunoraTheme {
+                     val day: DayViewModel = viewModel(factory = dayFactory)
+-                    RunoraNavHost(day) { kind, target -> editorFactory(kind, target, repository, taskMutations) }
++                    RunoraNavHost(day) { kind, target ->
++                        val override = recordObserver?.invoke(kind, target)
++                        if (override == null) editorFactory(kind, target, repository, taskMutations, editorWrites)
++                        else viewModelFactory {
++                            initializer {
++                                PlanEditorViewModel(
++                                    createSavedStateHandle(), kind, target, editorWrites, taskMutations, override,
++                                )
++                            }
++                        }
++                    }
+                 }
+             }
+         }
+@@ -80,6 +96,8 @@ internal class PlanUiFixture(private val compose: PlanComposeRule) {
+         compose.runOnUiThread { callback?.let(lifecycle::removeLifecycleCallback) }
+         database.close()
+     }
++
++    suspend fun seedPlannedDay() = TestFixtures.seedPlannedDay(database, clock)
+ }
+ 
+ internal fun PlanComposeRule.awaitText(text: String): SemanticsNodeInteraction {
+diff --git a/app/src/main/java/com/runora/app/data/repository/RoomPlannerRepository.kt b/app/src/main/java/com/runora/app/data/repository/RoomPlannerRepository.kt
+index 79da56c..337cbf0 100644
+--- a/app/src/main/java/com/runora/app/data/repository/RoomPlannerRepository.kt
++++ b/app/src/main/java/com/runora/app/data/repository/RoomPlannerRepository.kt
+@@ -131,14 +131,27 @@ class RoomPlannerRepository internal constructor(
+         }
+     }
+ 
++    internal fun observeWorkout(id: String): Flow<RepoResult<WorkoutWithExercises?>> =
++        observeById(id, "workouts", "exercises") { workouts.find(it)?.let { loadExercises(it) } }
++
+     override suspend fun loadExercise(id: String): RepoResult<Exercise?> = withValidId(id) {
+         RepoResult.Success(exercises.find(it)?.toModel())
+     }
+ 
++    internal fun observeDatedExercise(id: String): Flow<RepoResult<Pair<Exercise, LocalDate>?>> =
++        observeById(id, "exercises", "workouts") { key ->
++            val exercise = exercises.find(key) ?: return@observeById null
++            val workout = checkNotNull(workouts.find(exercise.workoutId))
++            exercise.toModel() to LocalDate.ofEpochDay(workout.dateEpochDay)
++        }
++
+     override suspend fun loadMeal(id: String): RepoResult<Meal?> = withValidId(id) {
+         RepoResult.Success(meals.find(it)?.toModel())
+     }
+ 
++    internal fun observeMeal(id: String): Flow<RepoResult<Meal?>> =
++        observeById(id, "meals") { meals.find(it)?.toModel() }
++
+     override suspend fun createActivity(input: ActivityInput): RepoResult<String> =
+         withValidFields(InputValidator.validate(input)) {
+             val id = newId()
+@@ -369,12 +382,12 @@ class RoomPlannerRepository internal constructor(
+ 
+     private fun <T> observeById(
+         id: String,
+-        table: String,
++        vararg tables: String,
+         read: suspend (String) -> T,
+     ): Flow<RepoResult<T>> {
+         val fields = InputValidator.validateId(id)
+         if (fields.isNotEmpty()) return flowOf(validationFailure(fields))
+-        return observe(table) { read(id.lowercase()) }
++        return observe(*tables) { read(id.lowercase()) }
+     }
+ 
+     private suspend fun <T> withValidId(
+diff --git a/app/src/main/java/com/runora/app/di/AppContainer.kt b/app/src/main/java/com/runora/app/di/AppContainer.kt
+index f7a83d2..c033fe5 100644
+--- a/app/src/main/java/com/runora/app/di/AppContainer.kt
++++ b/app/src/main/java/com/runora/app/di/AppContainer.kt
+@@ -20,7 +20,10 @@ import com.runora.app.ui.editor.EditorRecord
+ import com.runora.app.ui.editor.EditorTarget
+ import com.runora.app.ui.editor.PlanEditorViewModel
+ import com.runora.app.ui.editor.EditorDraft
++import com.runora.app.ui.editor.displayWeight
++import com.runora.app.model.Exercise
+ import com.runora.app.model.RepoResult
++import java.time.LocalDate
+ import kotlinx.coroutines.flow.map
+ 
+ class AppContainer internal constructor(
+@@ -55,9 +58,10 @@ internal fun editorFactory(
+     target: EditorTarget,
+     repository: RoomPlannerRepository,
+     taskMutations: TaskMutationCoordinator,
++    writes: PlannerRepository = repository,
+ ) = viewModelFactory {
+     initializer {
+-        PlanEditorViewModel(createSavedStateHandle(), kind, target, repository, taskMutations) { id ->
++        PlanEditorViewModel(createSavedStateHandle(), kind, target, writes, taskMutations) { id ->
+             when (kind) {
+                 EditorKind.ACTIVITY -> repository.observeActivity(id).map { result ->
+                     result.mapRecord { EditorRecord(EditorDraft(it.date, it.title, it.note.orEmpty(), it.startTime)) }
+@@ -65,11 +69,43 @@ internal fun editorFactory(
+                 EditorKind.TASK -> repository.observeTask(id).map { result ->
+                     result.mapRecord { EditorRecord(EditorDraft(it.date, it.title, it.note.orEmpty()), it.isCompleted) }
+                 }
++                EditorKind.WORKOUT -> repository.observeWorkout(id).map { result ->
++                    result.mapRecord {
++                        val workout = it.workout
++                        EditorRecord(
++                            EditorDraft(workout.date, workout.title, workout.note.orEmpty()),
++                            workout.isCompleted,
++                            it.exercises,
++                        )
++                    }
++                }
++                EditorKind.EXERCISE -> if (target is EditorTarget.NewExercise) {
++                    repository.observeWorkout(id).map { result ->
++                        result.mapRecord { EditorRecord(EditorDraft(it.workout.date)) }
++                    }
++                } else {
++                    repository.observeDatedExercise(id).map { result ->
++                        result.mapRecord { (exercise, date) -> EditorRecord(exercise.toDraft(date)) }
++                    }
++                }
++                EditorKind.MEAL -> repository.observeMeal(id).map { result ->
++                    result.mapRecord {
++                        EditorRecord(EditorDraft(it.date, it.title, it.note.orEmpty(), it.time, it.type))
++                    }
++                }
+             }
+         }
+     }
+ }
+ 
++private fun Exercise.toDraft(date: LocalDate) = EditorDraft(
++    date = date,
++    title = title,
++    sets = sets.toString(),
++    reps = reps.toString(),
++    weight = weightHundredthsKg?.displayWeight().orEmpty(),
++)
++
+ private fun <T> RepoResult<T?>.mapRecord(transform: (T) -> EditorRecord): RepoResult<EditorRecord?> =
+     when (this) {
+         is RepoResult.Success -> RepoResult.Success(value?.let(transform))
+diff --git a/app/src/main/java/com/runora/app/domain/InputValidator.kt b/app/src/main/java/com/runora/app/domain/InputValidator.kt
+index d3781fa..34150d2 100644
+--- a/app/src/main/java/com/runora/app/domain/InputValidator.kt
++++ b/app/src/main/java/com/runora/app/domain/InputValidator.kt
+@@ -59,15 +59,18 @@ object InputValidator {
+         }
+     }
+ 
+-    fun validate(input: MealCreateInput): Map<String, FieldError> = buildMap {
+-        checkText(input.title, input.note)
+-        checkDate(input.date)
+-        checkTime(input.time, "time")
+-    }
+-
+-    fun validate(input: MealDetailsInput): Map<String, FieldError> = buildMap {
+-        checkText(input.title, input.note)
+-        checkTime(input.time, "time")
++    fun validate(input: MealCreateInput): Map<String, FieldError> =
++        validateMealFields(input.title, input.note, input.time, input.date)
++
++    fun validate(input: MealDetailsInput): Map<String, FieldError> =
++        validateMealFields(input.title, input.note, input.time)
++
++    internal fun validateMealFields(
++        title: String, note: String?, time: LocalTime?, date: LocalDate? = null,
++    ): Map<String, FieldError> = buildMap {
++        checkText(title, note)
++        if (date != null) checkDate(date)
++        checkTime(time, "time")
+     }
+ 
+     fun validateDate(date: LocalDate, field: String = "date"): Map<String, FieldError> =
+diff --git a/app/src/main/java/com/runora/app/ui/components/DateHeader.kt b/app/src/main/java/com/runora/app/ui/components/DateHeader.kt
+index 50efa5f..f93ba50 100644
+--- a/app/src/main/java/com/runora/app/ui/components/DateHeader.kt
++++ b/app/src/main/java/com/runora/app/ui/components/DateHeader.kt
+@@ -128,28 +128,32 @@ private fun DateArrow(icon: Int, description: Int, enabled: Boolean, onClick: ()
+ }
+ 
+ @Composable
+-@OptIn(ExperimentalMaterial3Api::class)
+-internal fun RunoraDatePicker(
+-    initialDate: LocalDate,
+-    onDateSelected: (LocalDate) -> Unit,
+-    onDismiss: () -> Unit,
+-) {
++internal fun rememberSlovakContext(): android.content.Context {
+     val context = LocalContext.current
+     val configuration = LocalConfiguration.current
+     val slovakConfiguration = remember(configuration) {
+         Configuration(configuration).apply { setLocales(LocaleList(SlovakLocale)) }
+     }
+-    val slovakContext = remember(context, slovakConfiguration) {
++    return remember(context, slovakConfiguration) {
+         context.createConfigurationContext(slovakConfiguration)
+     }
++}
+ 
++@Composable
++@OptIn(ExperimentalMaterial3Api::class)
++internal fun RunoraDatePicker(
++    initialDate: LocalDate,
++    onDateSelected: (LocalDate) -> Unit,
++    onDismiss: () -> Unit,
++) {
++    val slovakContext = rememberSlovakContext()
+     Dialog(
+         onDismissRequest = onDismiss,
+         properties = DialogProperties(usePlatformDefaultWidth = false),
+     ) {
+         CompositionLocalProvider(
+             LocalContext provides slovakContext,
+-            LocalConfiguration provides slovakConfiguration,
++            LocalConfiguration provides slovakContext.resources.configuration,
+         ) {
+             val pickerState = rememberDatePickerState(
+                 initialSelectedDateMillis = initialDate.toEpochDay() * MILLIS_PER_DAY,
+diff --git a/app/src/main/java/com/runora/app/ui/day/DayScreen.kt b/app/src/main/java/com/runora/app/ui/day/DayScreen.kt
+index 8be579d..4054cf8 100644
+--- a/app/src/main/java/com/runora/app/ui/day/DayScreen.kt
++++ b/app/src/main/java/com/runora/app/ui/day/DayScreen.kt
+@@ -29,7 +29,6 @@ import com.runora.app.R
+ import com.runora.app.domain.DateRules
+ import com.runora.app.model.DaySnapshot
+ import com.runora.app.model.ErrorCode
+-import com.runora.app.model.MealType
+ import com.runora.app.model.TaskItem
+ import com.runora.app.ui.components.BrandHeader
+ import com.runora.app.ui.components.DateHeader
+@@ -38,6 +37,7 @@ import com.runora.app.ui.components.ErrorMessage
+ import com.runora.app.ui.components.LoadingMessage
+ import com.runora.app.ui.components.SectionCard
+ import com.runora.app.ui.components.displayTime
++import com.runora.app.ui.components.labelResource
+ import com.runora.app.ui.editor.EditorKind
+ import com.runora.app.ui.theme.RunoraDimensions
+ import java.time.LocalDate
+@@ -141,28 +141,31 @@ private fun DaySections(
+             }
+         }
+     }
+-    SectionCard(stringResource(R.string.workout), R.drawable.ic_workout) {
+-        val workout = snapshot?.workout?.workout
++    val workout = snapshot?.workout?.workout
++    SectionCard(
++        stringResource(R.string.workout),
++        R.drawable.ic_workout,
++        detail = if (workout == null) {
++            { AddAction(stringResource(R.string.add_workout)) { onAdd(EditorKind.WORKOUT) } }
++        } else null,
++    ) {
+         if (workout == null) {
+             EmptyMessage(stringResource(R.string.empty_workout))
+         } else {
+             val status = if (workout.isCompleted) R.string.workout_completed else R.string.workout_pending
+-            PlanRow(workout.title, stringResource(status))
++            PlanRow(workout.title, stringResource(status), Modifier.planClick { onEdit(EditorKind.WORKOUT, workout.id) })
+         }
+     }
+-    SectionCard(stringResource(R.string.meals), R.drawable.ic_meals) {
++    SectionCard(
++        stringResource(R.string.meals),
++        R.drawable.ic_meals,
++        detail = { AddAction(stringResource(R.string.add_meal)) { onAdd(EditorKind.MEAL) } },
++    ) {
+         DayRows(snapshot?.meals.orEmpty(), R.string.empty_meals) { meal ->
+-            val type = stringResource(
+-                when (meal.type) {
+-                    MealType.BREAKFAST -> R.string.meal_breakfast
+-                    MealType.LUNCH -> R.string.meal_lunch
+-                    MealType.DINNER -> R.string.meal_dinner
+-                    MealType.SNACK -> R.string.meal_snack
+-                },
+-            )
++            val type = stringResource(meal.type.labelResource())
+             val detail = meal.time?.let { stringResource(R.string.meal_type_and_time, type, it.displayTime()) }
+                 ?: type
+-            PlanRow(meal.title, detail)
++            PlanRow(meal.title, detail, Modifier.planClick { onEdit(EditorKind.MEAL, meal.id) })
+         }
+     }
+ }
+diff --git a/app/src/main/java/com/runora/app/ui/editor/PlanEditorScreen.kt b/app/src/main/java/com/runora/app/ui/editor/PlanEditorScreen.kt
+index 6a74d60..1ed241b 100644
+--- a/app/src/main/java/com/runora/app/ui/editor/PlanEditorScreen.kt
++++ b/app/src/main/java/com/runora/app/ui/editor/PlanEditorScreen.kt
+@@ -1,6 +1,8 @@
+ package com.runora.app.ui.editor
+ 
+ import androidx.activity.compose.BackHandler
++import androidx.compose.foundation.relocation.BringIntoViewRequester
++import androidx.compose.foundation.relocation.bringIntoViewRequester
+ import androidx.compose.foundation.layout.Arrangement
+ import androidx.compose.foundation.layout.Column
+ import androidx.compose.foundation.layout.fillMaxSize
+@@ -25,6 +27,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
+ import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.focus.FocusRequester
++import androidx.compose.ui.focus.focusProperties
+ import androidx.compose.ui.focus.focusRequester
+ import androidx.compose.ui.platform.LocalFocusManager
+ import androidx.compose.ui.res.stringResource
+@@ -47,12 +50,18 @@ import com.runora.app.ui.components.displayTime
+ import com.runora.app.ui.theme.RunoraDimensions
+ 
+ @Composable
+-internal fun PlanEditorScreen(viewModel: PlanEditorViewModel, onFinish: () -> Unit) {
++internal fun PlanEditorScreen(
++    viewModel: PlanEditorViewModel,
++    onNavigate: (EditorNavigation) -> Unit,
++    onFinish: () -> Unit,
++) {
+     val state by viewModel.state.collectAsStateWithLifecycle()
+     val focusManager = LocalFocusManager.current
+     BackHandler(onBack = viewModel::requestBack)
+-    LaunchedEffect(state.finished) {
+-        if (viewModel.consumeFinish()) onFinish()
++    LaunchedEffect(state.finished, state.navigation) {
++        val destination = viewModel.consumeNavigation()
++        if (destination != null) onNavigate(destination)
++        else if (viewModel.consumeFinish()) onFinish()
+     }
+ 
+     Column(
+@@ -73,6 +82,9 @@ internal fun PlanEditorScreen(viewModel: PlanEditorViewModel, onFinish: () -> Un
+         val heading = when (viewModel.kind) {
+             EditorKind.ACTIVITY -> if (viewModel.isExisting) R.string.edit_activity else R.string.new_activity
+             EditorKind.TASK -> if (viewModel.isExisting) R.string.edit_task else R.string.new_task
++            EditorKind.WORKOUT -> if (viewModel.isExisting) R.string.edit_workout else R.string.new_workout
++            EditorKind.EXERCISE -> if (viewModel.isExisting) R.string.edit_exercise else R.string.new_exercise
++            EditorKind.MEAL -> if (viewModel.isExisting) R.string.edit_meal else R.string.new_meal
+         }
+         Text(
+             stringResource(heading),
+@@ -88,16 +100,22 @@ internal fun PlanEditorScreen(viewModel: PlanEditorViewModel, onFinish: () -> Un
+     }
+ 
+     val confirmation = state.confirmation
+-    if (confirmation != null) {
+-        val isDelete = confirmation == EditorConfirmation.DELETE
+-        val message = when {
+-            !isDelete -> R.string.discard_message
+-            viewModel.kind == EditorKind.ACTIVITY -> R.string.delete_activity_message
+-            else -> R.string.delete_task_message
++    if (confirmation == EditorConfirmation.OPEN_EXERCISE) {
++        ExerciseDraftDialog(viewModel)
++    } else if (confirmation != null) {
++        val deleteMessage = if (confirmation == EditorConfirmation.DELETE) when (viewModel.kind) {
++            EditorKind.ACTIVITY -> R.string.delete_activity_message
++            EditorKind.TASK -> R.string.delete_task_message
++            EditorKind.WORKOUT -> R.string.delete_workout_message
++            EditorKind.EXERCISE -> R.string.delete_exercise_message
++            EditorKind.MEAL -> R.string.delete_meal_message
++        } else {
++            null
+         }
++        val isDelete = deleteMessage != null
+         RunoraConfirmationDialog(
+             title = stringResource(if (isDelete) R.string.delete else R.string.discard_title),
+-            message = stringResource(message),
++            message = stringResource(deleteMessage ?: R.string.discard_message),
+             confirmLabel = stringResource(if (isDelete) R.string.delete else R.string.discard),
+             dismissLabel = stringResource(if (isDelete) R.string.cancel else R.string.keep_editing),
+             onConfirm = viewModel::confirm,
+@@ -115,16 +133,27 @@ private fun EditorFields(state: EditorUiState, viewModel: PlanEditorViewModel) {
+     val dateFocus = remember { FocusRequester() }
+     val timeFocus = remember { FocusRequester() }
+     val noteFocus = remember { FocusRequester() }
++    val typeFocus = remember { FocusRequester() }
++    val setsFocus = remember { FocusRequester() }
++    val repsFocus = remember { FocusRequester() }
++    val weightFocus = remember { FocusRequester() }
++    val feedback = remember { BringIntoViewRequester() }
+     var pickingDate by rememberSaveable { mutableStateOf(false) }
+     var pickingTime by rememberSaveable { mutableStateOf(false) }
+-    val enabled = !state.isSaving && !state.finished
++    val enabled = !state.isSaving && !state.finished && state.navigation == null
++    val kind = viewModel.kind
++    val hasEditableDate = kind == EditorKind.ACTIVITY || kind == EditorKind.TASK
+ 
+     LaunchedEffect(state.focusErrorRequest) {
+         if (state.focusErrorRequest == 0) return@LaunchedEffect
+         when {
+             "title" in state.fieldErrors -> titleFocus.requestFocus()
+-            "date" in state.fieldErrors -> dateFocus.requestFocus()
+-            "startTime" in state.fieldErrors -> timeFocus.requestFocus()
++            "date" in state.fieldErrors && hasEditableDate -> dateFocus.requestFocus()
++            "type" in state.fieldErrors -> typeFocus.requestFocus()
++            "startTime" in state.fieldErrors || "time" in state.fieldErrors -> timeFocus.requestFocus()
++            "sets" in state.fieldErrors -> setsFocus.requestFocus()
++            "reps" in state.fieldErrors -> repsFocus.requestFocus()
++            "weight" in state.fieldErrors -> weightFocus.requestFocus()
+             "note" in state.fieldErrors -> noteFocus.requestFocus()
+         }
+     }
+@@ -137,20 +166,31 @@ private fun EditorFields(state: EditorUiState, viewModel: PlanEditorViewModel) {
+         fieldError = fieldMessage("title", state.fieldErrors["title"]),
+         enabled = enabled,
+     )
+-    EditorPickerField(
+-        label = stringResource(R.string.editor_date_field),
+-        value = draft.date.format(ShortDateFormat),
+-        onClick = {
+-            focusManager.clearFocus()
+-            pickingDate = true
+-        },
+-        enabled = enabled,
+-        modifier = Modifier.focusRequester(dateFocus),
+-        fieldError = fieldMessage("date", state.fieldErrors["date"]),
+-    )
+-    if (viewModel.kind == EditorKind.ACTIVITY) {
++    if (hasEditableDate) {
++        EditorPickerField(
++            label = stringResource(R.string.editor_date_field),
++            value = draft.date.format(ShortDateFormat),
++            onClick = {
++                focusManager.clearFocus()
++                pickingDate = true
++            },
++            enabled = enabled,
++            modifier = Modifier.focusRequester(dateFocus),
++            fieldError = fieldMessage("date", state.fieldErrors["date"]),
++        )
++    } else {
++        Text(
++            stringResource(R.string.editor_fixed_date, draft.date.format(ShortDateFormat)),
++            style = MaterialTheme.typography.bodyLarge,
++        )
++    }
++    if (kind == EditorKind.MEAL) {
++        MealTypeField(draft.mealType, state.fieldErrors["type"], enabled, typeFocus, viewModel::changeMealType)
++    }
++    if (kind == EditorKind.ACTIVITY || kind == EditorKind.MEAL) {
++        val isMeal = kind == EditorKind.MEAL
+         EditorPickerField(
+-            label = stringResource(R.string.editor_start_field),
++            label = stringResource(if (isMeal) R.string.editor_meal_time_field else R.string.editor_start_field),
+             value = draft.startTime?.displayTime() ?: stringResource(R.string.editor_choose_time),
+             onClick = {
+                 focusManager.clearFocus()
+@@ -158,21 +198,47 @@ private fun EditorFields(state: EditorUiState, viewModel: PlanEditorViewModel) {
+             },
+             enabled = enabled,
+             modifier = Modifier.focusRequester(timeFocus),
+-            fieldError = fieldMessage("startTime", state.fieldErrors["startTime"]),
++            fieldError = (if (isMeal) "time" else "startTime").let { field ->
++                fieldMessage(field, state.fieldErrors[field])
++            },
+         )
++        if (isMeal && draft.startTime != null) {
++            TextButton(
++                onClick = { viewModel.changeTime(null) },
++                enabled = enabled,
++                modifier = Modifier.sizeIn(minHeight = RunoraDimensions.touchTarget),
++            ) { Text(stringResource(R.string.clear_meal_time)) }
++        }
+     }
+-    RunoraTextField(
+-        value = draft.note,
+-        onValueChange = viewModel::changeNote,
+-        label = stringResource(R.string.editor_note_field),
+-        modifier = Modifier.focusRequester(noteFocus),
+-        fieldError = fieldMessage("note", state.fieldErrors["note"]),
+-        enabled = enabled,
+-        singleLine = false,
+-        maxLines = 5,
+-    )
+-    if (state.writeError) {
+-        EditorProblem(stringResource(R.string.write_error))
++    if (kind == EditorKind.EXERCISE) {
++        ExerciseFields(state, viewModel, setsFocus, repsFocus, weightFocus, enabled)
++    } else {
++        RunoraTextField(
++            value = draft.note,
++            onValueChange = viewModel::changeNote,
++            label = stringResource(R.string.editor_note_field),
++            modifier = Modifier.focusRequester(noteFocus),
++            fieldError = fieldMessage("note", state.fieldErrors["note"]),
++            enabled = enabled,
++            singleLine = false,
++            maxLines = 5,
++        )
++    }
++    if (state.writeError || state.missingExercise) {
++        val message = if (state.missingExercise) R.string.editor_missing else R.string.write_error
++        EditorProblem(stringResource(message), Modifier.bringIntoViewRequester(feedback))
++        if (kind == EditorKind.WORKOUT) {
++            LaunchedEffect(feedback) { feedback.bringIntoView() }
++        }
++    }
++    if (state.conflictingWorkoutId != null) {
++        EditorProblem(stringResource(R.string.workout_exists))
++        OutlinedButton(
++            onClick = viewModel::requestOpenExistingWorkout,
++            enabled = enabled,
++            modifier = Modifier.fillMaxWidth().sizeIn(minHeight = RunoraDimensions.touchTarget),
++            shape = MaterialTheme.shapes.medium,
++        ) { Text(stringResource(R.string.open_workout)) }
+     }
+     if (state.isSaving) {
+         LoadingMessage(stringResource(R.string.editor_saving))
+@@ -189,7 +255,13 @@ private fun EditorFields(state: EditorUiState, viewModel: PlanEditorViewModel) {
+         Text(stringResource(R.string.save))
+     }
+     state.completed?.let { completed ->
+-        val status = stringResource(if (completed) R.string.task_completed else R.string.task_pending)
++        val isWorkout = kind == EditorKind.WORKOUT
++        val status = stringResource(when {
++            isWorkout && completed -> R.string.workout_completed
++            isWorkout -> R.string.workout_pending
++            completed -> R.string.task_completed
++            else -> R.string.task_pending
++        })
+         EmptyMessage(
+             status,
+             Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+@@ -203,9 +275,16 @@ private fun EditorFields(state: EditorUiState, viewModel: PlanEditorViewModel) {
+             modifier = Modifier.fillMaxWidth().sizeIn(minHeight = RunoraDimensions.touchTarget),
+             shape = MaterialTheme.shapes.medium,
+         ) {
+-            Text(stringResource(if (completed) R.string.reopen_task else R.string.complete_task))
++            Text(stringResource(when {
++                completed -> R.string.reopen_task
++                isWorkout -> R.string.complete_workout
++                else -> R.string.complete_task
++            }))
+         }
+     }
++    if (kind == EditorKind.WORKOUT && viewModel.isExisting) {
++        WorkoutExerciseList(state.exercises, viewModel, enabled)
++    }
+     if (viewModel.isExisting) {
+         TextButton(
+             onClick = {
+@@ -241,7 +320,7 @@ private fun EditorFields(state: EditorUiState, viewModel: PlanEditorViewModel) {
+ }
+ 
+ @Composable
+-private fun EditorPickerField(
++internal fun EditorPickerField(
+     label: String,
+     value: String,
+     onClick: () -> Unit,
+@@ -253,7 +332,9 @@ private fun EditorPickerField(
+         OutlinedButton(
+             onClick = onClick,
+             enabled = enabled,
+-            modifier = modifier.fillMaxWidth().sizeIn(minHeight = RunoraDimensions.touchTarget)
++            // Validation must be able to focus a picker after a touch interaction.
++            modifier = modifier.focusProperties { canFocus = enabled }
++                .fillMaxWidth().sizeIn(minHeight = RunoraDimensions.touchTarget)
+                 .semantics { if (fieldError != null) error(fieldError) },
+             shape = MaterialTheme.shapes.medium,
+         ) {
+@@ -269,12 +350,12 @@ private fun EditorPickerField(
+ }
+ 
+ @Composable
+-private fun EditorProblem(message: String) {
++private fun EditorProblem(message: String, modifier: Modifier = Modifier) {
+     Text(
+         text = message,
+         color = MaterialTheme.colorScheme.error,
+         style = MaterialTheme.typography.bodyMedium,
+-        modifier = Modifier.semantics {
++        modifier = modifier.semantics {
+             error(message)
+             liveRegion = LiveRegionMode.Polite
+         },
+@@ -282,20 +363,28 @@ private fun EditorProblem(message: String) {
+ }
+ 
+ @Composable
+-private fun fieldMessage(field: String, error: FieldError?): String? = when (error) {
++internal fun fieldMessage(field: String, error: FieldError?): String? = when (error) {
+     null -> null
+     FieldError.REQUIRED -> stringResource(
+         when (field) {
+             "title" -> R.string.title_required
+             "startTime" -> R.string.time_required
++            "type" -> R.string.meal_type_required
+             else -> R.string.field_required
+         },
+     )
+     FieldError.TOO_LONG -> stringResource(
+         if (field == "title") R.string.title_too_long else R.string.note_too_long,
+     )
+-    FieldError.OUT_OF_RANGE -> stringResource(
+-        if (field == "date") R.string.date_out_of_range else R.string.field_invalid,
+-    )
+-    FieldError.INVALID_FORMAT, FieldError.INVALID_CHOICE -> stringResource(R.string.field_invalid)
++    FieldError.OUT_OF_RANGE -> stringResource(when (field) {
++        "date" -> R.string.date_out_of_range
++        "sets", "reps" -> R.string.exercise_count_invalid
++        "weight" -> R.string.exercise_weight_range
++        else -> R.string.field_invalid
++    })
++    FieldError.INVALID_FORMAT, FieldError.INVALID_CHOICE -> stringResource(when (field) {
++        "sets", "reps" -> R.string.exercise_count_invalid
++        "weight" -> R.string.exercise_weight_format
++        else -> R.string.field_invalid
++    })
+ }
+diff --git a/app/src/main/java/com/runora/app/ui/editor/PlanEditorViewModel.kt b/app/src/main/java/com/runora/app/ui/editor/PlanEditorViewModel.kt
+index a62afdc..826983f 100644
+--- a/app/src/main/java/com/runora/app/ui/editor/PlanEditorViewModel.kt
++++ b/app/src/main/java/com/runora/app/ui/editor/PlanEditorViewModel.kt
+@@ -5,12 +5,15 @@ import androidx.lifecycle.ViewModel
+ import androidx.lifecycle.viewModelScope
+ import com.runora.app.coordination.TaskMutationCoordinator
+ import com.runora.app.data.repository.PlannerRepository
+-import com.runora.app.domain.InputValidator
+-import com.runora.app.model.ActivityInput
+ import com.runora.app.model.ErrorCode
++import com.runora.app.model.Exercise
+ import com.runora.app.model.FieldError
++import com.runora.app.model.MealCreateInput
++import com.runora.app.model.MealDetailsInput
++import com.runora.app.model.MealType
++import com.runora.app.model.MoveDirection
+ import com.runora.app.model.RepoResult
+-import com.runora.app.model.TaskInput
++import com.runora.app.model.WorkoutCreateInput
+ import java.time.LocalDate
+ import java.time.LocalTime
+ import kotlinx.coroutines.Job
+@@ -19,68 +22,43 @@ import kotlinx.coroutines.flow.MutableStateFlow
+ import kotlinx.coroutines.flow.asStateFlow
+ import kotlinx.coroutines.launch
+ 
+-internal enum class EditorKind { ACTIVITY, TASK }
+-
+-internal data class EditorDraft(
+-    val date: LocalDate,
+-    val title: String = "",
+-    val note: String = "",
+-    val startTime: LocalTime? = null,
+-) {
+-    fun taskInput() = TaskInput(title, date, note)
+-
+-    fun activityInput(time: LocalTime) = ActivityInput(title, date, time, note)
+-
+-    fun validate(kind: EditorKind): Map<String, FieldError> {
+-        if (kind == EditorKind.TASK) return InputValidator.validate(taskInput())
+-        val time = startTime
+-        return if (time == null) {
+-            InputValidator.validate(taskInput()) + ("startTime" to FieldError.REQUIRED)
+-        } else {
+-            InputValidator.validate(activityInput(time))
+-        }
+-    }
+-
+-}
+-
+-private fun SavedStateHandle.writeDraft(key: String, draft: EditorDraft) {
+-    this["$key.date"] = draft.date.toEpochDay()
+-    this["$key.title"] = draft.title
+-    this["$key.note"] = draft.note
+-    this["$key.startMinute"] = draft.startTime?.let { it.hour * 60 + it.minute }
+-}
+-
+-private fun SavedStateHandle.readDraft(key: String): EditorDraft? {
+-    val date = get<Long>("$key.date")?.let(LocalDate::ofEpochDay) ?: return null
+-    return EditorDraft(
+-        date = date,
+-        title = get<String>("$key.title").orEmpty(),
+-        note = get<String>("$key.note").orEmpty(),
+-        startTime = get<Int>("$key.startMinute")?.let { LocalTime.of(it / 60, it % 60) },
+-    )
+-}
+-
+-internal data class EditorRecord(val draft: EditorDraft, val completed: Boolean? = null)
++internal data class EditorRecord(
++    val draft: EditorDraft,
++    val completed: Boolean? = null,
++    val exercises: List<Exercise> = emptyList(),
++)
+ 
+ internal sealed interface EditorTarget {
+     data class New(val date: LocalDate) : EditorTarget
+     data class Existing(val id: String) : EditorTarget
++    data class NewExercise(val workoutId: String) : EditorTarget
+     data object Invalid : EditorTarget
+ }
+ 
++internal sealed interface EditorNavigation {
++    data class OpenWorkout(val id: String) : EditorNavigation
++    data class AddExercise(val workoutId: String) : EditorNavigation
++    data class EditExercise(val id: String) : EditorNavigation
++    data object ReturnToDay : EditorNavigation
++}
++
+ internal enum class EditorRead { LOADING, READY, ERROR, MISSING }
+-internal enum class EditorConfirmation { DISCARD, DELETE }
++internal enum class EditorConfirmation { DISCARD, DELETE, OPEN_EXERCISE, OPEN_WORKOUT }
+ 
+ internal data class EditorUiState(
+     val draft: EditorDraft? = null,
+     val original: EditorDraft? = null,
+     val read: EditorRead = EditorRead.LOADING,
+     val completed: Boolean? = null,
++    val exercises: List<Exercise> = emptyList(),
+     val fieldErrors: Map<String, FieldError> = emptyMap(),
+     val focusErrorRequest: Int = 0,
+     val writeError: Boolean = false,
++    val missingExercise: Boolean = false,
++    val conflictingWorkoutId: String? = null,
+     val isSaving: Boolean = false,
+     val confirmation: EditorConfirmation? = null,
++    val navigation: EditorNavigation? = null,
+     val finished: Boolean = false,
+ ) {
+     val isDirty: Boolean get() = draft != original
+@@ -102,21 +80,27 @@ internal class PlanEditorViewModel(
+     val state = mutableState.asStateFlow()
+     private var recordRead: Job? = null
+     private var navigationConsumed = false
++    private var pendingExercise: EditorNavigation? = null
++    private var latestRecord: EditorRecord? = null
+ 
+     init {
+         when (target) {
+             is EditorTarget.New -> showRecord(EditorRecord(EditorDraft(target.date)))
+-            is EditorTarget.Existing -> retryRead()
++            is EditorTarget.Existing, is EditorTarget.NewExercise -> retryRead()
+             EditorTarget.Invalid -> showMissing()
+         }
+     }
+ 
+     fun retryRead() {
+-        val existing = target as? EditorTarget.Existing ?: return
++        val id = when (target) {
++            is EditorTarget.Existing -> target.id
++            is EditorTarget.NewExercise -> target.workoutId
++            else -> return
++        }
+         recordRead?.cancel()
+         mutableState.value = state.value.copy(read = EditorRead.LOADING)
+         recordRead = viewModelScope.launch {
+-            observeRecord(existing.id).collect { result ->
++            observeRecord(id).collect { result ->
+                 if (!state.value.finished && state.value.read != EditorRead.MISSING) {
+                     when (result) {
+                         is RepoResult.Success -> result.value?.let(::showRecord) ?: showMissing()
+@@ -132,84 +116,219 @@ internal class PlanEditorViewModel(
+     }
+ 
+     fun changeTitle(title: String) = changeDraft("title") { copy(title = title) }
+-    fun changeDate(date: LocalDate) = changeDraft("date") { copy(date = date) }
+-    fun changeTime(time: LocalTime) = changeDraft("startTime") { copy(startTime = time) }
++    fun changeDate(date: LocalDate) {
++        if (kind == EditorKind.ACTIVITY || kind == EditorKind.TASK) {
++            changeDraft("date") { copy(date = date) }
++        }
++    }
++    fun changeTime(time: LocalTime?) = changeDraft(if (kind == EditorKind.MEAL) "time" else "startTime") {
++        copy(startTime = time)
++    }
+     fun changeNote(note: String) = changeDraft("note") { copy(note = note) }
++    fun changeMealType(type: MealType) = changeDraft("type") { copy(mealType = type) }
++    fun changeSets(sets: String) = changeDraft("sets") { copy(sets = sets) }
++    fun changeReps(reps: String) = changeDraft("reps") { copy(reps = reps) }
++    fun changeWeight(weight: String) = changeDraft("weight") { copy(weight = weight) }
+ 
+-    fun save() {
++    fun save() = saveDraft()
++
++    private fun saveDraft(thenOpen: EditorNavigation? = null) {
+         val draft = state.value.draft ?: return
+         if (!canWrite()) return
+-        val errors = draft.validate(kind)
++        val id = (target as? EditorTarget.Existing)?.id
++        if (kind == EditorKind.EXERCISE) {
++            when (val input = draft.exerciseInput()) {
++                is RepoResult.Failure -> showFieldErrors(input.error.fields)
++                is RepoResult.Success -> write(onSuccess = { finish() }) {
++                    if (id != null) repository.updateExercise(id, input.value)
++                    else repository.createExercise((target as EditorTarget.NewExercise).workoutId, input.value)
++                }
++            }
++            return
++        }
++        val errors = draft.validate(kind, isExisting)
+         if (errors.isNotEmpty()) {
+             showFieldErrors(errors)
+             return
+         }
+-        write(closeOnSuccess = true) {
+-            when (kind) {
+-                EditorKind.ACTIVITY -> {
+-                    val input = draft.activityInput(checkNotNull(draft.startTime))
+-                    if (target is EditorTarget.Existing) repository.updateActivity(target.id, input)
+-                    else repository.createActivity(input)
++        when (kind) {
++            EditorKind.WORKOUT -> {
++                if (id == null) {
++                    write(onSuccess = { finish(EditorNavigation.OpenWorkout(it)) }) {
++                        repository.createWorkout(WorkoutCreateInput(draft.title, draft.date, draft.note))
++                    }
++                } else {
++                    write(onSuccess = {
++                        if (thenOpen == null) finish()
++                        else {
++                            val committed = draft.copy(
++                                title = draft.title.trim(),
++                                note = draft.note.trim(),
++                            )
++                            replaceDraft(committed)
++                            mutableState.value = state.value.copy(navigation = thenOpen)
++                        }
++                    }) {
++                        repository.updateWorkoutDetails(id, draft.workoutDetails())
++                    }
+                 }
+-                EditorKind.TASK -> {
+-                    val input = draft.taskInput()
+-                    if (target is EditorTarget.Existing) taskMutations.updateTaskDetails(target.id, input)
+-                    else taskMutations.createTask(input)
++            }
++            EditorKind.ACTIVITY, EditorKind.TASK, EditorKind.MEAL -> write(onSuccess = { finish() }) {
++                when (kind) {
++                    EditorKind.ACTIVITY -> {
++                        val input = draft.activityInput(checkNotNull(draft.startTime))
++                        if (id != null) repository.updateActivity(id, input) else repository.createActivity(input)
++                    }
++                    EditorKind.TASK -> {
++                        val input = draft.taskInput()
++                        if (id != null) taskMutations.updateTaskDetails(id, input) else taskMutations.createTask(input)
++                    }
++                    EditorKind.MEAL -> {
++                        val type = checkNotNull(draft.mealType)
++                        if (id != null) {
++                            repository.updateMealDetails(id, MealDetailsInput(draft.title, type, draft.startTime, draft.note))
++                        } else {
++                            repository.createMeal(MealCreateInput(draft.title, draft.date, type, draft.startTime, draft.note))
++                        }
++                    }
++                    else -> error("Unsupported editor kind")
+                 }
+             }
++            EditorKind.EXERCISE -> error("Exercise already handled")
+         }
+     }
+ 
+     fun setCompleted(completed: Boolean) {
+         val existing = target as? EditorTarget.Existing ?: return
+-        if (kind != EditorKind.TASK || state.value.completed == null || state.value.completed == completed) return
+-        write(closeOnSuccess = false) { taskMutations.setTaskCompleted(existing.id, completed) }
++        val current = state.value.completed ?: return
++        if (current == completed) return
++        when (kind) {
++            EditorKind.TASK -> write { taskMutations.setTaskCompleted(existing.id, completed) }
++            EditorKind.WORKOUT -> write { repository.setWorkoutCompleted(existing.id, completed) }
++            else -> Unit
++        }
++    }
++
++    fun moveExercise(id: String, direction: MoveDirection) {
++        val exercises = state.value.exercises
++        val index = exercises.indexOfFirst { it.id == id }
++        val neighbor = if (direction == MoveDirection.UP) index - 1 else index + 1
++        if (index !in exercises.indices || neighbor !in exercises.indices) return
++        write(onMissing = { mutableState.value = state.value.copy(missingExercise = true) }) {
++            repository.moveExercise(id, direction)
++        }
++    }
++
++    fun requestAddExercise() {
++        val workout = target as? EditorTarget.Existing ?: return
++        if (kind == EditorKind.WORKOUT) requestExercise(EditorNavigation.AddExercise(workout.id))
++    }
++
++    fun requestEditExercise(id: String) {
++        if (state.value.exercises.any { it.id == id }) requestExercise(EditorNavigation.EditExercise(id))
++    }
++
++    private fun requestExercise(destination: EditorNavigation) {
++        if (!canWrite()) return
++        if (state.value.isDirty) {
++            pendingExercise = destination
++            mutableState.value = state.value.copy(confirmation = EditorConfirmation.OPEN_EXERCISE)
++        } else {
++            mutableState.value = state.value.copy(navigation = destination)
++        }
++    }
++
++    fun saveAndOpenExercise() {
++        if (state.value.confirmation != EditorConfirmation.OPEN_EXERCISE) return
++        val destination = pendingExercise ?: return
++        dismissConfirmation()
++        saveDraft(thenOpen = destination)
++    }
++
++    fun requestOpenExistingWorkout() {
++        if (!canWrite()) return
++        val id = state.value.conflictingWorkoutId ?: return
++        if (state.value.isDirty) {
++            mutableState.value = state.value.copy(confirmation = EditorConfirmation.OPEN_WORKOUT)
++        } else {
++            finish(EditorNavigation.OpenWorkout(id))
++        }
+     }
+ 
+     fun requestDelete() {
+-        if (target is EditorTarget.Existing && canWrite()) {
++        if (isExisting && canWrite()) {
+             mutableState.value = state.value.copy(confirmation = EditorConfirmation.DELETE)
+         }
+     }
+ 
+     fun requestBack() {
+-        if (state.value.isSaving || state.value.finished || state.value.confirmation != null) return
+-        if (state.value.isDirty) {
+-            mutableState.value = state.value.copy(confirmation = EditorConfirmation.DISCARD)
++        val current = state.value
++        if (current.isSaving || current.finished || current.navigation != null || current.confirmation != null) return
++        if (current.isDirty) {
++            mutableState.value = current.copy(confirmation = EditorConfirmation.DISCARD)
+         } else {
+-            mutableState.value = state.value.copy(finished = true)
++            finishBack()
+         }
+     }
+ 
+     fun dismissConfirmation() {
++        pendingExercise = null
+         mutableState.value = state.value.copy(confirmation = null)
+     }
+ 
+     fun confirm() {
+         val confirmation = state.value.confirmation ?: return
++        val destination = pendingExercise
+         dismissConfirmation()
+         when (confirmation) {
+-            EditorConfirmation.DISCARD -> mutableState.value = state.value.copy(finished = true)
++            EditorConfirmation.DISCARD -> finishBack()
+             EditorConfirmation.DELETE -> {
+                 val existing = target as? EditorTarget.Existing ?: return
+-                write(closeOnSuccess = true) {
++                write(onSuccess = { finish() }) {
+                     when (kind) {
+                         EditorKind.ACTIVITY -> repository.deleteActivity(existing.id)
+                         EditorKind.TASK -> taskMutations.deleteTask(existing.id)
++                        EditorKind.WORKOUT -> repository.deleteWorkout(existing.id)
++                        EditorKind.EXERCISE -> repository.deleteExercise(existing.id)
++                        EditorKind.MEAL -> repository.deleteMeal(existing.id)
+                     }
+                 }
+             }
++            EditorConfirmation.OPEN_EXERCISE -> {
++                if (!canWrite() || destination == null) return
++                replaceDraft(checkNotNull(latestRecord).draft)
++                mutableState.value = state.value.copy(navigation = destination)
++            }
++            EditorConfirmation.OPEN_WORKOUT -> state.value.conflictingWorkoutId?.let {
++                finish(EditorNavigation.OpenWorkout(it))
++            }
+         }
+     }
+ 
++    fun consumeNavigation(): EditorNavigation? {
++        val current = state.value
++        val navigation = current.navigation ?: return null
++        mutableState.value = current.copy(navigation = null)
++        if (current.finished) navigationConsumed = true
++        return navigation
++    }
++
+     fun consumeFinish(): Boolean {
+-        if (!state.value.finished || navigationConsumed) return false
++        if (!state.value.finished || state.value.navigation != null || navigationConsumed) return false
+         navigationConsumed = true
+         return true
+     }
+ 
++    private fun finish(navigation: EditorNavigation? = null) {
++        mutableState.value = state.value.copy(finished = true, navigation = navigation)
++    }
++
++    private fun finishBack() {
++        finish(if (state.value.read == EditorRead.MISSING) EditorNavigation.ReturnToDay else null)
++    }
++
+     private fun canWrite(): Boolean = state.value.let {
+-        it.read == EditorRead.READY && !it.isSaving && !it.finished && it.confirmation == null
++        it.read == EditorRead.READY && !it.isSaving && !it.finished && it.confirmation == null && it.navigation == null
+     }
+ 
+     private fun changeDraft(field: String, change: EditorDraft.() -> EditorDraft) {
+@@ -220,23 +339,30 @@ internal class PlanEditorViewModel(
+     }
+ 
+     private fun showRecord(record: EditorRecord) {
+-        val original = state.value.original ?: record.draft
+-        val draft = state.value.draft ?: original
+-        if (state.value.original == null) savedState.writeDraft(ORIGINAL, original)
+-        if (state.value.draft == null) savedState.writeDraft(DRAFT, draft)
++        latestRecord = record
++        if (state.value.draft == null || (kind == EditorKind.WORKOUT && !state.value.isDirty && !state.value.isSaving)) {
++            replaceDraft(record.draft)
++        }
+         mutableState.value = state.value.copy(
+-            draft = draft,
+-            original = original,
+             completed = record.completed,
++            exercises = record.exercises,
+             read = EditorRead.READY,
+         )
+     }
+ 
++    private fun replaceDraft(draft: EditorDraft) {
++        savedState.writeDraft(ORIGINAL, draft)
++        savedState.writeDraft(DRAFT, draft)
++        mutableState.value = state.value.copy(draft = draft, original = draft, fieldErrors = emptyMap())
++    }
++
+     private fun showMissing() {
++        pendingExercise = null
+         mutableState.value = state.value.copy(
+             read = EditorRead.MISSING,
+             completed = null,
+-            confirmation = state.value.confirmation.takeUnless { it == EditorConfirmation.DELETE },
++            exercises = emptyList(),
++            confirmation = state.value.confirmation.takeIf { it == EditorConfirmation.DISCARD },
+         )
+     }
+ 
+@@ -248,17 +374,25 @@ internal class PlanEditorViewModel(
+         )
+     }
+ 
+-    private fun write(closeOnSuccess: Boolean, action: suspend () -> RepoResult<*>) {
++    private fun <T> write(
++        onSuccess: (T) -> Unit = {},
++        onMissing: () -> Unit = ::showMissing,
++        action: suspend () -> RepoResult<T>,
++    ) {
+         if (!canWrite()) return
+-        mutableState.value = state.value.copy(isSaving = true, writeError = false)
++        mutableState.value = state.value.copy(
++            isSaving = true, writeError = false, missingExercise = false, conflictingWorkoutId = null,
++        )
+         viewModelScope.launch {
+             try {
+                 when (val result = action()) {
+-                    is RepoResult.Success -> if (closeOnSuccess) {
+-                        mutableState.value = state.value.copy(finished = true)
+-                    }
++                    is RepoResult.Success -> onSuccess(result.value)
+                     is RepoResult.Failure -> when (result.error.code) {
+-                        ErrorCode.NOT_FOUND -> showMissing()
++                        ErrorCode.NOT_FOUND -> onMissing()
++                        ErrorCode.WORKOUT_EXISTS -> mutableState.value = state.value.copy(
++                            conflictingWorkoutId = result.error.entityId,
++                            writeError = result.error.entityId == null,
++                        )
+                         ErrorCode.VALIDATION_FAILED -> showFieldErrors(result.error.fields)
+                         else -> mutableState.value = state.value.copy(writeError = true)
+                     }
+diff --git a/app/src/main/java/com/runora/app/ui/navigation/Routes.kt b/app/src/main/java/com/runora/app/ui/navigation/Routes.kt
+index 8c588ce..4bdb195 100644
+--- a/app/src/main/java/com/runora/app/ui/navigation/Routes.kt
++++ b/app/src/main/java/com/runora/app/ui/navigation/Routes.kt
+@@ -11,6 +11,7 @@ internal object Routes {
+     const val YEAR = "year"
+     const val MONTH_NUMBER = "month"
+     const val ID = "id"
++    const val WORKOUT_ID = "workoutId"
+     const val DAY = "day/{$EPOCH_DAY}"
+     const val WEEK = "week/{$WEEK_START}"
+     const val MONTH = "month/{$YEAR}/{$MONTH_NUMBER}"
+@@ -18,6 +19,12 @@ internal object Routes {
+     const val EDIT_ACTIVITY = "activity/edit/{$ID}"
+     const val NEW_TASK = "task/new/{$EPOCH_DAY}"
+     const val EDIT_TASK = "task/edit/{$ID}"
++    const val NEW_WORKOUT = "workout/new/{$EPOCH_DAY}"
++    const val EDIT_WORKOUT = "workout/edit/{$ID}"
++    const val NEW_EXERCISE = "exercise/new/{$WORKOUT_ID}"
++    const val EDIT_EXERCISE = "exercise/edit/{$ID}"
++    const val NEW_MEAL = "meal/new/{$EPOCH_DAY}"
++    const val EDIT_MEAL = "meal/edit/{$ID}"
+ 
+     fun day(date: LocalDate): String = "day/${date.toEpochDay()}"
+     fun week(start: LocalDate): String = "week/${start.toEpochDay()}"
+@@ -27,13 +34,22 @@ internal object Routes {
+ 
+     fun editEditor(kind: EditorKind, id: String): String = "${kind.routePrefix}/edit/$id"
+ 
++    fun newExercise(workoutId: String): String = "exercise/new/$workoutId"
++
+     fun isEditor(route: String?): Boolean =
+-        route == NEW_ACTIVITY || route == EDIT_ACTIVITY || route == NEW_TASK || route == EDIT_TASK
++        when (route) {
++            NEW_ACTIVITY, EDIT_ACTIVITY, NEW_TASK, EDIT_TASK, NEW_WORKOUT, EDIT_WORKOUT,
++            NEW_EXERCISE, EDIT_EXERCISE, NEW_MEAL, EDIT_MEAL -> true
++            else -> false
++        }
+ 
+     private val EditorKind.routePrefix: String
+         get() = when (this) {
+             EditorKind.ACTIVITY -> "activity"
+             EditorKind.TASK -> "task"
++            EditorKind.WORKOUT -> "workout"
++            EditorKind.EXERCISE -> "exercise"
++            EditorKind.MEAL -> "meal"
+         }
+ 
+     fun weekStart(epochDay: Long): LocalDate? {
+diff --git a/app/src/main/java/com/runora/app/ui/navigation/RunoraNavHost.kt b/app/src/main/java/com/runora/app/ui/navigation/RunoraNavHost.kt
+index e2c2aec..1b83378 100644
+--- a/app/src/main/java/com/runora/app/ui/navigation/RunoraNavHost.kt
++++ b/app/src/main/java/com/runora/app/ui/navigation/RunoraNavHost.kt
+@@ -70,6 +70,7 @@ import com.runora.app.ui.components.initialUppercase
+ import com.runora.app.ui.day.DayScreen
+ import com.runora.app.ui.day.DayViewModel
+ import com.runora.app.ui.editor.EditorKind
++import com.runora.app.ui.editor.EditorNavigation
+ import com.runora.app.ui.editor.EditorTarget
+ import com.runora.app.ui.editor.PlanEditorScreen
+ import com.runora.app.ui.editor.PlanEditorViewModel
+@@ -169,6 +170,12 @@ internal fun RunoraNavHost(
+             editorDestination(Routes.EDIT_ACTIVITY, EditorKind.ACTIVITY, true, navController, editorFactory)
+             editorDestination(Routes.NEW_TASK, EditorKind.TASK, false, navController, editorFactory)
+             editorDestination(Routes.EDIT_TASK, EditorKind.TASK, true, navController, editorFactory)
++            editorDestination(Routes.NEW_WORKOUT, EditorKind.WORKOUT, false, navController, editorFactory)
++            editorDestination(Routes.EDIT_WORKOUT, EditorKind.WORKOUT, true, navController, editorFactory)
++            editorDestination(Routes.NEW_EXERCISE, EditorKind.EXERCISE, false, navController, editorFactory)
++            editorDestination(Routes.EDIT_EXERCISE, EditorKind.EXERCISE, true, navController, editorFactory)
++            editorDestination(Routes.NEW_MEAL, EditorKind.MEAL, false, navController, editorFactory)
++            editorDestination(Routes.EDIT_MEAL, EditorKind.MEAL, true, navController, editorFactory)
+             composable(Routes.WEEK, listOf(navArgument(Routes.WEEK_START) { type = NavType.LongType })) { backStack ->
+                 val start = backStack.arguments?.getLong(Routes.WEEK_START)?.let(Routes::weekStart)
+                 val period = if (start == null) null else stringResource(
+@@ -213,22 +220,43 @@ private fun NavGraphBuilder.editorDestination(
+     navController: NavController,
+     factory: (EditorKind, EditorTarget) -> ViewModelProvider.Factory,
+ ) {
+-    val argument = if (existing) Routes.ID else Routes.EPOCH_DAY
+-    val argumentType = if (existing) NavType.StringType else NavType.LongType
++    val argument = when {
++        existing -> Routes.ID
++        kind == EditorKind.EXERCISE -> Routes.WORKOUT_ID
++        else -> Routes.EPOCH_DAY
++    }
++    val argumentType = if (argument == Routes.EPOCH_DAY) NavType.LongType else NavType.StringType
+     composable(route, listOf(navArgument(argument) { type = argumentType })) { entry ->
+         val arguments = entry.arguments
+         val target = remember(entry) {
+-            if (existing) {
+-                arguments?.getString(Routes.ID)?.takeIf { InputValidator.validateId(it).isEmpty() }
+-                    ?.let(EditorTarget::Existing)
+-            } else {
+-                arguments?.getLong(Routes.EPOCH_DAY)?.let(DateRules::supportedDate)?.let(EditorTarget::New)
++            when (argument) {
++                Routes.EPOCH_DAY -> arguments?.getLong(argument)?.let(DateRules::supportedDate)?.let(EditorTarget::New)
++                else -> arguments?.getString(argument)?.takeIf { InputValidator.validateId(it).isEmpty() }?.let {
++                    if (existing) EditorTarget.Existing(it) else EditorTarget.NewExercise(it)
++                }
+             } ?: EditorTarget.Invalid
+         }
+         val editor: PlanEditorViewModel = viewModel(factory = factory(kind, target))
+-        PlanEditorScreen(editor) {
+-            if (navController.currentBackStackEntry == entry) navController.popBackStack()
+-        }
++        PlanEditorScreen(
++            editor,
++            onNavigate = { destination ->
++                if (navController.currentBackStackEntry == entry) {
++                    when (destination) {
++                        is EditorNavigation.OpenWorkout ->
++                            navController.navigate(Routes.editEditor(EditorKind.WORKOUT, destination.id)) {
++                                popUpTo(Routes.NEW_WORKOUT) { inclusive = true }
++                            }
++                        is EditorNavigation.AddExercise -> navController.navigate(Routes.newExercise(destination.workoutId))
++                        is EditorNavigation.EditExercise ->
++                            navController.navigate(Routes.editEditor(EditorKind.EXERCISE, destination.id))
++                        EditorNavigation.ReturnToDay -> navController.popBackStack(Routes.DAY, inclusive = false)
++                    }
++                }
++            },
++            onFinish = {
++                if (navController.currentBackStackEntry == entry) navController.popBackStack()
++            },
++        )
+     }
+ }
+ 
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index 4fe4277..1482e1d 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -39,13 +39,22 @@
+     <string name="cancel">Zrušiť</string>
+     <string name="add_activity">Pridať aktivitu</string>
+     <string name="add_task">Pridať úlohu</string>
++    <string name="add_workout">Pridať tréning</string>
++    <string name="add_meal">Pridať jedlo</string>
+     <string name="new_activity">Nová aktivita</string>
+     <string name="edit_activity">Upraviť aktivitu</string>
+     <string name="new_task">Nová úloha</string>
+     <string name="edit_task">Upraviť úlohu</string>
++    <string name="new_workout">Nový tréning</string>
++    <string name="edit_workout">Upraviť tréning</string>
++    <string name="new_exercise">Nový cvik</string>
++    <string name="edit_exercise">Upraviť cvik</string>
++    <string name="new_meal">Nové jedlo</string>
++    <string name="edit_meal">Upraviť jedlo</string>
+     <string name="editor_back">Späť</string>
+     <string name="editor_title_field">Názov*</string>
+     <string name="editor_date_field">Dátum*</string>
++    <string name="editor_fixed_date">Dátum: %1$s</string>
+     <string name="editor_start_field">Čas začiatku*</string>
+     <string name="editor_note_field">Poznámka</string>
+     <string name="editor_choose_time">Vybrať čas</string>
+@@ -57,6 +66,9 @@
+     <string name="delete">Vymazať</string>
+     <string name="delete_activity_message">Vymazať túto aktivitu?</string>
+     <string name="delete_task_message">Vymazať túto úlohu?</string>
++    <string name="delete_workout_message">Vymazať tréning aj všetky jeho cviky?</string>
++    <string name="delete_exercise_message">Vymazať tento cvik?</string>
++    <string name="delete_meal_message">Vymazať toto jedlo?</string>
+     <string name="discard_title">Zahodiť zmeny?</string>
+     <string name="discard_message">Neuložené zmeny sa stratia.</string>
+     <string name="discard">Zahodiť</string>
+@@ -64,6 +76,43 @@
+     <string name="task_checkbox">Stav úlohy %1$s</string>
+     <string name="complete_task">Splniť</string>
+     <string name="reopen_task">Znovu otvoriť</string>
++    <string name="complete_workout">Dokončiť tréning</string>
++    <string name="workout_exists">Na tento deň už tréning existuje.</string>
++    <string name="open_workout">Otvoriť tréning</string>
++    <string name="workout_draft_title">Neuložené zmeny tréningu</string>
++    <string name="workout_draft_message">Pred otvorením cviku ulož alebo zahoď úpravy tréningu.</string>
++    <string name="save_open_exercise">Uložiť a pokračovať</string>
++    <string name="discard_open_exercise">Zahodiť a pokračovať</string>
++    <string name="exercises">Cviky</string>
++    <string name="empty_exercises">Zatiaľ žiadne cviky.</string>
++    <string name="add_exercise">Pridať cvik</string>
++    <string name="exercise_sets_field">Série*</string>
++    <string name="exercise_reps_field">Opakovania*</string>
++    <string name="exercise_weight_field">Hmotnosť (kg)</string>
++    <string name="exercise_count_invalid">Zadaj celé číslo od 1 do 999.</string>
++    <string name="exercise_weight_range">Hmotnosť musí byť od 0 do 999,99 kg.</string>
++    <string name="exercise_weight_format">Zadaj číslo s najviac dvoma desatinnými miestami.</string>
++    <plurals name="exercise_sets">
++        <item quantity="one">%1$d séria</item>
++        <item quantity="few">%1$d série</item>
++        <item quantity="other">%1$d sérií</item>
++    </plurals>
++    <plurals name="exercise_reps">
++        <item quantity="one">%1$d opakovanie</item>
++        <item quantity="few">%1$d opakovania</item>
++        <item quantity="other">%1$d opakovaní</item>
++    </plurals>
++    <string name="exercise_counts">%1$s × %2$s</string>
++    <string name="exercise_counts_and_weight">%1$s · %2$s kg</string>
++    <string name="move_exercise_up">Posunúť vyššie</string>
++    <string name="move_exercise_down">Posunúť nižšie</string>
++    <string name="move_exercise_up_description">Posunúť vyššie: %1$s</string>
++    <string name="move_exercise_down_description">Posunúť nižšie: %1$s</string>
++    <string name="meal_type_field">Typ jedla*</string>
++    <string name="choose_meal_type">Vybrať typ jedla</string>
++    <string name="meal_type_required">Vyber typ jedla.</string>
++    <string name="editor_meal_time_field">Čas</string>
++    <string name="clear_meal_time">Odstrániť čas</string>
+     <string name="field_required">Vyplň toto pole.</string>
+     <string name="field_invalid">Neplatná hodnota.</string>
+     <string name="title_required">Zadaj názov.</string>

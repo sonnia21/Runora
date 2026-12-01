@@ -1,0 +1,41 @@
+Performing Streamed Install
+Success
+Success
+
+Active default network: none
+Night mode: no
+Stopping: com.runora.app
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.runora.app/.MainActivity }
+Status: ok
+Activity: com.runora.app/.MainActivity
+ThisTime: 1051
+TotalTime: 1051
+WaitTime: 1058
+Complete
+Captured manual-day-empty-light
+Captured manual-workout-create-light
+Captured manual-workout-exercises-light
+Captured manual-workout-draft-gate
+Captured manual-meal-type-validation-light
+Captured manual-meal-edit-light
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.runora.app/.MainActivity }
+Status: ok
+Activity: com.runora.app/.MainActivity
+ThisTime: 818
+TotalTime: 818
+WaitTime: 836
+Complete
+Captured manual-exercise-persisted-light
+Night mode: yes
+Captured manual-day-dark-font200
+Captured manual-workout-dark-font200
+Captured manual-workout-gate-dark-font200
+Captured manual-workout-landscape-dark-font200
+Captured manual-workout-delete-dark-font200
+Captured manual-meal-dark-font200
+TASK com.runora.app id=223 userId=0
+  ACTIVITY com.runora.app/.MainActivity f630e86 pid=5322
+      DecorView@198c1d3[MainActivity]
+Manual workout, exercise and meal flows completed
+Night mode: yes
+

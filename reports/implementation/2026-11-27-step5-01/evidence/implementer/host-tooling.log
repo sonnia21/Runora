@@ -1,0 +1,15 @@
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+javac 17.0.21.1
+
+Pkg.Desc=Android SDK Platform 16
+Pkg.Revision=2
+AndroidVersion.ApiLevel=36
+Pkg.Revision=35.0.0
+#Pkg.Revision=35.0.0 rc4
+Android Debug Bridge version 1.0.41
+Version 37.0.3-16887417
+Installed as C:\Users\sonap\OneDrive\Documents\ChatGPT\appka\.gradle\runora-step1-tooling\android-sdk\platform-tools\adb.exe
+Running on Windows 10.0.26200
+

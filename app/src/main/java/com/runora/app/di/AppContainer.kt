@@ -20,7 +20,10 @@ import com.runora.app.ui.editor.EditorRecord
 import com.runora.app.ui.editor.EditorTarget
 import com.runora.app.ui.editor.PlanEditorViewModel
 import com.runora.app.ui.editor.EditorDraft
+import com.runora.app.ui.editor.displayWeight
+import com.runora.app.model.Exercise
 import com.runora.app.model.RepoResult
+import java.time.LocalDate
 import kotlinx.coroutines.flow.map
 
 class AppContainer internal constructor(
@@ -55,9 +58,10 @@ internal fun editorFactory(
     target: EditorTarget,
     repository: RoomPlannerRepository,
     taskMutations: TaskMutationCoordinator,
+    writes: PlannerRepository = repository,
 ) = viewModelFactory {
     initializer {
-        PlanEditorViewModel(createSavedStateHandle(), kind, target, repository, taskMutations) { id ->
+        PlanEditorViewModel(createSavedStateHandle(), kind, target, writes, taskMutations) { id ->
             when (kind) {
                 EditorKind.ACTIVITY -> repository.observeActivity(id).map { result ->
                     result.mapRecord { EditorRecord(EditorDraft(it.date, it.title, it.note.orEmpty(), it.startTime)) }
@@ -65,10 +69,42 @@ internal fun editorFactory(
                 EditorKind.TASK -> repository.observeTask(id).map { result ->
                     result.mapRecord { EditorRecord(EditorDraft(it.date, it.title, it.note.orEmpty()), it.isCompleted) }
                 }
+                EditorKind.WORKOUT -> repository.observeWorkout(id).map { result ->
+                    result.mapRecord {
+                        val workout = it.workout
+                        EditorRecord(
+                            EditorDraft(workout.date, workout.title, workout.note.orEmpty()),
+                            workout.isCompleted,
+                            it.exercises,
+                        )
+                    }
+                }
+                EditorKind.EXERCISE -> if (target is EditorTarget.NewExercise) {
+                    repository.observeWorkout(id).map { result ->
+                        result.mapRecord { EditorRecord(EditorDraft(it.workout.date)) }
+                    }
+                } else {
+                    repository.observeDatedExercise(id).map { result ->
+                        result.mapRecord { (exercise, date) -> EditorRecord(exercise.toDraft(date)) }
+                    }
+                }
+                EditorKind.MEAL -> repository.observeMeal(id).map { result ->
+                    result.mapRecord {
+                        EditorRecord(EditorDraft(it.date, it.title, it.note.orEmpty(), it.time, it.type))
+                    }
+                }
             }
         }
     }
 }
+
+private fun Exercise.toDraft(date: LocalDate) = EditorDraft(
+    date = date,
+    title = title,
+    sets = sets.toString(),
+    reps = reps.toString(),
+    weight = weightHundredthsKg?.displayWeight().orEmpty(),
+)
 
 private fun <T> RepoResult<T?>.mapRecord(transform: (T) -> EditorRecord): RepoResult<EditorRecord?> =
     when (this) {

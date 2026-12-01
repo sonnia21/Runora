@@ -1,0 +1,19 @@
+Performing Streamed Install
+Success
+Success
+
+Active default network: none
+Night mode: no
+Stopping: com.runora.app
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.runora.app/.MainActivity }
+Status: ok
+Activity: com.runora.app/.MainActivity
+ThisTime: 780
+TotalTime: 780
+WaitTime: 785
+Complete
+Captured manual-day-empty-light
+Captured manual-workout-create-light
+Captured manual-workout-exercises-light
+Night mode: yes
+Night mode: yes

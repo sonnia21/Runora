@@ -128,28 +128,32 @@ private fun DateArrow(icon: Int, description: Int, enabled: Boolean, onClick: ()
 }
 
 @Composable
+internal fun rememberSlovakContext(): android.content.Context {
+    val context = LocalContext.current
+    val configuration = LocalConfiguration.current
+    val slovakConfiguration = remember(configuration) {
+        Configuration(configuration).apply { setLocales(LocaleList(SlovakLocale)) }
+    }
+    return remember(context, slovakConfiguration) {
+        context.createConfigurationContext(slovakConfiguration)
+    }
+}
+
+@Composable
 @OptIn(ExperimentalMaterial3Api::class)
 internal fun RunoraDatePicker(
     initialDate: LocalDate,
     onDateSelected: (LocalDate) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val context = LocalContext.current
-    val configuration = LocalConfiguration.current
-    val slovakConfiguration = remember(configuration) {
-        Configuration(configuration).apply { setLocales(LocaleList(SlovakLocale)) }
-    }
-    val slovakContext = remember(context, slovakConfiguration) {
-        context.createConfigurationContext(slovakConfiguration)
-    }
-
+    val slovakContext = rememberSlovakContext()
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
         CompositionLocalProvider(
             LocalContext provides slovakContext,
-            LocalConfiguration provides slovakConfiguration,
+            LocalConfiguration provides slovakContext.resources.configuration,
         ) {
             val pickerState = rememberDatePickerState(
                 initialSelectedDateMillis = initialDate.toEpochDay() * MILLIS_PER_DAY,

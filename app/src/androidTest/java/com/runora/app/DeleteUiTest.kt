@@ -9,8 +9,12 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.runora.app.model.ActivityInput
+import com.runora.app.model.ExerciseInput
+import com.runora.app.model.MealCreateInput
+import com.runora.app.model.MealType
 import com.runora.app.model.RepoResult
 import com.runora.app.model.TaskInput
+import com.runora.app.model.WorkoutCreateInput
 import java.time.LocalTime
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -55,6 +59,40 @@ class DeleteUiTest {
         compose.confirmDelete().performClick()
         compose.awaitText("Tento deň ešte nemá plán.")
         assertNull(runBlocking { (fixture.repository.loadTask(taskId) as RepoResult.Success).value })
+
+        val repository = fixture.repository
+        val (workout, exercise, meal) = runBlocking {
+            val workout = repository.createWorkout(WorkoutCreateInput("Plán tréningu", day, null)).value()
+            val exercise = repository.createExercise(workout, ExerciseInput("Cvik na zmazanie", 3, 10, null)).value()
+            val meal = repository.createMeal(MealCreateInput("Jedlo na zmazanie", day, MealType.LUNCH, null, null)).value()
+            Triple(workout, exercise, meal)
+        }
+        compose.awaitText("Plán tréningu").revealAndClick()
+        compose.awaitText("Cvik na zmazanie").revealAndClick()
+        compose.awaitText("Upraviť cvik")
+        cancelDelete("Vymazať tento cvik?")
+        assertNotNull(runBlocking { repository.loadExercise(exercise).value() })
+        compose.onNodeWithText("Vymazať").revealAndClick()
+        compose.confirmDelete().performClick()
+        compose.awaitText("Zatiaľ žiadne cviky.")
+        assertNull(runBlocking { repository.loadExercise(exercise).value() })
+        assertNotNull(runBlocking { repository.loadWorkout(workout).value() })
+
+        cancelDelete("Vymazať tréning aj všetky jeho cviky?")
+        assertNotNull(runBlocking { repository.loadWorkout(workout).value() })
+        compose.onNodeWithText("Vymazať").revealAndClick()
+        compose.confirmDelete().performClick()
+        compose.awaitText("Na tento deň nemáš tréning.")
+        assertNull(runBlocking { repository.loadWorkout(workout).value() })
+
+        compose.awaitText("Jedlo na zmazanie").revealAndClick()
+        compose.awaitText("Upraviť jedlo")
+        cancelDelete("Vymazať toto jedlo?")
+        assertNotNull(runBlocking { repository.loadMeal(meal).value() })
+        compose.onNodeWithText("Vymazať").revealAndClick()
+        compose.confirmDelete().performClick()
+        compose.awaitText("Tento deň ešte nemá plán.")
+        assertNull(runBlocking { repository.loadMeal(meal).value() })
     }
 
     private fun cancelDelete(message: String) {

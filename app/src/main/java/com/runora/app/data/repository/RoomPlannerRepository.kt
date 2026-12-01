@@ -131,13 +131,26 @@ class RoomPlannerRepository internal constructor(
         }
     }
 
+    internal fun observeWorkout(id: String): Flow<RepoResult<WorkoutWithExercises?>> =
+        observeById(id, "workouts", "exercises") { workouts.find(it)?.let { loadExercises(it) } }
+
     override suspend fun loadExercise(id: String): RepoResult<Exercise?> = withValidId(id) {
         RepoResult.Success(exercises.find(it)?.toModel())
     }
 
+    internal fun observeDatedExercise(id: String): Flow<RepoResult<Pair<Exercise, LocalDate>?>> =
+        observeById(id, "exercises", "workouts") { key ->
+            val exercise = exercises.find(key) ?: return@observeById null
+            val workout = checkNotNull(workouts.find(exercise.workoutId))
+            exercise.toModel() to LocalDate.ofEpochDay(workout.dateEpochDay)
+        }
+
     override suspend fun loadMeal(id: String): RepoResult<Meal?> = withValidId(id) {
         RepoResult.Success(meals.find(it)?.toModel())
     }
+
+    internal fun observeMeal(id: String): Flow<RepoResult<Meal?>> =
+        observeById(id, "meals") { meals.find(it)?.toModel() }
 
     override suspend fun createActivity(input: ActivityInput): RepoResult<String> =
         withValidFields(InputValidator.validate(input)) {
@@ -369,12 +382,12 @@ class RoomPlannerRepository internal constructor(
 
     private fun <T> observeById(
         id: String,
-        table: String,
+        vararg tables: String,
         read: suspend (String) -> T,
     ): Flow<RepoResult<T>> {
         val fields = InputValidator.validateId(id)
         if (fields.isNotEmpty()) return flowOf(validationFailure(fields))
-        return observe(table) { read(id.lowercase()) }
+        return observe(*tables) { read(id.lowercase()) }
     }
 
     private suspend fun <T> withValidId(

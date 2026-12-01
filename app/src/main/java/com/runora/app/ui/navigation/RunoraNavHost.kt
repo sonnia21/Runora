@@ -70,6 +70,7 @@ import com.runora.app.ui.components.initialUppercase
 import com.runora.app.ui.day.DayScreen
 import com.runora.app.ui.day.DayViewModel
 import com.runora.app.ui.editor.EditorKind
+import com.runora.app.ui.editor.EditorNavigation
 import com.runora.app.ui.editor.EditorTarget
 import com.runora.app.ui.editor.PlanEditorScreen
 import com.runora.app.ui.editor.PlanEditorViewModel
@@ -169,6 +170,12 @@ internal fun RunoraNavHost(
             editorDestination(Routes.EDIT_ACTIVITY, EditorKind.ACTIVITY, true, navController, editorFactory)
             editorDestination(Routes.NEW_TASK, EditorKind.TASK, false, navController, editorFactory)
             editorDestination(Routes.EDIT_TASK, EditorKind.TASK, true, navController, editorFactory)
+            editorDestination(Routes.NEW_WORKOUT, EditorKind.WORKOUT, false, navController, editorFactory)
+            editorDestination(Routes.EDIT_WORKOUT, EditorKind.WORKOUT, true, navController, editorFactory)
+            editorDestination(Routes.NEW_EXERCISE, EditorKind.EXERCISE, false, navController, editorFactory)
+            editorDestination(Routes.EDIT_EXERCISE, EditorKind.EXERCISE, true, navController, editorFactory)
+            editorDestination(Routes.NEW_MEAL, EditorKind.MEAL, false, navController, editorFactory)
+            editorDestination(Routes.EDIT_MEAL, EditorKind.MEAL, true, navController, editorFactory)
             composable(Routes.WEEK, listOf(navArgument(Routes.WEEK_START) { type = NavType.LongType })) { backStack ->
                 val start = backStack.arguments?.getLong(Routes.WEEK_START)?.let(Routes::weekStart)
                 val period = if (start == null) null else stringResource(
@@ -213,22 +220,43 @@ private fun NavGraphBuilder.editorDestination(
     navController: NavController,
     factory: (EditorKind, EditorTarget) -> ViewModelProvider.Factory,
 ) {
-    val argument = if (existing) Routes.ID else Routes.EPOCH_DAY
-    val argumentType = if (existing) NavType.StringType else NavType.LongType
+    val argument = when {
+        existing -> Routes.ID
+        kind == EditorKind.EXERCISE -> Routes.WORKOUT_ID
+        else -> Routes.EPOCH_DAY
+    }
+    val argumentType = if (argument == Routes.EPOCH_DAY) NavType.LongType else NavType.StringType
     composable(route, listOf(navArgument(argument) { type = argumentType })) { entry ->
         val arguments = entry.arguments
         val target = remember(entry) {
-            if (existing) {
-                arguments?.getString(Routes.ID)?.takeIf { InputValidator.validateId(it).isEmpty() }
-                    ?.let(EditorTarget::Existing)
-            } else {
-                arguments?.getLong(Routes.EPOCH_DAY)?.let(DateRules::supportedDate)?.let(EditorTarget::New)
+            when (argument) {
+                Routes.EPOCH_DAY -> arguments?.getLong(argument)?.let(DateRules::supportedDate)?.let(EditorTarget::New)
+                else -> arguments?.getString(argument)?.takeIf { InputValidator.validateId(it).isEmpty() }?.let {
+                    if (existing) EditorTarget.Existing(it) else EditorTarget.NewExercise(it)
+                }
             } ?: EditorTarget.Invalid
         }
         val editor: PlanEditorViewModel = viewModel(factory = factory(kind, target))
-        PlanEditorScreen(editor) {
-            if (navController.currentBackStackEntry == entry) navController.popBackStack()
-        }
+        PlanEditorScreen(
+            editor,
+            onNavigate = { destination ->
+                if (navController.currentBackStackEntry == entry) {
+                    when (destination) {
+                        is EditorNavigation.OpenWorkout ->
+                            navController.navigate(Routes.editEditor(EditorKind.WORKOUT, destination.id)) {
+                                popUpTo(Routes.NEW_WORKOUT) { inclusive = true }
+                            }
+                        is EditorNavigation.AddExercise -> navController.navigate(Routes.newExercise(destination.workoutId))
+                        is EditorNavigation.EditExercise ->
+                            navController.navigate(Routes.editEditor(EditorKind.EXERCISE, destination.id))
+                        EditorNavigation.ReturnToDay -> navController.popBackStack(Routes.DAY, inclusive = false)
+                    }
+                }
+            },
+            onFinish = {
+                if (navController.currentBackStackEntry == entry) navController.popBackStack()
+            },
+        )
     }
 }
 
